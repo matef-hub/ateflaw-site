@@ -226,6 +226,7 @@ button:focus-visible,.tab:focus-visible,.btn:focus-visible,a:focus-visible{outli
 .step{position:absolute;inset:0;display:grid;align-content:center;padding:clamp(1.1rem,2.6vw,1.9rem)}
 .step-no{margin-bottom:.5rem}
 .step p{font-size:clamp(1.45rem,2.7vw,2rem);line-height:1.55;max-width:none}
+.step-note{font:400 .95rem/1.7 var(--sans)!important;color:var(--mut);margin-top:.9rem;max-width:52ch;padding-top:.7rem;border-top:1px solid var(--line)}
 .dots{display:flex;flex-direction:column;gap:.85rem;margin:0;padding:0;border-inline-start:1px solid var(--line);padding-inline-start:1rem}
 .dots i{display:flex;align-items:center;gap:.6rem;width:auto;height:auto;background:none;font:600 .84rem var(--sans);color:var(--mut);opacity:.7;transition:opacity .4s,color .4s}
 .dots i::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line);flex:0 0 auto;transition:.4s}
