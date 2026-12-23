@@ -58,3 +58,6 @@
 @media (min-width:640px){.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* seal plate spacing — the plate was sitting flush against the row below it */
+.lg\:col-span-3.flex.justify-center.lg\:justify-start{padding-bottom:30px}
