@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد عاطف - مستشار قانوني ومطور حلول</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-scale-balanced"></i>
+                    <span>ATELAW</span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#smart">Smart Lawyer</a></li>
+                    <li><a href="#articles">المقالات</a></li>
+                    <li><a href="#ai">AI Assistant</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+                <button class="hamburger" type="button" aria-label="فتح القائمة" aria-controls="navLinks" aria-expanded="false" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Side Socials -->
+    <div class="social-sidebar">
+        <a href="https://wa.me/201019393666" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:+201019393666" aria-label="اتصال"><i class="fas fa-phone"></i></a>
+        <a href="mailto:moateflawyer@gmail.com" aria-label="البريد الإلكتروني"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>محمد عاطف</h1>
+                    <h2>محام ومستشار قانوني <br> <span class="gold-text">ومطور حلول Legal Tech</span></h2>
+                    <p>حيث تلتقي الخبرة القانونية بالتكنولوجيا الحديثة. محامٍ، ومطور تقني، ومتحمس للابتكار.</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn-gold">احجز استشارة <i class="fas fa-calendar"></i></a>
+                        <a href="#services" class="btn-outline">مكتبة الأحكام والملفات <i class="fas fa-folder-open"></i></a>
+                    </div>
+                </div>
+                <div class="hero-img">
+                    <img src="assets/myphoto.png" alt="محمد عاطف">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-scale-balanced"></i>
+                    <h3>+500</h3>
+                    <p>قضية تمت متابعتها</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <h3>+100</h3>
+                    <p>عميل داخل وخارج مصر</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-award"></i>
+                    <h3>+10</h3>
+                    <p>سنوات خبرة في المجال القانوني</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-code"></i>
+                    <h3>+3</h3>
+                    <p>مشاريع تقنية تم تطويرها</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">الخدمات القانونية</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-gavel"></i>
+                    <h3>القضايا المدنية</h3>
+                    <p>تمثيل العميل في جميع القضايا المدنية والتجارية والأسرية.</p>
+                    <a href="#" class="service-link">المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-building"></i>
+                    <h3>قضايا الشركات</h3>
+                    <p>تأسيس الشركات وصياغة العقود التجارية والتراخيص.</p>
+                    <a href="#" class="service-link">المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-file-signature"></i>
+                    <h3>صياغة العقود</h3>
+                    <p>صياغة ومراجعة جميع أنواع العقود لتجنب النزاعات.</p>
+                    <a href="#" class="service-link">المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>الاستشارات القانونية</h3>
+                    <p>تقديم الاستشارات القانونية المتخصصة لشركتك.</p>
+                    <a href="#" class="service-link">المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Lawyer -->
+    <section class="smart-lawyer" id="smart">
+        <div class="container">
+            <h2 class="section-title">Smart Lawyer <br><small>منصة الإدارة القانونية لشركات المقاولات</small></h2>
+            <div class="smart-content">
+                <div class="smart-text">
+                    <p>منصة متكاملة لإدارة مستندات الشركات والمؤسسات وتتبع المواعيد، إدارة العقود، وتقارير ذكية. صممت خصيصاً لتسهيل العمل القانوني اليومي.</p>
+                    <div class="smart-features">
+                        <span><i class="fas fa-folder"></i> إدارة الملفات</span>
+                        <span><i class="fas fa-calendar"></i> المواعيد</span>
+                        <span><i class="fas fa-chart-line"></i> التقارير</span>
+                    </div>
+                    <br>
+                    <a href="#" class="btn-gold">عرض المنصة <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="smart-image">
+                    <img src="assets/dashboard.png" alt="Dashboard">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog / Articles -->
+    <section class="blog-section" id="articles">
+        <div class="container">
+            <h2 class="section-title">أحدث المقالات القانونية</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-img article-1">
+                        <span class="blog-date">يونيو 2026</span>
+                    </div>
+                    <div class="blog-content">
+                        <h4>إجراءات إقامة الدعوى</h4>
+                        <p>شرح تفصيلي لكيفية رفع الدعوى في المحاكم المصرية.</p>
+                        <a href="#" class="service-link">قراءة المزيد</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img article-2">
+                        <span class="blog-date">مايو 2026</span>
+                    </div>
+                    <div class="blog-content">
+                        <h4>الفرق بين الحكم والاستئناف</h4>
+                        <p>فهم درجات التقاضي وكيفية الطعن على الأحكام.</p>
+                        <a href="#" class="service-link">قراءة المزيد</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img article-3">
+                        <span class="blog-date">أبريل 2026</span>
+                    </div>
+                    <div class="blog-content">
+                        <h4>عقود العمل في القانون المصري</h4>
+                        <p>حقوق وواجبات كل من صاحب العمل والعامل.</p>
+                        <a href="#" class="service-link">قراءة المزيد</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant -->
+    <section class="ai-assistant" id="ai">
+        <div class="container">
+            <div class="ai-container">
+                <div class="ai-text">
+                    <h2>مساعد الذكاء الاصطناعي <br><span class="gold-text">AI Legal Assistant</span></h2>
+                    <p>يمكنك الآن الحصول على استشارات قانونية أولية عبر الذكاء الاصطناعي. متاح 24 ساعة لمساعدتك في الإجابة عن استفساراتك القانونية الشائعة.</p>
+                    <a href="https://chatgpt.com/g/g-691066d3900081919fd61d3026396393-ms-d-lmhmy-lmsry" class="btn-gold">ابدأ المحادثة <i class="fas fa-robot"></i></a>
+                </div>
+                <div class="ai-img">
+                    <i class="fas fa-robot"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>تواصل معنا</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i>01019393666 2+ </li>
+                        <li><i class="fas fa-envelope"></i>moateflawyer@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> الإسكندرية - مصر</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>خدماتنا</h4>
+                    <ul>
+                        <li><a href="#">القضايا المدنية</a></li>
+                        <li><a href="#">قضايا الشركات</a></li>
+                        <li><a href="#">صياغة العقود</a></li>
+                        <li><a href="#">الاستشارات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#smart">Smart Lawyer</a></li>
+                        <li><a href="#articles">المقالات</a></li>
+                        <li><a href="#ai">AI Assistant</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>عن الشركة</h4>
+                    <p>مكتب محاماة يجمع بين الخبرة القانونية والتكنولوجيا الحديثة لتقديم خدمات قانونية متميزة.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Atelaw. جميع الحقوق محفوظة. تصميم وتطوير محمد عاطف.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- External JS -->
+    <script src="app.js"></script>
+</body>
+</html>
