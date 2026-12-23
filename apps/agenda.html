@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الجلسات — أجندة يومية للمحامي | ATEFLAW</title>
-  <meta name="description" content="الجلسات: أجندة يومية للمحامي المصري — الجلسات والتوكيلات وأوراق المحاضرين والأعمال الإدارية، تعمل من غير إنترنت." />
+  <meta name="description" content="الجلسات: أجندة يومية للمحامي المصري — الجلسات والتوكيلات وأوراق المحاضرين والأعمال الإدارية، تعمل من غير إنترنت. نسخة إصدار موقّعة، ملف APK واحد." />
   <link rel="stylesheet" href="../assets/fonts/fonts.css" />
   <script src="../assets/js/lucide.min.js"></script>
   <style>
@@ -33,9 +33,10 @@
     .app-list li { position: relative; padding-right: 1rem; }
     .app-list li::before { content: ""; position: absolute; right: 0; top: .95em; width: 6px; height: 1px; background: #9E7843; }
     .app-lead { line-height: 2; }
-    .variant { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-top: 1px solid rgba(158,120,67,.22); }
-    .variant a { text-decoration: none; }
-    .variant a:hover { color: #9E7843; }
+    .shot { border: 1px solid rgba(158,120,67,.28); background: #FAF7F1; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot-cap { font-size: 10.5px; letter-spacing: .02em; color: #6B5C4C; }
+    .hash { direction: ltr; unicode-bidi: isolate; display: block; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; line-height: 1.9; color: #463218; }
   </style>
   <link rel="stylesheet" href="../assets/css/tailwind.css" />
 </head>
@@ -60,31 +61,53 @@
         <i data-lucide="arrow-right" class="w-3.5 h-3.5 stroke-[1.5]"></i>
         برامج المحامين
       </a>
-      <div class="flex flex-wrap items-center gap-3 mt-5">
-        <h1 class="font-display text-4xl sm:text-5xl text-espresso">الجلسات</h1>
-        <span class="text-[10px] px-2 py-0.5 bg-sand text-espresso tracking-wide">نسخة تجريبية</span>
-      </div>
+      <h1 class="font-display text-4xl sm:text-5xl text-espresso mt-5">الجلسات</h1>
       <p class="text-sm sm:text-base font-light text-stone-600 mt-4 app-lead max-w-2xl">
         أجندة يومية للمحامي المصري: جلسات اليوم والغد، والتوكيلات، وأوراق المحاضرين، والأعمال الإدارية — بدل دفتر كبير يُقلَّب كل صباح.
       </p>
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 text-[11px] text-stone-500">
-        <span>الإصدار <span class="ltr">0.1.0-test.2</span></span>
+        <span>الإصدار <span class="ltr">1.0.0</span></span>
         <span class="text-bronze">·</span>
-        <span>11 ديسمبر 2026</span>
+        <span>٢٣ ديسمبر ٢٠٢٦</span>
         <span class="text-bronze">·</span>
-        <span>من 75.5 إلى 95.5 ميجابايت حسب نوع المعالج</span>
+        <span>٦٦.٨ ميجابايت</span>
         <span class="text-bronze">·</span>
-        <span>أندرويد 6.0 وأحدث</span>
+        <span>أندرويد ٦.٠ وأحدث</span>
       </div>
     </section>
 
     <section class="py-12 sm:py-14 grid lg:grid-cols-12 gap-10">
       <div class="lg:col-span-7">
+        <h2 class="text-sm font-medium text-espresso mb-1">الشاشات</h2>
+        <p class="text-xs font-light text-stone-500 mb-6">لقطات من التطبيق نفسه.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <figure class="shot p-1.5">
+            <img src="../assets/img/apps/agenda/home.jpg" alt="شاشة الجلسات اليومية في تطبيق الجلسات" loading="lazy" />
+            <figcaption class="shot-cap px-1 pt-2 pb-1">الجلسات اليومية</figcaption>
+          </figure>
+          <figure class="shot p-1.5">
+            <img src="../assets/img/apps/agenda/session.jpg" alt="شاشة بيانات الجلسة والدعوى" loading="lazy" />
+            <figcaption class="shot-cap px-1 pt-2 pb-1">بيانات الجلسة والدعوى</figcaption>
+          </figure>
+          <figure class="shot p-1.5">
+            <img src="../assets/img/apps/agenda/poa.jpg" alt="شاشة التوكيلات في التطبيق" loading="lazy" />
+            <figcaption class="shot-cap px-1 pt-2 pb-1">التوكيلات</figcaption>
+          </figure>
+          <figure class="shot p-1.5">
+            <img src="../assets/img/apps/agenda/bailiff.jpg" alt="شاشة أوراق المحضرين في التطبيق" loading="lazy" />
+            <figcaption class="shot-cap px-1 pt-2 pb-1">أوراق المحاضرين</figcaption>
+          </figure>
+          <figure class="shot p-1.5">
+            <img src="../assets/img/apps/agenda/admin.jpg" alt="شاشة الأعمال الإدارية في التطبيق" loading="lazy" />
+            <figcaption class="shot-cap px-1 pt-2 pb-1">الأعمال الإدارية</figcaption>
+          </figure>
+        </div>
+
         <h2 class="text-sm font-medium text-espresso mb-4">بيعمل إيه</h2>
         <ul class="space-y-3 text-xs sm:text-sm font-light text-stone-600 app-lead app-list">
-          <li>الجلسات اليومية: جلسات النهارده قدامك أول ما تفتح التطبيق.</li>
+          <li>الجلسات اليومية: جلسات النهارده قدامك أول ما تفتح التطبيق، وبكرة جنبها.</li>
           <li>التوكيلات: كل توكيل بتفاصيله، مستقل عن باقي الصفحات.</li>
-          <li>أوراق المحاضرين: متابعة أوراق المحضرين لكل قضية.</li>
+          <li>أوراق المحاضرين: متابعة أوراق المحاضرين لكل قضية.</li>
           <li>الأعمال الإدارية: المهام والمواعيد الإدارية في مكان واحد.</li>
           <li>استرجاع بيانات الجلسة السابقة: تكتب رقم الدعوى وسنتها فيجيب بيانات الجلسات السابقة بنفس الرقم ويقترحها — ويقبل الأرقام العربية والهندية والغربية، ويملأ الحقول الفاضية فقط دون تغيير ما كُتب.</li>
           <li>حماية التطبيق بقفل بالبصمة أو برقم سري، ونسخة احتياطية واستعادة للبيانات.</li>
@@ -94,7 +117,7 @@
         <div class="mt-8 border-r-2 border-bronze pr-4">
           <p class="text-[11px] font-medium text-espresso">عن النسخة</p>
           <p class="text-xs font-light text-stone-600 leading-7 mt-1.5">
-            المنشور حالياً نسخة تجريبية تُنشر للتجربة وتقرير ما لا يعمل، وليست نسخة متجر. التطبيق تحت التطوير، والحجم والسرعة محل تحسين قبل أي نسخة نهائية.
+            دي أول نسخة إصدار موقّعة من التطبيق، بملف واحد بدل النسخ التجريبية المقسومة. البيانات كلها على الموبايل نفسه، ومفيش رفع لأي سيرفر. التطبيق لسه بياخد ملاحظاتك، وأي حاجة بايظة تقول عليها.
           </p>
         </div>
       </div>
@@ -102,34 +125,35 @@
       <aside class="lg:col-span-5">
         <div class="border border-bronze-line bg-cream p-6 sm:p-7">
           <p class="text-[10px] tracking-[0.18em] text-bronze font-light">التحميل المباشر</p>
-          <p class="font-display text-xl text-espresso mt-2">الجلسات <span class="ltr">0.1.0-test.2</span></p>
-          <a href="https://github.com/matef-hub/agenda/releases/download/v0.1.0-test.2/app-arm64-v8a-debug.apk"
+          <p class="font-display text-xl text-espresso mt-2">الجلسات <span class="ltr">1.0.0</span></p>
+          <a href="https://github.com/matef-hub/agenda/releases/download/v1.0.0/agenda-1.0.0.apk"
              class="btn-notched w-full mt-5 inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-medium tracking-wide">
             <i data-lucide="download" class="w-4 h-4 stroke-[1.5]"></i>
-            تحميل نسخة <span class="ltr">arm64</span> — 95.5 ميجابايت
+            تحميل ملف APK
           </a>
           <p class="text-[10.5px] font-light text-stone-500 mt-3 leading-6">
-            ده الملف اللي تحتاجه في الغالب: أي موبايل حديث من حوالي 2017. الملف مقسوم حسب نوع المعالج، وفيما يلي النسختان الأخريان لو لم تعمل الأولى.
+            ملف واحد، ٦٦.٨ ميجابايت، يتركب على أي موبايل أندرويد. عند التثبيت قد يسألك أندرويد عن السماح بالتثبيت من مصدر غير معروف — اسمح به لهذا الملف مرة واحدة.
           </p>
 
-          <div class="mt-5">
-            <div class="variant">
-              <span class="text-[11px] text-stone-500"><span class="ltr">armeabi-v7a</span> — موبايلات 32-بت</span>
-              <a href="https://github.com/matef-hub/agenda/releases/download/v0.1.0-test.2/app-armeabi-v7a-debug.apk" class="text-[11px] text-espresso">تحميل · 75.5 م.ب</a>
-            </div>
-            <div class="variant">
-              <span class="text-[11px] text-stone-500"><span class="ltr">x86_64</span> — محاكيات</span>
-              <a href="https://github.com/matef-hub/agenda/releases/download/v0.1.0-test.2/app-x86_64-debug.apk" class="text-[11px] text-espresso">تحميل · 82.1 م.ب</a>
-            </div>
+          <div class="mt-6">
+            <div class="spec-row"><span class="text-[11px] text-stone-500">الإصدار</span><span class="text-[11px] text-espresso"><span class="ltr">1.0.0</span></span></div>
+            <div class="spec-row"><span class="text-[11px] text-stone-500">تاريخ الإصدار</span><span class="text-[11px] text-espresso">٢٣ ديسمبر ٢٠٢٦</span></div>
+            <div class="spec-row"><span class="text-[11px] text-stone-500">حجم الملف</span><span class="text-[11px] text-espresso">٦٦.٨ ميجابايت</span></div>
+            <div class="spec-row"><span class="text-[11px] text-stone-500">نظام أندرويد</span><span class="text-[11px] text-espresso">٦.٠ وأحدث</span></div>
+            <div class="spec-row"><span class="text-[11px] text-stone-500">الصلاحيات</span><span class="text-[11px] text-espresso">الإنترنت، قراءة التقويم والكتابة عليه</span></div>
+            <div class="spec-row"><span class="text-[11px] text-stone-500">التوقيع</span><span class="text-[11px] text-espresso">مفتاح إصدار خاص بالتطبيق</span></div>
           </div>
 
-          <div class="mt-6">
-            <div class="spec-row"><span class="text-[11px] text-stone-500">الإصدار</span><span class="text-[11px] text-espresso"><span class="ltr">0.1.0-test.2</span></span></div>
-            <div class="spec-row"><span class="text-[11px] text-stone-500">تاريخ الإصدار</span><span class="text-[11px] text-espresso">11 ديسمبر 2026</span></div>
-            <div class="spec-row"><span class="text-[11px] text-stone-500">النوع</span><span class="text-[11px] text-espresso">نسخة تجريبية</span></div>
-            <div class="spec-row"><span class="text-[11px] text-stone-500">نظام أندرويد</span><span class="text-[11px] text-espresso">6.0 وأحدث</span></div>
-            <div class="spec-row"><span class="text-[11px] text-stone-500">الصلاحيات</span><span class="text-[11px] text-espresso">الإنترنت، قراءة التقويم والكتابة عليه</span></div>
+          <div class="mt-5 pt-4 border-t border-bronze-line/60">
+            <p class="text-[10px] tracking-[0.14em] text-bronze font-light">SHA-256 للملف</p>
+            <code class="hash mt-1.5">08e1d6d2e244a8b2f0f808c3ed0517c250c5457023f83c9af803b1c17216d3c7</code>
           </div>
+
+          <a href="https://github.com/matef-hub/agenda/releases/tag/v1.0.0"
+             class="mt-4 inline-flex items-center gap-2 text-[11px] text-stone-600 hover:text-bronze transition-colors">
+            صفحة الإصدار على GitHub
+            <i data-lucide="arrow-left" class="w-3 h-3 stroke-[1.5]"></i>
+          </a>
         </div>
       </aside>
     </section>
