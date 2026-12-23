@@ -5,9 +5,10 @@ Source of the site served at **https://ateflaw.com**. It is a static site: plain
 ## What is here
 
 ```
-index.html            root page of ateflaw.com
-style.css             root page styles
-assets/               root page images
+index.html            root page of ateflaw.com (self-contained: no external requests)
+assets/               css, self-hosted fonts, images — including case evidence crops
+apps/                 one page per lawyer app: meead.html, agenda.html (direct APK links)
+style.css             styles of the old root page, kept so nothing 404s
 profile/              the profile page — https://ateflaw.com/profile/
   index.html          all page copy lives here (Arabic and English)
   style.css           profile page styles, print rules included
@@ -37,10 +38,17 @@ Copy the result to `profile/cv.pdf` before deploying. WeasyPrint is deliberate: 
 
 ## Deploying
 
-1. Open the Cloudflare dashboard, Workers & Pages, project `spring-sunset-9019`, production, and upload the static files.
-2. Every upload must contain the **full** file set: root files, `assets/`, and the whole `profile/` tree including fonts and images. A partial upload removes whatever is missing.
-3. `index.html`, `style.css` and `assets/article-*.png` at the root belong to the existing site. Change them only on purpose.
-4. Check the result at `https://ateflaw.com/profile/?v=<n>` and `https://ateflaw.com/profile/cv.pdf`.
+The Worker is `spring-sunset-9019` (custom domain `ateflaw.com`). Deploy from the repository root:
+
+```sh
+npx wrangler deploy        # reads wrangler.toml, which points at this folder
+```
+
+Wrangler is required: the dashboard uploader only accepts HTML, CSS and JS, so it cannot publish the fonts and images this site needs.
+
+Every deploy must contain the **full** file set — root files, `assets/`, `apps/` and the whole `profile/` tree — because a deploy replaces the asset manifest. `profile/` is a separate page: leave it untouched unless the profile itself changes.
+
+Check the result at `https://ateflaw.com/`, `https://ateflaw.com/apps/meead.html`, `https://ateflaw.com/apps/agenda.html`, and `https://ateflaw.com/profile/`.
 
 ## Contributing
 

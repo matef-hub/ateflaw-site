@@ -1,248 +1,1702 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!--
+  ATEFLAW — ateflaw.com
+  أماكن التعديل السريعة:
+    - بيانات التواصل (البريد + واتساب): CONTACT_CODES في آخر الصفحة، مش مكتوبة كنص.
+    - الخدمات: SERVICES_DATA.   المقالات: ARTICLES_DATA.
+    - قسم الأعمال: WORK_DATA.   برامج المحامين: في مجلد apps/.
+  الصفحة مستقلة بالكامل: مفيش أي طلب لملف من خارج الموقع (خطوط وصور محلية).
+-->
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>محمد عاطف - مستشار قانوني ومطور حلول</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- External CSS -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATEFLAW | مكتب محمد عاطف للمحاماة والاستشارات القانونية</title>
+  <meta name="description" content="مكتب محمد عاطف للمحاماة والاستشارات القانونية وتطوير حلول Legal Tech في الإسكندرية، مصر." />
+
+  <!-- الخطوط محلية: Amiri + IBM Plex Sans Arabic (بدون Google Fonts) -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+
+  <!-- أيقونات Lucide محلية -->
+  <script src="assets/js/lucide.min.js"></script>
+
+  <style>
+    body {
+      font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+      background-color: #F5F1E9;
+      color: #1E1712;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* High-Fashion Delicate Serif Display (Weight 400 — Airy, Not Heavy!) */
+    .font-display {
+      font-family: "Amiri", Georgia, serif;
+      font-weight: 400;
+    }
+
+    /* Concave-Notched Ticket Button (Espresso & White Variants) */
+    .btn-notched,
+    .btn-notched-white {
+      position: relative;
+      border-radius: 0;
+      -webkit-mask:
+        radial-gradient(circle 7px at 0 0, transparent 98%, #000 100%) top left,
+        radial-gradient(circle 7px at 100% 0, transparent 98%, #000 100%) top right,
+        radial-gradient(circle 7px at 0 100%, transparent 98%, #000 100%) bottom left,
+        radial-gradient(circle 7px at 100% 100%, transparent 98%, #000 100%) bottom right;
+      -webkit-mask-size: 51% 51%;
+      -webkit-mask-repeat: no-repeat;
+      mask:
+        radial-gradient(circle 7px at 0 0, transparent 98%, #000 100%) top left,
+        radial-gradient(circle 7px at 100% 0, transparent 98%, #000 100%) top right,
+        radial-gradient(circle 7px at 0 100%, transparent 98%, #000 100%) bottom left,
+        radial-gradient(circle 7px at 100% 100%, transparent 98%, #000 100%) bottom right;
+      mask-size: 51% 51%;
+      mask-repeat: no-repeat;
+      transition: background-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+    }
+    .btn-notched {
+      background-color: #463218;
+      color: #FAF7F1;
+    }
+    .btn-notched:hover {
+      background-color: #5D4322;
+      transform: translateY(-1px);
+    }
+    .btn-notched-white {
+      background-color: #FAF7F1;
+      color: #241B16;
+    }
+    .btn-notched-white:hover {
+      background-color: #E7DEC9;
+      transform: translateY(-1px);
+    }
+
+    /* Sticky Minimal Header */
+    .editorial-header {
+      background: rgba(245, 241, 233, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Hero Ambient Radial Warmth */
+    .hero-warm-glow {
+      background: radial-gradient(
+        ellipse 42% 48% at 50% 58%,
+        rgba(201, 164, 107, 0.22) 0%,
+        rgba(201, 164, 107, 0.07) 48%,
+        transparent 75%
+      );
+    }
+
+    /* Thin Hairline Architectural Frame */
+    .hero-hairline-frame {
+      border: 1px solid rgba(158, 120, 67, 0.22);
+      transform: perspective(900px) rotateX(5deg);
+    }
+
+    /* Giant Ultra-Faint Watermark */
+    .ghost-watermark {
+      font-family: "Amiri", Georgia, serif;
+      font-weight: 400;
+      color: rgba(196, 178, 148, 0.24);
+      letter-spacing: 0.16em;
+      user-select: none;
+      pointer-events: none;
+      line-height: 0.82;
+    }
+
+    .sculpture-shadow {
+      filter: drop-shadow(0 26px 24px rgba(30, 23, 18, 0.20));
+    }
+    .gavel-shadow {
+      filter: drop-shadow(0 14px 12px rgba(30, 23, 18, 0.22));
+    }
+
+    /* Rotating Circular Stamp */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 24s linear infinite;
+    }
+    .badge-orbit:hover .spin-slow {
+      animation-duration: 10s;
+    }
+
+    /* Concave Arch Backdrop (Matches Reference Attorney/Metrics Block) */
+    .concave-stage {
+      background: #E8DDD2;
+      clip-path: polygon(0% 0%, 100% 0%, 96% 50%, 100% 100%, 0% 100%, 4% 50%);
+    }
+
+    /* Organic Tilted Frame in Dark Espresso Band */
+    .organic-tilt {
+      transform: rotate(-1.6deg);
+      box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s ease;
+    }
+    .organic-tilt:hover {
+      transform: rotate(0deg);
+    }
+
+    /* Dark Espresso Band Ambient Light */
+    .espresso-band-glow {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(201, 164, 107, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(158, 120, 67, 0.10) 0%, transparent 45%),
+        #241B16;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(24, 18, 14, 0.70);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    /* ================= قسم «أعمال» — شريط ملف القضية ================= */
+    .case-band {
+      background:
+        radial-gradient(ellipse 58% 52% at 82% 8%, rgba(201, 164, 107, 0.14) 0%, transparent 58%),
+        radial-gradient(ellipse 46% 42% at 8% 92%, rgba(158, 120, 67, 0.11) 0%, transparent 60%),
+        #1E1712;
+    }
+    .case-hairline { border-color: rgba(194, 168, 130, 0.26); }
+    .case-label {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: #C9A46B;
+      font-weight: 400;
+    }
+    .case-ghost {
+      font-family: "Amiri", Georgia, serif;
+      font-size: clamp(6rem, 12vw, 10.5rem);
+      color: rgba(201, 164, 107, 0.07);
+      line-height: 0.78;
+      letter-spacing: 0.01em;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      top: 19rem;
+      left: 0;
+    }
+    @media (max-width: 1023px) {
+      .case-ghost { display: none; }
+    }
+    .case-no {
+      font-family: "Amiri", Georgia, serif;
+      color: #FAF7F1;
+      line-height: 0.9;
+      font-size: clamp(3.2rem, 9vw, 5.6rem);
+      letter-spacing: -0.01em;
+    }
+    .case-no em { font-style: normal; color: #C9A46B; }
+    .case-title {
+      font-family: "Amiri", Georgia, serif;
+      color: #FAF7F1;
+      line-height: 1.35;
+      font-size: clamp(1.55rem, 3.1vw, 2.35rem);
+    }
+    .case-pillar-no {
+      font-family: "Amiri", Georgia, serif;
+      color: rgba(201, 164, 107, 0.55);
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    /* ختم المنطوق — خاتم حبر على ورق */
+    .verdict-seal {
+      position: relative;
+      width: clamp(150px, 40vw, 186px);
+      height: clamp(150px, 40vw, 186px);
+      border-radius: 9999px;
+      border: 1.5px solid rgba(201, 164, 107, 0.62);
+      transform: rotate(-7deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #C9A46B;
+      padding: 18px;
+    }
+    .verdict-seal::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(201, 164, 107, 0.34);
+    }
+    .verdict-seal::after {
+      content: "";
+      position: absolute;
+      inset: 15px;
+      border-radius: 9999px;
+      border: 1px solid rgba(201, 164, 107, 0.16);
+    }
+    .verdict-seal .seal-word {
+      font-family: "Amiri", Georgia, serif;
+      font-size: 1.45rem;
+      line-height: 1.2;
+      margin: 6px 0 4px;
+    }
+    .verdict-seal .seal-sub { font-size: 9.5px; line-height: 1.7; opacity: 0.85; }
+    .case-plate {
+      display: grid;
+      gap: 1rem;
+      border-top: 1px solid rgba(201, 164, 107, 0.16);
+      padding-top: 1.5rem;
+    }
+    @media (min-width: 1024px) {
+      .case-plate { grid-template-columns: 1.6fr 1fr; gap: 2.25rem; align-items: start; }
+    }
+    .case-plate-shot {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid rgba(201, 164, 107, 0.22);
+      background: #fff;
+      cursor: zoom-in;
+      line-height: 0;
+      transition: border-color .3s;
+    }
+    .case-plate-shot img { display: block; width: 100%; height: auto; }
+    .case-plate-shot:hover { border-color: rgba(201, 164, 107, 0.55); }
+    .plate-box {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: #0e0a08;
+    }
+    .plate-box.is-open { display: flex; }
+    .plate-inner { max-width: min(94vw, 1100px); text-align: center; }
+    .plate-scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: rgba(201, 164, 107, 0.55) rgba(255, 255, 255, 0.06); }
+    .plate-scroll::-webkit-scrollbar { height: 7px; }
+    .plate-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.07); }
+    .plate-scroll::-webkit-scrollbar-thumb { background: rgba(201, 164, 107, 0.6); border-radius: 4px; }
+    .plate-hint { display: none; margin-top: 0.65rem; font-size: 12px; color: rgba(201, 164, 107, 0.92); letter-spacing: 0.02em; }
+    .plate-edge { display: none; }
+    @media (max-width: 767px) {
+      .plate-box { padding: 0.75rem; }
+      .plate-inner { width: 100%; max-width: none; }
+      .plate-wrap { position: relative; }
+      .plate-wrap .plate-edge {
+        display: block; position: absolute; top: 0; bottom: 7px; left: 0; width: 30px;
+        pointer-events: none;
+        background: linear-gradient(to left, rgba(14, 10, 8, 0), rgba(14, 10, 8, 0.92));
+      }
+      .plate-scroll { max-height: 68vh; }
+      .plate-box .plate-scroll img { max-width: none; width: 660px; max-height: none; margin: 0; }
+      .plate-hint { display: block; }
+      .plate-cap { font-size: 12.5px; line-height: 1.65; color: rgba(232, 228, 223, 0.9); }
+    }
+    .plate-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      margin: 0 auto;
+      border: 1px solid rgba(201, 164, 107, 0.3);
+      background: #fff;
+    }
+    .plate-cap { margin-top: 0.9rem; font-size: 11px; color: rgba(214, 211, 209, 0.78); letter-spacing: 0.02em; }
+    .plate-close {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      width: 2.75rem;
+      height: 2.75rem;
+      font-size: 1.15rem;
+      line-height: 1;
+      background: rgba(10, 8, 6, 0.75);
+      border: 1px solid rgba(201, 164, 107, 0.55);
+      color: #faf7f1;
+      background: transparent;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    @media (max-width: 639px) { .case-dot { display: none; } }
+    .case-quote {
+      border-right: 2px solid rgba(201, 164, 107, 0.55);
+      padding-right: 18px;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F5F1E9; }
+    ::-webkit-scrollbar-thumb { background: #C2A882; }
+    ::-webkit-scrollbar-thumb:hover { background: #463218; }
+  </style>
+
+  <!-- Tailwind مُجمَّع لهذه الصفحة فقط (بدون CDN) -->
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
 </head>
-<body>
+<body class="antialiased selection:bg-bronze-light/30 selection:text-espresso">
 
-    <!-- Navbar -->
-    <header>
-        <div class="container">
-            <nav>
-                <div class="logo">
-                    <i class="fas fa-scale-balanced"></i>
-                    <span>ATELAW</span>
-                </div>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#home">الرئيسية</a></li>
-                    <li><a href="#services">الخدمات</a></li>
-                    <li><a href="#smart">Smart Lawyer</a></li>
-                    <li><a href="#articles">المقالات</a></li>
-                    <li><a href="#ai">AI Assistant</a></li>
-                    <li><a href="#contact">تواصل معنا</a></li>
-                </ul>
-                <button class="hamburger" type="button" aria-label="فتح القائمة" aria-controls="navLinks" aria-expanded="false" onclick="toggleMenu()">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </nav>
+  <!-- ================= MINIMALIST HEADER ================= -->
+  <header class="editorial-header sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Brand -->
+        <a href="#home" class="flex items-center gap-2 shrink-0">
+          <span class="font-display text-2xl tracking-wide text-espresso">ATEFLAW</span>
+        </a>
+
+        <!-- Centered Spacious Navigation -->
+        <nav class="hidden md:flex items-center gap-9 text-xs font-normal tracking-wide text-stone-700" aria-label="التنقل الرئيسي">
+          <a href="#home" class="hover:text-bronze transition-colors">الرئيسية</a>
+          <a href="#services" class="hover:text-bronze transition-colors">الخدمات</a>
+          <a href="#work" class="hover:text-bronze transition-colors">أعمال</a>
+          <a href="#about" class="hover:text-bronze transition-colors">عن المكتب</a>
+          <a href="#smart-tech" class="hover:text-bronze transition-colors">Smart Lawyer</a>
+          <a href="#apps" class="hover:text-bronze transition-colors">برامج المحامين</a>
+          <a href="#articles" class="hover:text-bronze transition-colors">المقالات</a>
+          <a href="#contact" class="hover:text-bronze transition-colors">تواصل معنا</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="openSearchBtn"
+            type="button"
+            title="بحث سريع (Ctrl+K)"
+            aria-label="بحث سريع"
+            class="p-2 text-stone-600 hover:text-espresso transition-colors"
+          >
+            <i data-lucide="search" class="w-4 h-4 stroke-[1.5]"></i>
+          </button>
+
+          <button
+            type="button"
+            data-open-consult=""
+            class="btn-notched hidden sm:inline-flex items-center justify-center px-6 py-2.5 text-xs font-medium tracking-wider"
+          >
+            احجز استشارة
+          </button>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="فتح القائمة"
+            class="md:hidden p-2 text-espresso"
+          >
+            <i data-lucide="menu" class="w-5 h-5 stroke-[1.5]"></i>
+          </button>
         </div>
-    </header>
-
-    <!-- Side Socials -->
-    <div class="social-sidebar">
-        <a href="https://wa.me/201019393666" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
-        <a href="tel:+201019393666" aria-label="اتصال"><i class="fas fa-phone"></i></a>
-        <a href="mailto:moateflawyer@gmail.com" aria-label="البريد الإلكتروني"><i class="fas fa-envelope"></i></a>
+      </div>
     </div>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero-grid">
-                <div class="hero-content">
-                    <h1>محمد عاطف</h1>
-                    <h2>محام ومستشار قانوني <br> <span class="gold-text">ومطور حلول Legal Tech</span></h2>
-                    <p>حيث تلتقي الخبرة القانونية بالتكنولوجيا الحديثة. محامٍ، ومطور تقني، ومتحمس للابتكار.</p>
-                    <div class="hero-buttons">
-                        <a href="#contact" class="btn-gold">احجز استشارة <i class="fas fa-calendar"></i></a>
-                        <a href="#services" class="btn-outline">مكتبة الأحكام والملفات <i class="fas fa-folder-open"></i></a>
-                    </div>
-                </div>
-                <div class="hero-img">
-                    <img src="assets/myphoto.png" alt="محمد عاطف">
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-bronze-line/60 bg-cream px-6 py-4 space-y-2.5 shadow-lg">
+      <a href="#home" class="mobile-nav-link block py-1.5 text-sm text-espresso hover:text-bronze">الرئيسية</a>
+      <a href="#services" class="mobile-nav-link block py-1.5 text-sm text-espresso hover:text-bronze">الخدمات</a>
+      <a href="#work" class="mobile-nav-link block py-1.5 text-sm text-espresso hover:text-bronze">أعمال</a>
+      <a href="#about" class="mobile-nav-link block py-1.5 text-sm text-espresso hover:text-bronze">عن المكتب</a>
+      <a href="#smart-tech" class="mobile-nav-link block py-1.5 text-sm text-espresso hover:text-bronze">Smart Lawyer</a>
+      <a href="#apps" class="mobile-nav-link block py-1.5 text-sm text-espresso hover:text-bronze">برامج المحامين</a>
+      <a href="#articles" class="mobile-nav-link block py-1.5 text-sm text-espresso hover:text-bronze">المقالات</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 text-sm text-espresso hover:text-bronze">تواصل معنا</a>
+      <div class="pt-2">
+        <button type="button" data-open-consult="" class="btn-notched w-full py-2.5 text-xs font-medium">احجز استشارة</button>
+      </div>
+    </div>
+  </header>
 
-    <!-- Stats -->
-    <section class="stats">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <i class="fas fa-scale-balanced"></i>
-                    <h3>+500</h3>
-                    <p>قضية تمت متابعتها</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-users"></i>
-                    <h3>+100</h3>
-                    <p>عميل داخل وخارج مصر</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-award"></i>
-                    <h3>+10</h3>
-                    <p>سنوات خبرة في المجال القانوني</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-code"></i>
-                    <h3>+3</h3>
-                    <p>مشاريع تقنية تم تطويرها</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- ================= SECTION 1: GALLERY EDITORIAL HERO ================= -->
+  <section id="home" class="relative overflow-hidden bg-alabaster pt-4 pb-12 sm:pt-6 sm:pb-16">
+    <div class="hero-warm-glow absolute inset-0 pointer-events-none"></div>
 
-    <!-- Services -->
-    <section class="services" id="services">
-        <div class="container">
-            <h2 class="section-title">الخدمات القانونية</h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <i class="fas fa-gavel"></i>
-                    <h3>القضايا المدنية</h3>
-                    <p>تمثيل العميل في جميع القضايا المدنية والتجارية والأسرية.</p>
-                    <a href="#" class="service-link">المزيد <i class="fas fa-arrow-left"></i></a>
-                </div>
-                <div class="service-card">
-                    <i class="fas fa-building"></i>
-                    <h3>قضايا الشركات</h3>
-                    <p>تأسيس الشركات وصياغة العقود التجارية والتراخيص.</p>
-                    <a href="#" class="service-link">المزيد <i class="fas fa-arrow-left"></i></a>
-                </div>
-                <div class="service-card">
-                    <i class="fas fa-file-signature"></i>
-                    <h3>صياغة العقود</h3>
-                    <p>صياغة ومراجعة جميع أنواع العقود لتجنب النزاعات.</p>
-                    <a href="#" class="service-link">المزيد <i class="fas fa-arrow-left"></i></a>
-                </div>
-                <div class="service-card">
-                    <i class="fas fa-user-tie"></i>
-                    <h3>الاستشارات القانونية</h3>
-                    <p>تقديم الاستشارات القانونية المتخصصة لشركتك.</p>
-                    <a href="#" class="service-link">المزيد <i class="fas fa-arrow-left"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
 
-    <!-- Smart Lawyer -->
-    <section class="smart-lawyer" id="smart">
-        <div class="container">
-            <h2 class="section-title">Smart Lawyer <br><small>منصة الإدارة القانونية لشركات المقاولات</small></h2>
-            <div class="smart-content">
-                <div class="smart-text">
-                    <p>منصة متكاملة لإدارة مستندات الشركات والمؤسسات وتتبع المواعيد، إدارة العقود، وتقارير ذكية. صممت خصيصاً لتسهيل العمل القانوني اليومي.</p>
-                    <div class="smart-features">
-                        <span><i class="fas fa-folder"></i> إدارة الملفات</span>
-                        <span><i class="fas fa-calendar"></i> المواعيد</span>
-                        <span><i class="fas fa-chart-line"></i> التقارير</span>
-                    </div>
-                    <br>
-                    <a href="#" class="btn-gold">عرض المنصة <i class="fas fa-arrow-left"></i></a>
-                </div>
-                <div class="smart-image">
-                    <img src="assets/dashboard.png" alt="Dashboard">
-                </div>
-            </div>
-        </div>
-    </section>
+      <!-- Delicate Airy 2-Line Monumental Display Title (Weight 400) -->
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="font-display text-5xl sm:text-6xl lg:text-[4.6rem] text-espresso leading-[1.14] tracking-normal">
+          استشارات قانونية
+          <span class="block">بمعايير استثنائية</span>
+        </h1>
+      </div>
 
-    <!-- Blog / Articles -->
-    <section class="blog-section" id="articles">
-        <div class="container">
-            <h2 class="section-title">أحدث المقالات القانونية</h2>
-            <div class="blog-grid">
-                <div class="blog-card">
-                    <div class="blog-img article-1">
-                        <span class="blog-date">يونيو 2026</span>
-                    </div>
-                    <div class="blog-content">
-                        <h4>إجراءات إقامة الدعوى</h4>
-                        <p>شرح تفصيلي لكيفية رفع الدعوى في المحاكم المصرية.</p>
-                        <a href="#" class="service-link">قراءة المزيد</a>
-                    </div>
-                </div>
-                <div class="blog-card">
-                    <div class="blog-img article-2">
-                        <span class="blog-date">مايو 2026</span>
-                    </div>
-                    <div class="blog-content">
-                        <h4>الفرق بين الحكم والاستئناف</h4>
-                        <p>فهم درجات التقاضي وكيفية الطعن على الأحكام.</p>
-                        <a href="#" class="service-link">قراءة المزيد</a>
-                    </div>
-                </div>
-                <div class="blog-card">
-                    <div class="blog-img article-3">
-                        <span class="blog-date">أبريل 2026</span>
-                    </div>
-                    <div class="blog-content">
-                        <h4>عقود العمل في القانون المصري</h4>
-                        <p>حقوق وواجبات كل من صاحب العمل والعامل.</p>
-                        <a href="#" class="service-link">قراءة المزيد</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+      <!-- 3-Column Editorial Stage -->
+      <div class="relative mt-4 sm:mt-6">
 
-    <!-- AI Assistant -->
-    <section class="ai-assistant" id="ai">
-        <div class="container">
-            <div class="ai-container">
-                <div class="ai-text">
-                    <h2>مساعد الذكاء الاصطناعي <br><span class="gold-text">AI Legal Assistant</span></h2>
-                    <p>يمكنك الآن الحصول على استشارات قانونية أولية عبر الذكاء الاصطناعي. متاح 24 ساعة لمساعدتك في الإجابة عن استفساراتك القانونية الشائعة.</p>
-                    <a href="https://chatgpt.com/g/g-691066d3900081919fd61d3026396393-ms-d-lmhmy-lmsry" class="btn-gold">ابدأ المحادثة <i class="fas fa-robot"></i></a>
-                </div>
-                <div class="ai-img">
-                    <i class="fas fa-robot"></i>
-                </div>
-            </div>
+        <!-- Giant Ghost Watermark Behind Statue -->
+        <div class="ghost-watermark hidden sm:block absolute inset-x-0 bottom-5 text-center text-[6.5rem] md:text-[9.5rem] lg:text-[11.5rem] z-0">
+          ATEFLAW
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer id="contact">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h4>تواصل معنا</h4>
-                    <ul>
-                        <li><i class="fas fa-phone"></i>01019393666 2+ </li>
-                        <li><i class="fas fa-envelope"></i>moateflawyer@gmail.com</li>
-                        <li><i class="fas fa-map-marker-alt"></i> الإسكندرية - مصر</li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>خدماتنا</h4>
-                    <ul>
-                        <li><a href="#">القضايا المدنية</a></li>
-                        <li><a href="#">قضايا الشركات</a></li>
-                        <li><a href="#">صياغة العقود</a></li>
-                        <li><a href="#">الاستشارات</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>روابط سريعة</h4>
-                    <ul>
-                        <li><a href="#home">الرئيسية</a></li>
-                        <li><a href="#smart">Smart Lawyer</a></li>
-                        <li><a href="#articles">المقالات</a></li>
-                        <li><a href="#ai">AI Assistant</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>عن الشركة</h4>
-                    <p>مكتب محاماة يجمع بين الخبرة القانونية والتكنولوجيا الحديثة لتقديم خدمات قانونية متميزة.</p>
-                </div>
+        <!-- Ultra-Thin Architectural Hairline Rectangle -->
+        <div class="hero-hairline-frame hidden md:block absolute top-12 bottom-10 left-[17%] right-[17%] z-0 pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-6 md:gap-4">
+
+          <!-- Right Column (RTL): Minimal Down Arrow + Crisp Specialization + Floating Gavel -->
+          <div class="md:col-span-3 flex flex-col justify-between md:min-h-[370px] order-2 md:order-1 text-center md:text-right">
+            <div class="space-y-2.5 md:pt-14">
+              <a href="#services" class="inline-flex items-center justify-center text-espresso hover:text-bronze transition-colors" aria-label="الانتقال للخدمات">
+                <i data-lucide="arrow-down" class="w-4 h-4 stroke-[1.3]"></i>
+              </a>
+              <p class="text-sm font-normal text-espresso leading-7">
+                محاماة متخصصة في القضايا المدنية، تأسيس الشركات، وصياغة العقود.
+              </p>
+              <p class="text-[11px] font-light text-stone-500">
+                محمد عاطف — الإسكندرية، مصر
+              </p>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Atelaw. جميع الحقوق محفوظة. تصميم وتطوير محمد عاطف.</p>
+
+            <!-- Floating Mini Gavel -->
+            <div class="hidden md:flex justify-start pt-6">
+              <img
+                src="assets/img/gavel.png"
+                alt="مطرقة العدالة"
+                class="gavel-shadow w-24 lg:w-28 h-auto object-contain select-none"
+              />
             </div>
+          </div>
+
+          <!-- Centerpiece: Sculptural Bronze Lady Justice -->
+          <div class="md:col-span-6 flex flex-col items-center justify-center order-1 md:order-2">
+            <div class="relative w-full max-w-[280px] sm:max-w-[320px] lg:max-w-[350px] mx-auto">
+              <img
+                src="assets/img/justice-statue.png"
+                alt="تمثال سيدة العدالة البرونزي"
+                class="sculpture-shadow w-full h-auto object-contain mx-auto relative z-10"
+              />
+              <div class="w-44 h-4 mx-auto -mt-3 rounded-full bg-espresso/15 blur-md"></div>
+            </div>
+          </div>
+
+          <!-- Left Column (RTL): Short Editorial Note + Circular Rotating Stamp -->
+          <div class="md:col-span-3 flex flex-col justify-between md:min-h-[370px] order-3 text-center md:text-right">
+            <div class="md:pt-12">
+              <p class="text-xs sm:text-[13px] font-light text-stone-600 leading-7">
+                نراجع الوقائع والمستندات بدقة، ونحدد المركز القانوني والخطوات العملية بوضوح، مع متابعة رقمية منضبطة تحمي مصالحك.
+              </p>
+            </div>
+
+            <!-- Rotating Circular Stamp (Visible Outer Ring + Clean Play/Arrow Center) -->
+            <div class="flex justify-center md:justify-end pt-6 md:pb-6">
+              <button
+                type="button"
+                data-open-consult=""
+                aria-label="احجز استشارة قانونية"
+                class="badge-orbit group relative w-24 h-24 flex items-center justify-center focus:outline-none"
+              >
+                <span class="absolute inset-1 rounded-full border border-dashed border-bronze/55 spin-slow"></span>
+                <span class="absolute inset-3.5 rounded-full border border-bronze/30"></span>
+                <span class="relative z-10 w-9 h-9 rounded-full bg-cream border border-bronze-line group-hover:bg-espresso-btn group-hover:text-cream group-hover:border-espresso-btn text-espresso flex items-center justify-center transition-colors shadow-sm">
+                  <i data-lucide="arrow-up-left" class="w-4 h-4 stroke-[1.5]"></i>
+                </span>
+                <span class="sr-only">احجز استشارة</span>
+              </button>
+            </div>
+          </div>
+
         </div>
-    </footer>
+      </div>
+    </div>
+  </section>
 
-    <!-- External JS -->
-    <script src="app.js"></script>
+  <!-- ================= SECTION 2: BORDERLESS EDITORIAL PRACTICE AREAS ================= -->
+  <section id="services" class="py-16 sm:py-24 bg-alabaster">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-xl mx-auto mb-14 space-y-3">
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.75rem] text-espresso leading-tight">
+          المجالات التي نمارس فيها القانون
+        </h2>
+        <p class="text-xs sm:text-sm font-light text-stone-500 leading-7">
+          نقدم منظومة متكاملة من الخدمات القانونية للأفراد والشركات بدراسة متأنية لكل ملف قبل اتخاذ أي إجراء.
+        </p>
+      </div>
+
+      <!-- Ultra-Clean Open Grid (Zero Heavy Borders — Matches Reference) -->
+      <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-x-8 gap-y-10">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 3: WORK — CASE FILE BAND =================
+       قسم «أعمال»: ملف قضية حقيقي. النصوص هنا ثابتة في الماركب، والتفاصيل الكاملة في WORK_DATA أسفل الصفحة. -->
+  <section id="work" class="case-band relative overflow-hidden py-20 sm:py-28 text-cream">
+    <div class="case-ghost absolute" aria-hidden="true">83/3ق</div>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-7 border-b case-hairline">
+        <div class="space-y-2.5">
+          <p class="case-label">أعمال · ملف من المكتب</p>
+          <h2 class="font-display text-3xl sm:text-4xl text-cream leading-snug">قضية تُقرأ من أوراقها</h2>
+        </div>
+        <p class="text-xs font-light text-stone-400 leading-7 max-w-sm">
+          ملف حقيقي من العمل، بأسماء الأفراد محجوبة. المحكمة وأرقام القضايا كما وردت في الأوراق.
+        </p>
+      </div>
+
+      <div class="pt-10 sm:pt-14">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-bronze-light">
+          <span>محكمة الإسكندرية الاقتصادية</span>
+          <span class="case-dot w-5 h-px bg-bronze/45"></span>
+          <span>الدائرة الاستئنافية الأولى</span>
+          <span class="case-dot w-5 h-px bg-bronze/45"></span>
+          <span>3 مارس 2013</span>
+        </div>
+
+        <div class="mt-5 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-12">
+          <div class="max-w-2xl space-y-4">
+            <h3 class="case-no">83/3<em>ق</em></h3>
+            <p class="text-[11px] text-stone-500">القضية رقم 83 لسنة 3ق اقتصادية الإسكندرية</p>
+            <h4 class="case-title pt-2">
+              دعوى بنك على كفيل بمقتضى اتفاق تسوية
+            </h4>
+            <p class="text-sm font-light text-stone-300/90 leading-8">
+              بنك بلوم مصر يطالب كفيلاً متضامناً بمديونية الشركة الدولية لصناعة الأغذية (جراتسيا)، ثبّتها اتفاق تسوية في 62,609,000 جنيه، ويستند إلى البند الخامس من الاتفاق نفسه، الذي يعتبر الاتفاق لاغياً وكأن لم يكن.
+            </p>
+          </div>
+
+          <div class="shrink-0 lg:pt-3">
+            <div class="border-t case-hairline pt-4 lg:w-56 space-y-3">
+              <div>
+                <p class="case-label">الطرفان</p>
+                <p class="text-xs font-light text-stone-300 mt-1.5 leading-6">بنك بلوم مصر<br />وكفيل شركة جراتسيا</p>
+              </div>
+              <div>
+                <p class="case-label">النتيجة</p>
+                <p class="text-xs font-light text-stone-300 mt-1.5 leading-6">رفض الدعوى<br />وإلزام البنك بالمصاريف</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 sm:mt-16 pt-8 border-t case-hairline">
+        <p class="case-label">ما بُني عليه الدفاع</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 mt-7">
+          <div class="space-y-2">
+            <p class="case-pillar-no">01</p>
+            <h5 class="text-sm font-medium text-cream">السند هو الاتفاق وحده</h5>
+            <p class="text-xs font-light text-stone-400 leading-6">الدعوى أقيمت على اتفاق التسوية، لا على عقود التسهيلات التي لم تُعرض على الخبرة ولم تُسند إليها المطالبة.</p>
+          </div>
+          <div class="space-y-2">
+            <p class="case-pillar-no">02</p>
+            <h5 class="text-sm font-medium text-cream">البند الخامس يعمل ضد من تمسك به</h5>
+            <p class="text-xs font-light text-stone-400 leading-6">لمّا اعتبر البنك الاتفاق لاغياً بمقتضى بنده الخامس، سقط مع الاتفاق ما بُني عليه، فلم يبقَ سند يُطالب به.</p>
+          </div>
+          <div class="space-y-2">
+            <p class="case-pillar-no">03</p>
+            <h5 class="text-sm font-medium text-cream">طلب عارض بكشف الحساب</h5>
+            <p class="text-xs font-light text-stone-400 leading-6">طُلب إلزام البنك بتقديم أصول عقود التسهيلات وكشوف الحساب، وندب لجنة خبراء، وبراءة ذمة الموكل من مبلغ الاتفاق.</p>
+          </div>
+          <div class="space-y-2">
+            <p class="case-pillar-no">04</p>
+            <h5 class="text-sm font-medium text-cream">مسار الشيكات</h5>
+            <p class="text-xs font-light text-stone-400 leading-6">شيكات الاتفاق نفسها استُخدمت في دعاوى جنائية، دُفع فيها بخلو الصك من بياناته الإلزامية وبسابقة الفصل فيها.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 sm:mt-16 pt-8 border-t case-hairline grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-3 flex justify-center lg:justify-start">
+          <div class="verdict-seal">
+            <span class="case-label">المنطوق</span>
+            <span class="seal-word">رفض الدعوى</span>
+            <span class="seal-sub">وإلزام البنك بالمصاريف<br />وأتعاب المحاماة</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 case-quote">
+          <p class="font-display text-base sm:text-lg text-cream leading-9">
+            «حكمت المحكمة: أولاً: في الدعوى الأصلية برفضها وألزمت المدعى بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة. ثانياً: في الطلب العارض: بعدم قبول دعواه وألزمت المدعى فيه بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة.»
+          </p>
+          <p class="text-[11px] text-stone-500 mt-3">منطوق الحكم — صفحة 5. المدعى في الدعوى الأصلية هو البنك.</p>
+        </div>
+
+        <div class="lg:col-span-3 space-y-4">
+          <p class="text-xs font-light text-stone-400 leading-7">وبجلسة 6 يوليو 2013 حكمت المحكمة بعدم قبول التماس البنك، وتغريمه أربعمائة جنيه، وإلزامه بالمصاريف وأتعاب المحاماة.</p>
+          <button type="button" id="workCaseBtn" class="btn-notched-white px-6 py-2.5 text-xs font-medium tracking-wide inline-flex items-center gap-2">
+            <span>قراءة ملف القضية</span>
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5 stroke-[1.5]"></i>
+          </button>
+        </div>
+      </div>
+      <div class="mt-14 sm:mt-20 pt-8 border-t case-hairline">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2.5">
+            <p class="case-label">الأوراق · بالدليل</p>
+            <h3 class="font-display text-2xl sm:text-3xl text-cream leading-snug">المنطوق كما ورد في الأوراق</h3>
+          </div>
+          <p class="text-xs font-light text-stone-400 leading-7 max-w-sm">
+            مقتطفات مصوّرة من الحكم ومذكرة الدفاع، منسوخة كما هي من الملف. لا تحمل هذه المقتطفات أسماء أفراد. اضغط على أي صورة لتكبيرها.
+          </p>
+        </div>
+
+        <div class="mt-8 space-y-7 sm:space-y-8">
+          <figure class="case-plate">
+            <button type="button" class="case-plate-shot" data-plate="assets/img/case/plate-1.jpg" data-cap="منطوق الحكم في القضية 83 لسنة 3ق — صفحة 5" data-alt="مقتطف من صفحة 5 من الحكم يظهر منطوق الحكم">
+              <img src="assets/img/case/plate-1.jpg" alt="مقتطف من صفحة 5 من الحكم يظهر منطوق الحكم" loading="lazy" />
+            </button>
+            <figcaption>
+              <p class="case-label">الحكم · صفحة 5</p>
+              <p class="text-sm font-medium text-cream mt-2.5">منطوق الحكم في الدعوى الأصلية والطلب العارض</p>
+              <p class="text-xs font-light text-stone-400 leading-7 mt-2">محكمة الإسكندرية الاقتصادية — الدائرة الاستئنافية الأولى، 3 مارس 2013: رفض الدعوى، وإلزام المدعي — البنك — بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة، وعدم قبول الطلب العارض.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="case-plate">
+            <button type="button" class="case-plate-shot" data-plate="assets/img/case/plate-2.jpg" data-cap="حكم الالتماس — صفحة 9، جلسة 6 يوليو 2013" data-alt="مقتطف من صفحة 9 من حكم الالتماس يظهر منطوقه">
+              <img src="assets/img/case/plate-2.jpg" alt="مقتطف من صفحة 9 من حكم الالتماس يظهر منطوقه" loading="lazy" />
+            </button>
+            <figcaption>
+              <p class="case-label">حكم الالتماس · صفحة 9</p>
+              <p class="text-sm font-medium text-cream mt-2.5">عدم قبول الالتماس وتغريم مقدمه</p>
+              <p class="text-xs font-light text-stone-400 leading-7 mt-2">جلسة السبت 6 يوليو 2013: عدم قبول الالتماس المقدم من البنك، مع تغريم الملتمس بصفته بمبلغ أربعمائة جنيه وإلزامه بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="case-plate">
+            <button type="button" class="case-plate-shot" data-plate="assets/img/case/plate-3.jpg" data-cap="ترويسة مذكرة الدفاع الختامية — صفحة 1: اسم المحامي وصفته" data-alt="ترويسة مذكرة الدفاع الختامية تحمل اسم المحامي محمد عاطف وصفته وشعار المكتب">
+              <img src="assets/img/case/plate-3.jpg" alt="ترويسة مذكرة الدفاع الختامية تحمل اسم المحامي محمد عاطف وصفته وشعار المكتب" loading="lazy" />
+            </button>
+            <figcaption>
+              <p class="case-label">مذكرة الدفاع · صفحة 1</p>
+              <p class="text-sm font-medium text-cream mt-2.5">الترويسة: الورقة تحمل اسم من أعدّها</p>
+              <p class="text-xs font-light text-stone-400 leading-7 mt-2">ترويسة المذكرة الختامية في الجنحة رقم 16647 لسنة 2014 جنح باب شرق: اسم المحامي وصفته وشعار المكتب — الورقة نفسها تحمل اسم من أعدّها.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="plateBox" class="plate-box" aria-hidden="true" role="dialog" aria-modal="true">
+    <button type="button" id="plateClose" class="plate-close" aria-label="إغلاق">&times;</button>
+    <div class="plate-inner">
+      <div class="plate-wrap">
+        <div class="plate-scroll"><img id="plateImg" src="" alt="" /></div>
+        <span class="plate-edge" aria-hidden="true"></span>
+      </div>
+      <p class="plate-hint">اسحب أفقياً لقراءة باقي السطر</p>
+      <p id="plateCap" class="plate-cap"></p>
+    </div>
+  </div>
+
+  <!-- ================= SECTION 4: EXPERIENCE & FLOATING METRICS (CONCAVE STAGE) ================= -->
+  <section id="about" class="relative py-16 sm:py-24 bg-alabaster overflow-hidden">
+    <!-- Subtle Decorative Gavel Peeking from Edge (Matches Reference) -->
+    <img
+      src="assets/img/gavel.png"
+      alt=""
+      aria-hidden="true"
+      class="gavel-shadow hidden xl:block absolute top-16 -right-8 w-24 h-auto opacity-85 pointer-events-none select-none"
+    />
+
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-xl mx-auto mb-14">
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.6rem] text-espresso leading-tight">
+          خبرة قانونية موثوقة ونتائج ملموسة
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Right Column (RTL): Clean Editorial Copy -->
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-[11px] tracking-[0.18em] text-bronze font-medium">
+            مكتب محمد عاطف للمحاماة
+          </p>
+          <h3 class="font-display text-2xl sm:text-3xl text-espresso leading-snug">
+            استشارات وتمثيل قانوني برؤية مؤسسية حديثة
+          </h3>
+          <p class="text-xs sm:text-sm font-light text-stone-600 leading-7">
+            نجمع بين أكثر من ستة عشر عاماً من الممارسة القانونية في القضايا المدنية والتجارية وتأسيس الشركات وصياغة العقود، وبين تطوير أدوات إدارة رقمية تضبط المواعيد والتقارير للعملاء داخل مصر وخارجها.
+          </p>
+          <div class="pt-2">
+            <button type="button" data-open-consult="" class="text-xs font-medium text-bronze underline underline-offset-4 hover:text-espresso transition-colors">
+              اطلب تقييماً لموقفك القانوني
+            </button>
+          </div>
+        </div>
+
+        <!-- Left Column (RTL): Concave Architectural Visual + Floating White Stat Pills -->
+        <div class="lg:col-span-7 relative py-4">
+          <div class="relative max-w-md mx-auto">
+            <!-- Concave Soft Sand Backdrop -->
+            <div class="concave-stage p-5 sm:p-7">
+              <div class="overflow-hidden shadow-lg">
+                <img
+                  src="assets/img/courthouse.jpg"
+                  alt="عمارة قضائية كلاسيكية بإضاءة ذهبية"
+                  class="w-full h-auto object-cover aspect-[4/3]"
+                />
+              </div>
+            </div>
+
+            <!-- Floating White Stat Pill (Top Right) — 16 سنة خبرة -->
+            <div class="bg-white/95 backdrop-blur-sm shadow-xl shadow-espresso/8 border border-bronze-line/40 rounded-xl px-4 py-3 text-center absolute -top-2 -right-3 sm:-right-8 min-w-[118px]">
+              <div class="font-display text-2xl text-espresso leading-none">
+                <span class="stat-counter" data-target="16">16</span>
+              </div>
+              <p class="text-[10px] text-stone-500 mt-1">سنة خبرة</p>
+            </div>
+
+            <!-- Floating White Stat Pill (Bottom Left) — مشاريع تقنية -->
+            <div class="bg-white/95 backdrop-blur-sm shadow-xl shadow-espresso/8 border border-bronze-line/40 rounded-xl px-4 py-3 text-center absolute -bottom-3 -left-3 sm:-left-8 min-w-[130px]">
+              <div class="font-display text-2xl text-espresso leading-none">
+                +<span class="stat-counter" data-target="3">3</span>
+              </div>
+              <p class="text-[10px] text-stone-500 mt-1">مشاريع تقنية</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 5: DARK ESPRESSO BAND (BENEFITS & SMART LAWYER) ================= -->
+  <section id="smart-tech" class="espresso-band-glow py-20 sm:py-24 text-cream">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Right Column (RTL): Headline + Short Copy + White Notched CTA -->
+        <div class="lg:col-span-4 space-y-5">
+          <p class="text-[11px] tracking-[0.18em] text-bronze-light font-light">
+            SMART LAWYER · LEGAL TECH
+          </p>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.6rem] text-cream leading-snug">
+            ماذا نقدم لك في منظومة المكتب؟
+          </h2>
+          <p class="text-xs sm:text-sm font-light text-stone-300/90 leading-7">
+            نجمع بين التمثيل القانوني الدقيق ومنصة <strong class="text-cream font-medium">Smart Lawyer</strong> المطورة لإدارة مستندات وعقود شركات المقاولات وتتبع المواعيد والتقارير الذكية.
+          </p>
+          <div class="pt-2">
+            <button type="button" data-open-consult="طلب عرض توضيحي لمنصة Smart Lawyer" class="btn-notched-white px-6 py-2.5 text-xs font-medium tracking-wide">
+              اطلب عرضاً للمنصة
+            </button>
+          </div>
+        </div>
+
+        <!-- Center Column: Organic Tilted Framed Interactive Smart Lawyer Preview -->
+        <div class="lg:col-span-4">
+          <div class="organic-tilt bg-cream text-espresso p-5 border-4 border-cream">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-bronze-line/70">
+              <span class="font-display text-lg text-espresso">Smart Lawyer</span>
+              <span class="text-[10px] px-2 py-0.5 bg-sand text-espresso">معاينة تفاعلية</span>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex gap-1.5 mb-4" role="tablist" aria-label="تبويبات منصة Smart Lawyer">
+              <button type="button" data-sl-tab="files" class="sl-tab-btn flex-1 py-1.5 text-[11px] font-medium transition-colors bg-espresso-btn text-cream">
+                الملفات
+              </button>
+              <button type="button" data-sl-tab="deadlines" class="sl-tab-btn flex-1 py-1.5 text-[11px] font-medium transition-colors bg-alabaster text-stone-700 hover:bg-sand">
+                المواعيد
+              </button>
+              <button type="button" data-sl-tab="reports" class="sl-tab-btn flex-1 py-1.5 text-[11px] font-medium transition-colors bg-alabaster text-stone-700 hover:bg-sand">
+                التقارير
+              </button>
+            </div>
+
+            <!-- Dynamic Preview Content -->
+            <div id="smartLawyerPreview" class="min-h-[195px]">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Left Column (RTL): 3 Clean Borderless Editorial Pillars -->
+        <div class="lg:col-span-4 space-y-6 lg:pr-4">
+          <div class="space-y-1.5">
+            <h3 class="text-sm font-medium text-cream">إدارة ملفات ومستندات الشركات</h3>
+            <p class="text-xs font-light text-stone-400 leading-6">
+              أرشفة منظمة لعقود المقاولات والمستخلصات والوكالات مع سرعة الوصول لأي مستند في لحظات.
+            </p>
+          </div>
+          <div class="space-y-1.5 pt-4 border-t border-white/10">
+            <h3 class="text-sm font-medium text-cream">انضباط كامل للمواعيد والجلسات</h3>
+            <p class="text-xs font-light text-stone-400 leading-6">
+              متابعة دقيقة لمواعيد الجلسات والطعون وتجديد التراخيص وخطابات الضمان دون أي تأخير.
+            </p>
+          </div>
+          <div class="space-y-1.5 pt-4 border-t border-white/10">
+            <h3 class="text-sm font-medium text-cream">تقارير قانونية واضحة للإدارة</h3>
+            <p class="text-xs font-light text-stone-400 leading-6">
+              ملخصات دورية شفافة توضح موقف كل قضية أو عقد والخطوة القانونية التالية بوضوح.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION: LAWYER APPS =================
+       برامج المحامين — كل بطاقة تفتح صفحة البرنامج في مجلد apps/ -->
+  <section id="apps" class="py-16 sm:py-24 bg-cream border-y border-bronze-line/60">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-12">
+        <div>
+          <p class="text-[11px] tracking-[0.18em] text-bronze font-light mb-3">
+            LEGAL SOFTWARE · تطوير المكتب
+          </p>
+          <h2 class="font-display text-3xl sm:text-4xl text-espresso leading-snug">برامج المحامين</h2>
+        </div>
+        <p class="text-xs sm:text-sm font-light text-stone-600 leading-7 max-w-md">
+          تطبيقات صغيرة يعمل بها المحامي في يومه، يطوّرها المكتب ويطرحها للتحميل المباشر. لكل برنامج صفحته: ما يفعله، وإصداره، وحجمه، ورابط تحميله.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- ميعاد -->
+        <article class="app-card flex flex-col border border-bronze-line bg-alabaster p-6 sm:p-7">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="font-display text-2xl text-espresso">ميعاد</h3>
+              <p class="text-xs font-light text-stone-600 mt-1.5">حساب ومراجعة المواعيد القانونية المصرية</p>
+            </div>
+            <span class="shrink-0 text-[10px] px-2 py-0.5 bg-sand text-espresso tracking-wide">نسخة إصدار</span>
+          </div>
+          <p class="text-xs font-light text-stone-600 leading-7 mt-4">
+            يحسب آخر ميعاد للطعن أو الاستئناف أو المعارضة، ويعرض طريق الحساب كاملاً: الواقعة، والقاعدة المطبقة، وعدد الأيام، وأثر العطلات، ثم السند القانوني.
+          </p>
+          <dl class="mt-5 text-[11px]">
+            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">الإصدار</dt><dd class="text-espresso"><span class="ltr">1.1.4</span></dd></div>
+            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">الحجم</dt><dd class="text-espresso">4.5 ميجابايت</dd></div>
+            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">أندرويد</dt><dd class="text-espresso">7.0 وأحدث</dd></div>
+          </dl>
+          <a href="apps/meead.html" class="mt-auto pt-6 inline-flex items-center gap-2 text-xs font-medium text-espresso hover:text-bronze transition-colors">
+            صفحة البرنامج والتحميل
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5 stroke-[1.5]"></i>
+          </a>
+        </article>
+
+        <!-- الجلسات -->
+        <article class="app-card flex flex-col border border-bronze-line bg-alabaster p-6 sm:p-7">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="font-display text-2xl text-espresso">الجلسات</h3>
+              <p class="text-xs font-light text-stone-600 mt-1.5">أجندة يومية: الجلسات والتوكيلات وأوراق المحاضرين</p>
+            </div>
+            <span class="shrink-0 text-[10px] px-2 py-0.5 bg-sand text-espresso tracking-wide">نسخة تجريبية</span>
+          </div>
+          <p class="text-xs font-light text-stone-600 leading-7 mt-4">
+            جلسات اليوم والغد في مقدمة الشاشة، ولكل قضية توكيلها وأوراقها الإدارية، مع استرجاع بيانات الجلسة السابقة من رقم الدعوى.
+          </p>
+          <dl class="mt-5 text-[11px]">
+            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">الإصدار</dt><dd class="text-espresso"><span class="ltr">0.1.0-test.2</span></dd></div>
+            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">الحجم</dt><dd class="text-espresso">95.5 ميجابايت (<span class="ltr">arm64</span>)</dd></div>
+            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">أندرويد</dt><dd class="text-espresso">6.0 وأحدث</dd></div>
+          </dl>
+          <a href="apps/agenda.html" class="mt-auto pt-6 inline-flex items-center gap-2 text-xs font-medium text-espresso hover:text-bronze transition-colors">
+            صفحة البرنامج والتحميل
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5 stroke-[1.5]"></i>
+          </a>
+        </article>
+
+      </div>
+
+      <p class="text-[11px] font-light text-stone-500 mt-8 leading-7">
+        التطبيقات تُحمَّل من صفحات الإصدار الرسمية على GitHub. تثبيت أي تطبيق من خارج المتجر يحتاج السماح به مرة واحدة من إعدادات أندرويد.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 6: MINIMALIST LEGAL ARTICLES =================
+       المقالات بتتعدل من ARTICLES_DATA في السكريبت آخر الصفحة (معلّمة بتعليق واضح). -->
+  <section id="articles" class="py-16 sm:py-24 bg-alabaster border-b border-bronze-line/60">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="text-[11px] tracking-[0.18em] text-bronze font-medium mb-1">المعرفة القانونية</p>
+          <h2 class="font-display text-3xl sm:text-4xl text-espresso">أحدث المقالات والشروحات</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="articleFilters">
+          <button type="button" data-article-filter="all" class="article-filter-btn px-3.5 py-1.5 text-xs font-medium bg-espresso-btn text-cream transition-colors">
+            الكل
+          </button>
+          <button type="button" data-article-filter="litigation" class="article-filter-btn px-3.5 py-1.5 text-xs font-normal bg-transparent border border-bronze-line text-stone-700 hover:border-bronze transition-colors">
+            إجراءات التقاضي
+          </button>
+          <button type="button" data-article-filter="labor" class="article-filter-btn px-3.5 py-1.5 text-xs font-normal bg-transparent border border-bronze-line text-stone-700 hover:border-bronze transition-colors">
+            قانون العمل
+          </button>
+        </div>
+      </div>
+
+      <div id="articlesGrid" class="grid md:grid-cols-3 gap-8">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 7: SIGNATURE CLOSING CTA ("WANT A LAWYER? LET'S TALK") ================= -->
+  <section id="contact" class="py-20 sm:py-28 bg-alabaster">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-6">
+      <h2 class="font-display text-4xl sm:text-5xl text-espresso leading-tight">
+        هل تحتاج إلى استشارة قانونية؟
+      </h2>
+
+      <!-- Signature Horizontal Arrow CTA Row (Matches Reference) -->
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 py-2">
+        <button
+          type="button"
+          data-open-consult=""
+          class="px-6 py-2.5 border border-bronze-line bg-cream hover:border-espresso hover:bg-espresso-btn hover:text-cream text-xs font-medium text-espresso transition-colors"
+        >
+          تواصل معنا
+        </button>
+
+        <span class="hidden sm:inline-flex items-center text-stone-400">
+          <span class="w-16 h-px bg-stone-400"></span>
+          <i data-lucide="arrow-left" class="w-4 h-4 -mr-1 stroke-[1.3]"></i>
+        </span>
+
+        <button
+          type="button"
+          data-open-consult=""
+          class="font-display text-3xl sm:text-4xl text-espresso hover:text-bronze transition-colors"
+        >
+          لنتحدث الآن
+        </button>
+      </div>
+
+      <!-- Monumental email CTA — العنوان بيتكوّن في الجافاسكريبت وقت الضغط فقط -->
+      <div class="pt-1">
+        <button
+          type="button"
+          data-contact="email"
+          class="font-display text-2xl sm:text-4xl tracking-wider text-espresso hover:text-bronze transition-colors"
+        >
+          راسلنا بالبريد الإلكتروني
+        </button>
+      </div>
+
+      <!-- WhatsApp + Location Line -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 pt-3">
+        <button
+          type="button"
+          data-contact="whatsapp"
+          class="btn-notched inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-3 text-xs font-medium tracking-wide"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4 stroke-[1.6]"></i>
+          <span>واتساب المكتب المباشر</span>
+        </button>
+        <span class="inline-flex items-center gap-1.5 text-xs text-stone-600">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-bronze"></i>
+          <span>الإسكندرية - مصر</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MINIMALIST SINGLE-LINE FOOTER (MATCHES REFERENCE) ================= -->
+  <footer class="bg-alabaster border-t border-bronze-line/70">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+      <a href="#home" class="font-display text-xl text-espresso">ATEFLAW</a>
+
+      <nav class="flex flex-wrap items-center justify-center gap-6" aria-label="روابط التذييل">
+        <a href="#home" class="hover:text-espresso transition-colors">الرئيسية</a>
+        <a href="#services" class="hover:text-espresso transition-colors">الخدمات</a>
+        <a href="#smart-tech" class="hover:text-espresso transition-colors">Smart Lawyer</a>
+        <a href="#articles" class="hover:text-espresso transition-colors">المقالات</a>
+        <a href="#contact" class="hover:text-espresso transition-colors">تواصل معنا</a>
+      </nav>
+
+      <p class="text-[11px] text-stone-500">© 2026 ATEFLAW. تصميم وتطوير محمد عاطف.</p>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING WHATSAPP ACTION ================= -->
+  <button
+    type="button"
+    data-contact="whatsapp"
+    aria-label="تواصل عبر واتساب"
+    class="fixed bottom-5 right-5 z-30 p-3 rounded-full bg-espresso-btn hover:bg-espresso-btnHover text-cream shadow-lg flex items-center justify-center transition-transform hover:scale-105"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5 stroke-[1.6]"></i>
+  </button>
+
+  <!-- ================= MODAL: SERVICE / ARTICLE READER ================= -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-cream max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-bronze-line">
+      <div class="sticky top-0 bg-alabaster px-6 py-4 border-b border-bronze-line flex items-center justify-between gap-4">
+        <div>
+          <span id="detailModalBadge" class="text-[11px] font-medium text-bronze"></span>
+          <h3 id="detailModalTitle" class="font-display text-2xl sm:text-3xl text-espresso mt-0.5"></h3>
+        </div>
+        <button type="button" data-close-modal="detailModal" class="p-2 hover:bg-sand/70 text-stone-600 transition-colors" aria-label="إغلاق">
+          <i data-lucide="x" class="w-5 h-5 stroke-[1.5]"></i>
+        </button>
+      </div>
+      <div id="detailModalBody" class="p-6 space-y-4 text-sm font-light text-stone-700 leading-8"></div>
+      <div class="px-6 py-4 bg-alabaster border-t border-bronze-line flex flex-wrap items-center justify-between gap-3">
+        <button type="button" data-close-modal="detailModal" class="px-4 py-2 text-xs text-stone-600 hover:text-espresso transition-colors">إغلاق</button>
+        <button type="button" id="detailModalActionBtn" class="btn-notched px-6 py-2.5 text-xs font-medium">
+          اطلب استشارة في هذا الموضوع
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CONSULTATION BOOKING ================= -->
+  <div id="consultModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-cream max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-bronze-line">
+      <div class="px-6 py-5 bg-espresso-band text-cream flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-bronze-light font-light">حجز استشارة قانونية</p>
+          <h3 class="font-display text-2xl mt-0.5">مكتب محمد عاطف للمحاماة</h3>
+        </div>
+        <button type="button" data-close-modal="consultModal" class="p-2 hover:bg-white/10 text-stone-300 transition-colors" aria-label="إغلاق">
+          <i data-lucide="x" class="w-5 h-5 stroke-[1.5]"></i>
+        </button>
+      </div>
+
+      <form id="modalConsultForm" class="p-6 space-y-4">
+        <div>
+          <label for="modalName" class="block text-xs text-stone-700 mb-1">الاسم الكامل *</label>
+          <input id="modalName" type="text" required placeholder="الاسم الثلاثي أو اسم الشركة" class="w-full px-4 py-2.5 border border-bronze-line bg-white text-sm font-light focus:outline-none focus:border-bronze" />
+        </div>
+        <div>
+          <label for="modalPhone" class="block text-xs text-stone-700 mb-1">رقم الهاتف أو واتساب *</label>
+          <input id="modalPhone" type="tel" required placeholder="01xxxxxxxxx" class="w-full px-4 py-2.5 border border-bronze-line bg-white text-sm font-light focus:outline-none focus:border-bronze" />
+        </div>
+        <div>
+          <label for="modalTopic" class="block text-xs text-stone-700 mb-1">موضوع الاستشارة *</label>
+          <input id="modalTopic" type="text" required placeholder="مثال: مراجعة عقد مقاولة أو تأسيس شركة" class="w-full px-4 py-2.5 border border-bronze-line bg-white text-sm font-light focus:outline-none focus:border-bronze" />
+        </div>
+        <div>
+          <label for="modalDetails" class="block text-xs text-stone-700 mb-1">ملخص موجز *</label>
+          <textarea id="modalDetails" rows="3" required placeholder="اكتب الوقائع الأساسية وسيتواصل معك المكتب..." class="w-full px-4 py-2.5 border border-bronze-line bg-white text-sm font-light focus:outline-none focus:border-bronze resize-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+          <button type="submit" class="btn-notched flex-1 py-2.5 px-4 text-xs font-medium">تأكيد الطلب</button>
+          <button type="button" id="modalWhatsappBtn" class="flex-1 py-2.5 px-4 border border-espresso-btn text-espresso hover:bg-espresso-btn hover:text-cream text-xs font-medium transition-colors">
+            إرسال عبر واتساب
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: QUICK SEARCH (Ctrl+K) ================= -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-start justify-center pt-20 p-4" role="dialog" aria-modal="true">
+    <div class="bg-cream max-w-xl w-full shadow-2xl border border-bronze-line overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-bronze-line bg-white">
+        <i data-lucide="search" class="w-4 h-4 text-bronze shrink-0"></i>
+        <input id="quickSearchInput" type="text" placeholder="ابحث في الخدمات القانونية، المقالات، أو Smart Lawyer..." class="w-full text-sm font-light text-espresso focus:outline-none bg-transparent" />
+        <button type="button" data-close-modal="searchModal" class="text-[11px] px-2 py-1 bg-alabaster text-stone-500 border border-bronze-line">ESC</button>
+      </div>
+      <div id="quickSearchResults" class="max-h-80 overflow-y-auto p-3 space-y-1">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div id="toastBox" class="hidden fixed bottom-6 left-6 z-50 max-w-sm bg-espresso-band text-cream border border-bronze/50 px-4 py-3.5 shadow-2xl flex items-start gap-3">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-bronze-light shrink-0 mt-0.5"></i>
+    <div class="text-xs leading-relaxed" id="toastMessage"></div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       الخدمات — عدّل من هنا فقط.
+       كل خدمة: id, title, short, icon (اسم أيقونة Lucide), badge, scope[].
+       لإضافة خدمة سادسة أضف كائن جديد داخل المصفوفة بنفس الشكل.
+       ===================================================================== */
+    const SERVICES_DATA = [
+      {
+        id: 'formation',
+        title: 'تأسيس الشركات وهيكلة الشركات',
+        short: 'تأسيس الشركات بمختلف أشكالها القانونية، وهيكلة العلاقة بين الشركة وشركائها.',
+        icon: 'building-2',
+        badge: 'قانون الشركات',
+        scope: [
+          'تأسيس الشركات بمختلف أشكالها القانونية واستخراج التراخيص اللازمة.',
+          'إعداد وتعديل العقود التأسيسية ومحاضر الجمعيات العمومية ومجالس الإدارة.',
+          'هيكلة الشركات والمجموعات وتنظيم العلاقة بين الشركة القابضة والشركات التابعة.',
+          'مراجعة هيكل رأس المال وحصص الشركاء قبل التأسيس وبعده.'
+        ]
+      },
+      {
+        id: 'governance',
+        title: 'الحوكمة واللوائح الداخلية',
+        short: 'لوائح داخلية وسياسات تضبط القرار وتحمي الشركة من المخاطر القانونية.',
+        icon: 'shield-check',
+        badge: 'حوكمة وامتثال',
+        scope: [
+          'إعداد لوائح العمل الداخلية ولوائح الجزاءات وسياسات الامتثال.',
+          'تنظيم صلاحيات مجلس الإدارة والجمعية العمومية وقواعد تعارض المصالح.',
+          'الاستشارات اليومية لشركات المقاولات والاستثمار والامتثال القانوني.',
+          'مراجعة دورية للمستندات والقرارات الإدارية وتوثيقها بما يحمي الشركة.'
+        ]
+      },
+      {
+        id: 'contracts',
+        title: 'نظم العقود',
+        short: 'صياغة ومراجعة العقود وبناء منظومة نماذج موحدة تقلل النزاعات.',
+        icon: 'file-signature',
+        badge: 'هندسة العقود',
+        scope: [
+          'صياغة عقود المقاولات والتوريد والتشغيل والشراكات التجارية بدقة.',
+          'مراجعة العقود القائمة واكتشاف البنود المجحفة أو الثغرات القانونية قبل التوقيع.',
+          'إعداد عقود البيع والإيجار وعقود العمل والاتفاقيات السرية (NDA).',
+          'وضع آليات واضحة للشرط الجزائي والفسخ وفض المنازعات.',
+          'بناء نماذج عقود موحدة وسياسة اعتماد وأرشفة للعقود داخل الشركة.'
+        ]
+      },
+      {
+        id: 'disputes',
+        title: 'النزاعات التجارية',
+        short: 'تمثيل الشركات في المنازعات التجارية والتعاقدية أمام المحاكم والتحكيم.',
+        icon: 'gavel',
+        badge: 'نزاعات وتعاقد',
+        span: 'lg:col-start-2',
+        scope: [
+          'تسوية النزاعات التجارية وتمثيل الشركات أمام الجهات الإدارية والقضائية.',
+          'تمثيل الموكلين أمام المحاكم الاقتصادية في منازعات الشركات والعقود.',
+          'متابعة إجراءات التنفيذ والطعون أمام محاكم الاستئناف.'
+        ]
+      },
+      {
+        id: 'civil',
+        title: 'القضايا المدنية',
+        short: 'تمثيل الأفراد في القضايا المدنية والأسرية ومتابعة التنفيذ.',
+        icon: 'scale',
+        badge: 'تمثيل وتقاضٍ',
+        scope: [
+          'متابعة قضايا الملكية والحيازة والتعويضات والالتزامات التعاقدية.',
+          'تمثيل الموكلين في منازعات الأحوال الشخصية والأسرية بسرية تامة.',
+          'إعداد صحف الدعاوى والمذكرات الدفاعية أمام المحاكم المدنية.',
+          'دراسة الموقف القانوني وتحديد المسار القضائي الأنسب قبل رفع الدعوى.'
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       المقالات — عدّل من هنا فقط. المحتوى القانوني بيراجعه محمد بنفسه قبل النشر.
+       كل مقال: id, title, date, category (litigation | labor), categoryLabel,
+       summary, paragraphs[]. لإضافة مقال: كائن جديد بنفس الشكل.
+       ===================================================================== */
+    const ARTICLES_DATA = [
+      {
+        id: 'lawsuit-steps',
+        title: 'إجراءات إقامة الدعوى',
+        date: 'يونيو 2026',
+        category: 'litigation',
+        categoryLabel: 'إجراءات التقاضي',
+        summary: 'شرح تفصيلي لكيفية رفع الدعوى في المحاكم المصرية.',
+        paragraphs: [
+          'تبدأ إجراءات إقامة الدعوى أمام المحاكم المصرية بتحديد المحكمة المختصة نوعياً ومحلياً، ثم إعداد صحيفة الدعوى متضمنة بيانات المدعي والمدعى عليه والوقائع والأسانيد القانونية والطلبات الختامية بوضوح.',
+          'بعد مراجعة المستندات المؤيدة وإرفاق حافظة مستندات مرتبة، يتم قيد الصحيفة بقلم كتاب المحكمة وسداد الرسوم القضائية المقررة وتحديد رقم الدعوى وتاريخ أول جلسة.',
+          'تلي ذلك مرحلة الإعلان القانوني للخصم عن طريق قلم المحضرين لضمان صحة انعقاد الخصومة، ثم حضور الجلسات وتقديم المذكرات الدفاعية حتى حجز الدعوى للحكم.'
+        ]
+      },
+      {
+        id: 'judgment-vs-appeal',
+        title: 'الفرق بين الحكم والاستئناف',
+        date: 'مايو 2026',
+        category: 'litigation',
+        categoryLabel: 'إجراءات التقاضي',
+        summary: 'فهم درجات التقاضي وكيفية الطعن على الأحكام.',
+        paragraphs: [
+          'يمثل الحكم القضائي الابتدائي الفصل الأول في النزاع من محكمة أول درجة بناءً على ما قُدم أمامها من مستندات ودفوع، وقد يكون الحكم قابلاً للطعن أو انتهائياً بحسب نصاب المحكمة وطبيعة الدعوى.',
+          'أما الاستئناف فهو طريق طعن عادي يتيح للخصم إعادة طرح النزاع أمام محكمة أعلى درجة لتدارك أي خطأ في تطبيق القانون أو تقدير الوقائع، وذلك خلال المواعيد القانونية المحددة بدقة.',
+          'الالتزام بميعاد الطعن وصياغة أسباب الاستئناف بشكل منضبط يمثلان العامل الحاسم في قبول الطعن شكلاً وموضوعاً.'
+        ]
+      },
+      {
+        id: 'egypt-labor-contracts',
+        title: 'عقود العمل في القانون المصري',
+        date: 'أبريل 2026',
+        category: 'labor',
+        categoryLabel: 'قانون العمل',
+        summary: 'حقوق وواجبات كل من صاحب العمل والعامل.',
+        paragraphs: [
+          'ينظم قانون العمل المصري العلاقة التعاقدية بين صاحب العمل والعامل بما يحقق التوازن بين استقرار العمل وحماية حقوق الطرفين، ويستلزم تحرير العقد كتابةً باللغة العربية وتحديد الأجر والمهام ومدة العقد بوضوح.',
+          'تشمل التزامات صاحب العمل تمكين العامل من أداء عمله وسداد الأجر المتفق عليه والتأمين الاجتماعي، بينما يلتزم العامل بأداء واجباته بدقة والمحافظة على أسرار العمل والالتزام بلوائح المنشأة.',
+          'تساعد الصياغة القانونية السليمة لعقود العمل ولوائح الجزاءات على تفادي النزاعات العمالية وضبط إجراءات الإنهاء أو التجديد وفقاً للقانون.'
+        ]
+      }
+    ];
+
+    const SMART_LAWYER_TABS = {
+      files: {
+        items: [
+          { name: 'عقد مقاولة برج الإسكندرية', status: 'معتمد' },
+          { name: 'ملف تراخيص ومستخلصات الربع الثاني', status: 'محدث' },
+          { name: 'اتفاقية مقاول الباطن الكهروميكانيكية', status: 'قيد المراجعة' }
+        ]
+      },
+      deadlines: {
+        items: [
+          { name: 'جلسة محكمة الإسكندرية الابتدائية', status: 'خلال 3 أيام' },
+          { name: 'تجديد خطاب الضمان البنكي', status: 'خلال 7 أيام' },
+          { name: 'آخر موعد للطعن بالاستئناف', status: 'مكتمل' }
+        ]
+      },
+      reports: {
+        metrics: [
+          { label: 'ملفات العقود النشطة', value: '24' },
+          { label: 'الالتزام بالمواعيد', value: '100%' }
+        ],
+        note: 'تقارير فورية تلخص موقف القضايا والعقود والمخاطر القانونية لعرضها مباشرة على الإدارة العليا.'
+      }
+    };
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      grid.innerHTML = SERVICES_DATA.map(srv => `
+        <article class="group text-center flex flex-col items-center space-y-3 transition-transform duration-300 hover:-translate-y-1 sm:col-span-1 lg:col-span-2 ${srv.span || ''}">
+          <div class="w-11 h-11 rounded-lg bg-sand/90 text-espresso flex items-center justify-center group-hover:bg-espresso-btn group-hover:text-cream transition-colors">
+            <i data-lucide="${srv.icon}" class="w-4 h-4 stroke-[1.6]"></i>
+          </div>
+          <h3 class="text-sm font-medium text-espresso">${srv.title}</h3>
+          <p class="text-xs font-light text-stone-500 leading-6 max-w-[220px]">${srv.short}</p>
+          <button type="button" data-service-id="${srv.id}" class="service-detail-trigger pt-1 text-[11px] font-medium text-bronze hover:text-espresso underline underline-offset-4 transition-colors">
+            عرض التفاصيل
+          </button>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    let currentArticleFilter = 'all';
+    function renderArticles() {
+      const grid = document.getElementById('articlesGrid');
+      const filtered = currentArticleFilter === 'all'
+        ? ARTICLES_DATA
+        : ARTICLES_DATA.filter(a => a.category === currentArticleFilter);
+
+      grid.innerHTML = filtered.map(art => `
+        <article class="group flex flex-col justify-between pt-5 border-t border-bronze-line hover:border-espresso transition-colors">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-stone-500 mb-3">
+              <span class="text-bronze font-medium">${art.categoryLabel}</span>
+              <span class="font-light">${art.date}</span>
+            </div>
+            <h3 class="font-display text-2xl text-espresso mb-2 leading-snug group-hover:text-bronze transition-colors">${art.title}</h3>
+            <p class="text-xs font-light text-stone-600 leading-6">${art.summary}</p>
+          </div>
+          <div class="pt-4">
+            <button type="button" data-article-id="${art.id}" class="article-detail-trigger inline-flex items-center gap-1.5 text-xs font-medium text-espresso hover:text-bronze transition-colors">
+              <span>قراءة المقال</span>
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5 stroke-[1.5]"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderSmartLawyerTab(tabKey) {
+      const data = SMART_LAWYER_TABS[tabKey] || SMART_LAWYER_TABS.files;
+      const box = document.getElementById('smartLawyerPreview');
+
+      document.querySelectorAll('.sl-tab-btn').forEach(btn => {
+        const active = btn.dataset.slTab === tabKey;
+        btn.className = active
+          ? 'sl-tab-btn flex-1 py-1.5 text-[11px] font-medium transition-colors bg-espresso-btn text-cream'
+          : 'sl-tab-btn flex-1 py-1.5 text-[11px] font-medium transition-colors bg-alabaster text-stone-700 hover:bg-sand';
+      });
+
+      if (tabKey === 'reports') {
+        box.innerHTML = `
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              ${data.metrics.map(m => `
+                <div class="bg-alabaster p-3 text-center border border-bronze-line/60">
+                  <div class="font-display text-2xl text-espresso">${m.value}</div>
+                  <div class="text-[10px] text-stone-500 mt-0.5">${m.label}</div>
+                </div>
+              `).join('')}
+            </div>
+            <p class="text-[11px] font-light text-stone-600 bg-alabaster p-3 leading-6 border border-bronze-line/60">${data.note}</p>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="space-y-2">
+            ${data.items.map(item => `
+              <div class="flex items-center justify-between gap-2 p-2.5 bg-alabaster border border-bronze-line/60">
+                <span class="text-xs text-espresso truncate">${item.name}</span>
+                <span class="text-[10px] px-2 py-0.5 bg-cream border border-bronze-line text-bronze shrink-0">${item.status}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMessage').textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 4500);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function openConsultWithTopic(topic) {
+      closeModal('detailModal');
+      closeModal('searchModal');
+      const input = document.getElementById('modalTopic');
+      if (input && topic) input.value = topic;
+      openModal('consultModal');
+    }
+
+
+    /* =====================================================================
+       قسم «أعمال» — ملف القضية (WORK_DATA)
+       النص كله هنا. عدّل الجملة كما هي، ومفيش أسماء أفراد في أي حقل.
+       ===================================================================== */
+    const WORK_DATA = {
+      badge: 'ملف قضية · محكمة الإسكندرية الاقتصادية',
+      title: 'دعوى بنك على كفيل بمقتضى اتفاق تسوية',
+      blocks: [
+        { t: 'meta', text: 'القضية رقم 83 لسنة 3ق اقتصادية الإسكندرية — الدائرة الاستئنافية الأولى — الحكم بجلسة 3 مارس 2013' },
+
+        { t: 'h', text: 'الوقائع' },
+        { t: 'p', text: 'منح البنك الشركة الدولية لصناعة الأغذية (جراتسيا) تسهيلات ائتمانية على مدى سنوات، حتى بلغت مديونيتها في 13 أكتوبر 2004 مبلغ 39,895,959.83 جنيهاً و8,361,811.13 دولاراً، بخلاف ما يستجد من فوائد وعمولات ومصاريف. تعثر السداد وتعددت الدعاوى والشكاوى بين الطرفين، فجلسا في 27 يوليو 2005 إلى اتفاق لإقرار المديونية وتسويتها.' },
+        { t: 'p', text: 'ثبّت الاتفاق مديونية الشركة نهائياً في 62,609,000 جنيه، لا يجوز تعديلها أو المنازعة فيها، وجدول سدادها على عشرة أقساط غير متساوية من 1 يناير 2006 إلى 1 يناير 2015، وأقرّ الطرفان بإنهاء ما بينهما من دعاوى وشكاوى.' },
+        { t: 'p', text: 'وتضمّن الاتفاق بنداً خامساً: إذا أخلّت الشركة بسداد قسط في موعده، اعتُبر الاتفاق لاغياً من تلقاء نفسه وكأن لم يكن، وعاد البنك إلى المديونية الواردة في تمهيده بفوائدها وعمولاتها.' },
+        { t: 'p', text: 'أقام البنك دعواه أمام محكمة الإسكندرية الاقتصادية على هذا الأساس، واختُصم فيها الكفيل المتضامن، الممثل القانوني للشركة، بصفته الشخصية وبصفته. وبجلسة 26 فبراير 2012 نُدب خبير مصرفي لفحص التعاملات، ثم حُجزت الدعوى للحكم.' },
+        { t: 'p', text: 'وعلى مسار موازٍ، كانت شيكات الاتفاق نفسها — بقيمة تسعة ملايين جنيه للشيك — أساساً لدعاوى جنائية بإصدار شيك بدون رصيد، منها الجنحة 2745 لسنة 2011 جنح باب شرق، والجنحة 16647 لسنة 2014 جنح باب شرق.' },
+
+        { t: 'h', text: 'ما بُني عليه الدفاع' },
+        { t: 'h2', text: 'في الدعوى المدنية' },
+        { t: 'ul', items: [
+          'الدعوى قائمة على اتفاق التسوية وحده. والبنك نفسه تمسك بأن الاتفاق أصبح لاغياً بمقتضى بنده الخامس، فلا يصح أن يطالب بمقتضى عقد يعتبره لاغياً وكأن لم يكن.',
+          'البند الخامس تفاسخ بين الطرفين وفق المادة 158 من القانون المدني. ومتى سقط الالتزام الأصلي بالفسخ سقط معه ما يتبعه من شروط، فلم يبقَ في الاتفاق ما يُستمد منه سند للمطالبة.',
+          'المديونية الأصلية الواردة في تمهيد الاتفاق لم تكن محل خصومة: لم تُسند إليها الدعوى، ولم تُعرض على الخبير، ولم تُقدَّم بها عقود التسهيلات.',
+          'طلب عارض بإلزام البنك بتقديم أصول عقود التسهيلات وكشوف حسابها، وندب لجنة خبراء ثلاثية، وبراءة ذمة الموكل من مبلغ الاتفاق، ورد أصول الصكوك.'
+        ] },
+
+        { t: 'h2', text: 'في الدعوى الجنائية — ستة دفوع' },
+        { t: 'ol', items: [
+          'عدم جواز نظر الدعوى لسابقة الفصل فيها في الجنحة 2745 لسنة 2011 جنح باب شرق، المؤيدة استئنافياً بالبراءة بجلسة 27 أبريل 2013 (الاستئنافان 6285 و11121 لسنة 2013).',
+          'خلو الصك من البيانات الإلزامية المنصوص عليها في المادة 473 من قانون التجارة: لفظ «شيك» لم يرد في متن الصك، ولم يُذكر اسم من أصدره، وذُكر فرعان مختلفان للبنك المسحوب عليه.',
+          'عدم إثبات تاريخ الصك وفق المادة 3 من مواد إصدار قانون التجارة 17 لسنة 1999؛ فالصك حُرر مع اتفاق التسوية في 27 يوليو 2005، والتاريخ المطبوع عليه لاحق.',
+          'عدم قبول الدعويين المدنية والجنائية لرفعهما من غير ذي صفة: الصك حُرر لصالح بنك مصر رومانيا، الذي زالت شخصيته القانونية بعد استحواذ بنك لبنان والمهجر عليه بقرار من البنك المركزي في 4 أكتوبر 2005.',
+          'انقضاء الدعوى الجنائية بمضي المدة.',
+          'كون الجريمة المدعى بها مستحيلة: تحرير صك لصالح بنك زالت شخصيته قبل تاريخ الاستحقاق لا يقع به نشاط إجرامي.'
+        ] },
+        { t: 'h', text: 'النتيجة' },
+        { t: 'q', label: 'منطوق الحكم — صفحة 5', text: 'حكمت المحكمة: أولاً: في الدعوى الأصلية برفضها وألزمت المدعى بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة. ثانياً: في الطلب العارض: بعدم قبول دعواه وألزمت المدعى فيه بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة.' },
+        { t: 'h2', text: 'من الأسباب' },
+        { t: 'p', text: 'رأت المحكمة أن البند الخامس تفاسخ بين الطرفين وفق المادة 158 من القانون المدني، وأنه متى سقط الالتزام الأصلي بالفسخ سقط معه ما يتبعه من شروط، فلا يجوز للبنك التمسك بالمديونية الواردة في التمهيد بعد أن اعتبر الاتفاق لاغياً وكأن لم يكن.' },
+        { t: 'p', text: 'ولم يقف الأمر عند الحكم: فقد أقام البنك التماساً في الحكم نفسه، فحكمت المحكمة بجلسة 6 يوليو 2013 بعدم قبول الالتماس وتغريم الملتمس بصفته وإلزامه بالمصاريف.' },
+        { t: 'q', label: 'منطوق حكم الالتماس — 6 يوليو 2013', text: 'حكمت المحكمة بعدم قبول الالتماس مع تغريم الملتمس بصفته بمبلغ أربعمائة جنيه وألزمته بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة.' },
+        { t: 'note', text: 'أسماء الأفراد محجوبة من هذا العرض. الأحكام والمستندات محفوظة في ملف المكتب.' }
+      ]
+    };
+
+    function workBlockHtml(b) {
+      switch (b.t) {
+        case 'meta':
+          return '<p class="text-[11px] text-bronze bg-alabaster border-r-2 border-bronze px-4 py-3 leading-7">' + b.text + '</p>';
+        case 'h':
+          return '<h4 class="font-display text-xl text-espresso pt-2">' + b.text + '</h4>';
+        case 'h2':
+          return '<h4 class="text-xs font-medium text-bronze tracking-wide pt-1">' + b.text + '</h4>';
+        case 'p':
+          return '<p>' + b.text + '</p>';
+        case 'ul':
+          return '<ul class="space-y-2.5">' + b.items.map(function (i) {
+            return '<li class="flex items-start gap-2"><i data-lucide="minus" class="w-3.5 h-3.5 text-bronze shrink-0 mt-2"></i><span>' + i + '</span></li>';
+          }).join('') + '</ul>';
+        case 'ol':
+          return '<ol class="space-y-2.5">' + b.items.map(function (i, n) {
+            return '<li class="flex items-start gap-2.5"><span class="text-[11px] text-bronze shrink-0 mt-1.5 tabular-nums">' + (n + 1) + '</span><span>' + i + '</span></li>';
+          }).join('') + '</ol>';
+        case 'q':
+          return '<div class="bg-alabaster border border-bronze-line/70 p-4"><p class="text-[11px] text-bronze mb-2">' + b.label + '</p><p class="font-display text-base text-espresso leading-8">«' + b.text + '»</p></div>';
+        case 'note':
+          return '<p class="text-[11px] text-stone-500 pt-2 border-t border-bronze-line/60">' + b.text + '</p>';
+        default:
+          return '';
+      }
+    }
+
+    function openWorkDetail() {
+      document.getElementById('detailModalBadge').textContent = WORK_DATA.badge;
+      document.getElementById('detailModalTitle').textContent = WORK_DATA.title;
+      document.getElementById('detailModalBody').innerHTML = WORK_DATA.blocks.map(workBlockHtml).join('');
+      document.getElementById('detailModalActionBtn').onclick = () => openConsultWithTopic('استشارة حول: ' + WORK_DATA.title);
+      openModal('detailModal');
+      lucide.createIcons();
+    }
+
+    function openServiceDetail(serviceId) {
+      const srv = SERVICES_DATA.find(s => s.id === serviceId);
+      if (!srv) return;
+      document.getElementById('detailModalBadge').textContent = srv.badge;
+      document.getElementById('detailModalTitle').textContent = srv.title;
+      document.getElementById('detailModalBody').innerHTML = `
+        <p class="text-stone-600">${srv.short}</p>
+        <div class="bg-alabaster p-5 border border-bronze-line space-y-2.5">
+          <h4 class="font-medium text-espresso text-xs">نطاق العمل داخل هذه الخدمة:</h4>
+          <ul class="space-y-2">
+            ${srv.scope.map(line => `
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-bronze shrink-0 mt-1.5"></i>
+                <span>${line}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+      document.getElementById('detailModalActionBtn').onclick = () => openConsultWithTopic(srv.title);
+      openModal('detailModal');
+      lucide.createIcons();
+    }
+
+    function openArticleDetail(articleId) {
+      const art = ARTICLES_DATA.find(a => a.id === articleId);
+      if (!art) return;
+      document.getElementById('detailModalBadge').textContent = `${art.categoryLabel} · ${art.date}`;
+      document.getElementById('detailModalTitle').textContent = art.title;
+      document.getElementById('detailModalBody').innerHTML = `
+        <p class="font-normal text-espresso bg-alabaster p-4 border-r-2 border-bronze">${art.summary}</p>
+        ${art.paragraphs.map(p => `<p>${p}</p>`).join('')}
+      `;
+      document.getElementById('detailModalActionBtn').onclick = () => openConsultWithTopic(`استشارة حول: ${art.title}`);
+      openModal('detailModal');
+    }
+
+    function renderSearchResults(query) {
+      const q = (query || '').trim().toLowerCase();
+      const items = [
+        ...SERVICES_DATA.map(s => ({ type: 'خدمة', title: s.title, sub: s.short, action: () => openServiceDetail(s.id) })),
+        { type: 'ملف', title: 'دعوى بنك على كفيل — 83/3ق', sub: 'ملف من العمل: اتفاق تسوية، بند الإلغاء، ورفض الدعوى', action: openWorkDetail },
+        ...ARTICLES_DATA.map(a => ({ type: 'مقال', title: a.title, sub: a.summary, action: () => openArticleDetail(a.id) })),
+        { type: 'منصة', title: 'Smart Lawyer — إدارة شركات المقاولات', sub: 'إدارة الملفات والمواعيد والتقارير الذكية', action: () => { closeModal('searchModal'); document.getElementById('smart-tech').scrollIntoView({ behavior: 'smooth' }); } }
+      ];
+
+      const matches = q
+        ? items.filter(i => i.title.toLowerCase().includes(q) || i.sub.toLowerCase().includes(q) || i.type.includes(q))
+        : items;
+
+      const container = document.getElementById('quickSearchResults');
+      if (!matches.length) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-stone-500">لا توجد نتائج مطابقة لـ "${query}"</div>`;
+        return;
+      }
+
+      container.innerHTML = matches.map((m, idx) => `
+        <button type="button" data-search-idx="${idx}" class="w-full text-right p-3 hover:bg-alabaster flex items-center justify-between gap-3 transition-colors">
+          <div class="min-w-0">
+            <div class="text-sm text-espresso truncate">${m.title}</div>
+            <div class="text-xs font-light text-stone-500 truncate">${m.sub}</div>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 bg-alabaster border border-bronze-line text-bronze shrink-0">${m.type}</span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('button[data-search-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          closeModal('searchModal');
+          matches[Number(btn.dataset.searchIdx)].action();
+        });
+      });
+    }
+
+    /* =====================================================================
+       مسارات التواصل — البريد ورقم الواتساب بيتجمعوا هنا وقت الضغط فقط،
+       عشان ميبقوش نص عادي في الصفحة يقدر أي حد يجمعه.
+       ===================================================================== */
+    const CONTACT_CODES = {
+      wa: [50,48,49,48,49,57,51,57,51,54,54,54],
+      mailUser: [109,111,97,116,101,102,108,97,119],
+      mailDomain: [103,109,97,105,108],
+      mailTld: [99,111,109]
+    };
+
+    function decodeCodes(codes) {
+      return String.fromCharCode.apply(null, codes);
+    }
+
+    function openWhatsApp(text) {
+      const number = decodeCodes(CONTACT_CODES.wa);
+      const query = text ? '?text=' + encodeURIComponent(text) : '';
+      window.open('https://wa.me/' + number + query, '_blank', 'noopener');
+    }
+
+    function openEmailClient() {
+      const address = decodeCodes(CONTACT_CODES.mailUser) + '@' +
+        decodeCodes(CONTACT_CODES.mailDomain) + '.' + decodeCodes(CONTACT_CODES.mailTld);
+      window.location.href = 'mailto:' + address + '?subject=' + encodeURIComponent('طلب استشارة قانونية');
+    }
+
+    function bindContactRoutes() {
+      document.querySelectorAll('[data-contact="whatsapp"]').forEach(btn => {
+        btn.addEventListener('click', () => openWhatsApp('مرحباً مكتب ATEFLAW، أرغب في حجز استشارة قانونية.'));
+      });
+      document.querySelectorAll('[data-contact="email"]').forEach(btn => {
+        btn.addEventListener('click', openEmailClient);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderServices();
+      renderArticles();
+      renderSmartLawyerTab('files');
+      bindContactRoutes();
+      lucide.createIcons();
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      document.querySelectorAll('[data-open-consult]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          openConsultWithTopic(btn.dataset.openConsult || '');
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      ['detailModal', 'consultModal', 'searchModal'].forEach(id => {
+        const modal = document.getElementById(id);
+        modal.addEventListener('click', e => {
+          if (e.target === modal) closeModal(id);
+        });
+      });
+
+      document.getElementById('workCaseBtn').addEventListener('click', openWorkDetail);
+
+    (function () {
+      var box = document.getElementById('plateBox');
+      if (!box) return;
+      var img = document.getElementById('plateImg');
+      var cap = document.getElementById('plateCap');
+      function closePlate() {
+        box.classList.remove('is-open');
+        box.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.case-plate-shot'), function (btn) {
+        btn.addEventListener('click', function () {
+          img.src = btn.getAttribute('data-plate');
+          img.alt = btn.getAttribute('data-alt') || '';
+          cap.textContent = btn.getAttribute('data-cap') || '';
+          box.classList.add('is-open');
+          box.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          var sc = box.querySelector('.plate-scroll');
+          if (sc) { sc.scrollLeft = 0; sc.scrollTop = 0; }
+        });
+      });
+      document.getElementById('plateClose').addEventListener('click', closePlate);
+      box.addEventListener('click', function (e) { if (e.target === box) closePlate(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePlate(); });
+    })();
+
+      document.getElementById('servicesGrid').addEventListener('click', e => {
+        const btn = e.target.closest('.service-detail-trigger');
+        if (btn) openServiceDetail(btn.dataset.serviceId);
+      });
+      document.getElementById('articlesGrid').addEventListener('click', e => {
+        const btn = e.target.closest('.article-detail-trigger');
+        if (btn) openArticleDetail(btn.dataset.articleId);
+      });
+
+      document.getElementById('articleFilters').addEventListener('click', e => {
+        const btn = e.target.closest('.article-filter-btn');
+        if (!btn) return;
+        currentArticleFilter = btn.dataset.articleFilter;
+        document.querySelectorAll('.article-filter-btn').forEach(b => {
+          const active = b.dataset.articleFilter === currentArticleFilter;
+          b.className = active
+            ? 'article-filter-btn px-3.5 py-1.5 text-xs font-medium bg-espresso-btn text-cream transition-colors'
+            : 'article-filter-btn px-3.5 py-1.5 text-xs font-normal bg-transparent border border-bronze-line text-stone-700 hover:border-bronze transition-colors';
+        });
+        renderArticles();
+      });
+
+      document.querySelectorAll('.sl-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderSmartLawyerTab(btn.dataset.slTab));
+      });
+
+      const searchInput = document.getElementById('quickSearchInput');
+      document.getElementById('openSearchBtn').addEventListener('click', () => {
+        openModal('searchModal');
+        renderSearchResults('');
+        setTimeout(() => searchInput.focus(), 50);
+      });
+      searchInput.addEventListener('input', e => renderSearchResults(e.target.value));
+
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openModal('searchModal');
+          renderSearchResults('');
+          setTimeout(() => searchInput.focus(), 50);
+        } else if (e.key === 'Escape') {
+          ['detailModal', 'consultModal', 'searchModal'].forEach(closeModal);
+        }
+      });
+
+      document.getElementById('modalConsultForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('modalName').value.trim();
+        const refCode = 'ATF-' + Math.floor(1000 + Math.random() * 9000);
+        closeModal('consultModal');
+        showToast(`تم استلام طلبك يا ${name} برقم مرجعي ${refCode}. سنتواصل معك قريباً.`);
+        e.target.reset();
+      });
+
+      document.getElementById('modalWhatsappBtn').addEventListener('click', () => {
+        const name = document.getElementById('modalName').value.trim() || 'عميل جديد';
+        const topic = document.getElementById('modalTopic').value.trim() || 'استشارة قانونية';
+        const details = document.getElementById('modalDetails').value.trim() || 'أرغب في حجز استشارة قانونية.';
+        const msg = `مرحباً مكتب ATEFLAW،\nالاسم: ${name}\nالموضوع: ${topic}\nالتفاصيل: ${details}`;
+        openWhatsApp(msg);
+      });
+
+      const counters = document.querySelectorAll('.stat-counter');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = Number(el.dataset.target || 0);
+            let current = 0;
+            const step = Math.max(1, Math.ceil(target / 35));
+            const timer = setInterval(() => {
+              current += step;
+              if (current >= target) {
+                el.textContent = String(target);
+                clearInterval(timer);
+              } else {
+                el.textContent = String(current);
+              }
+            }, 25);
+            observer.unobserve(el);
+          });
+        }, { threshold: 0.4 });
+        counters.forEach(c => observer.observe(c));
+      }
+    });
+  </script>
 </body>
 </html>
