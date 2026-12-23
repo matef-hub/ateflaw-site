@@ -170,20 +170,31 @@
       color: #C9A46B;
       font-weight: 400;
     }
+    /* العلامة المائية لرقم القضية: شريط خاص بيها في آخر الباند، مش فوق أي نص */
+    .case-ghost-strip { display: none; }
     .case-ghost {
       font-family: "Amiri", Georgia, serif;
-      font-size: clamp(6rem, 12vw, 10.5rem);
-      color: rgba(201, 164, 107, 0.07);
+      font-size: clamp(6rem, 11vw, 9.5rem);
+      color: rgba(201, 164, 107, 0.08);
       line-height: 0.78;
       letter-spacing: 0.01em;
       user-select: none;
       pointer-events: none;
       white-space: nowrap;
-      top: 19rem;
-      left: 0;
     }
-    @media (max-width: 1023px) {
-      .case-ghost { display: none; }
+    @media (min-width: 1024px) {
+      .case-ghost-strip {
+        display: block;
+        position: relative;
+        height: clamp(88px, 10vw, 148px);
+        overflow: hidden;
+        margin-top: clamp(3rem, 6vw, 5rem);
+      }
+      .case-ghost {
+        position: absolute;
+        bottom: -0.24em;
+        inset-inline-start: max(1.5rem, calc((100% - 72rem) / 2));
+      }
     }
     .case-no {
       font-family: "Amiri", Georgia, serif;
@@ -522,10 +533,8 @@
   <!-- ================= SECTION 3: WORK — CASE FILE BAND =================
        قسم «أعمال»: ملف قضية حقيقي. النصوص هنا ثابتة في الماركب، والتفاصيل الكاملة في WORK_DATA أسفل الصفحة. -->
   <section id="work" class="case-band relative overflow-hidden py-20 sm:py-28 text-cream">
-    <div class="case-ghost absolute" aria-hidden="true">83/3ق</div>
-
     <div class="max-w-6xl mx-auto px-5 sm:px-8 relative">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-7 border-b case-hairline">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 sm:pb-10 border-b case-hairline">
         <div class="space-y-2.5">
           <p class="case-label">أعمال · ملف من المكتب</p>
           <h2 class="font-display text-3xl sm:text-4xl text-cream leading-snug">قضية تُقرأ من أوراقها</h2>
@@ -535,29 +544,29 @@
         </p>
       </div>
 
-      <div class="pt-10 sm:pt-14">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-bronze-light">
+      <div class="pt-12 sm:pt-16">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-3 text-[11px] text-bronze-light">
           <span>محكمة الإسكندرية الاقتصادية</span>
           <span class="case-dot w-5 h-px bg-bronze/45"></span>
           <span>الدائرة الاستئنافية الأولى</span>
           <span class="case-dot w-5 h-px bg-bronze/45"></span>
-          <span>3 مارس 2013</span>
+          <span><span class="num"><span class="num">٣</span></span> مارس <span class="num"><span class="num">٢٠١٣</span></span></span>
         </div>
 
-        <div class="mt-5 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-12">
-          <div class="max-w-2xl space-y-4">
-            <h3 class="case-no">83/3<em>ق</em></h3>
-            <p class="text-[11px] text-stone-500">القضية رقم 83 لسنة 3ق اقتصادية الإسكندرية</p>
-            <h4 class="case-title pt-2">
+        <div class="mt-8 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-10 lg:gap-14">
+          <div class="max-w-2xl space-y-5">
+            <h3 class="case-no"><span class="num"><span class="num">٨٣/٣</span></span><em>ق</em></h3>
+            <p class="text-[11px] text-stone-500">القضية رقم <span class="num"><span class="num">٨٣</span></span> لسنة <span class="num"><span class="num">٣</span></span>ق اقتصادية الإسكندرية</p>
+            <h4 class="case-title pt-3">
               دعوى بنك على كفيل بمقتضى اتفاق تسوية
             </h4>
             <p class="text-sm font-light text-stone-300/90 leading-8">
-              بنك بلوم مصر يطالب كفيلاً متضامناً بمديونية الشركة الدولية لصناعة الأغذية (جراتسيا)، ثبّتها اتفاق تسوية في 62,609,000 جنيه، ويستند إلى البند الخامس من الاتفاق نفسه، الذي يعتبر الاتفاق لاغياً وكأن لم يكن.
+              بنك بلوم مصر يطالب كفيلاً متضامناً بمديونية الشركة الدولية لصناعة الأغذية (جراتسيا)، ثبّتها اتفاق تسوية في <span class="num amt">٦٢٬٦٠٩٬٠٠٠</span> جنيه، ويستند إلى البند الخامس من الاتفاق نفسه، الذي يعتبر الاتفاق لاغياً وكأن لم يكن.
             </p>
           </div>
 
           <div class="shrink-0 lg:pt-3">
-            <div class="border-t case-hairline pt-4 lg:w-56 space-y-3">
+            <div class="border-t case-hairline pt-4 lg:w-56 space-y-5">
               <div>
                 <p class="case-label">الطرفان</p>
                 <p class="text-xs font-light text-stone-300 mt-1.5 leading-6">بنك بلوم مصر<br />وكفيل شركة جراتسيا</p>
@@ -571,33 +580,33 @@
         </div>
       </div>
 
-      <div class="mt-12 sm:mt-16 pt-8 border-t case-hairline">
+      <div class="mt-16 sm:mt-24 pt-10 sm:pt-12 border-t case-hairline">
         <p class="case-label">ما بُني عليه الدفاع</p>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 mt-7">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 sm:gap-y-14 mt-9 sm:mt-10">
           <div class="space-y-2">
-            <p class="case-pillar-no">01</p>
+            <p class="case-pillar-no"><span class="num"><span class="num">٠١</span></span></p>
             <h5 class="text-sm font-medium text-cream">السند هو الاتفاق وحده</h5>
             <p class="text-xs font-light text-stone-400 leading-6">الدعوى أقيمت على اتفاق التسوية، لا على عقود التسهيلات التي لم تُعرض على الخبرة ولم تُسند إليها المطالبة.</p>
           </div>
           <div class="space-y-2">
-            <p class="case-pillar-no">02</p>
+            <p class="case-pillar-no"><span class="num"><span class="num">٠٢</span></span></p>
             <h5 class="text-sm font-medium text-cream">تمسّك البنك بالشرط الفاسخ، فحُلّلت آثار تمسّكه به</h5>
             <p class="text-xs font-light text-stone-400 leading-6">طلب البنك تطبيق البند الخامس من الاتفاق — الشرط الفاسخ — وتمسّك به سنداً لدعواه، وتناولت مذكرة الدفاع تحليل الآثار القانونية المترتبة على تمسّك البنك بهذا الشرط، وهي المذكرة التي أخذت بها المحكمة.</p>
           </div>
           <div class="space-y-2">
-            <p class="case-pillar-no">03</p>
+            <p class="case-pillar-no"><span class="num"><span class="num">٠٣</span></span></p>
             <h5 class="text-sm font-medium text-cream">طلب عارض بكشف الحساب</h5>
             <p class="text-xs font-light text-stone-400 leading-6">طُلب إلزام البنك بتقديم أصول عقود التسهيلات وكشوف الحساب، وندب لجنة خبراء، وبراءة ذمة الموكل من مبلغ الاتفاق.</p>
           </div>
           <div class="space-y-2">
-            <p class="case-pillar-no">04</p>
+            <p class="case-pillar-no"><span class="num"><span class="num">٠٤</span></span></p>
             <h5 class="text-sm font-medium text-cream">مسار الشيكات</h5>
             <p class="text-xs font-light text-stone-400 leading-6">شيكات الاتفاق نفسها استُخدمت في دعاوى جنائية، دُفع فيها بخلو الصك من بياناته الإلزامية وبسابقة الفصل فيها.</p>
           </div>
         </div>
       </div>
 
-      <div class="mt-12 sm:mt-16 pt-8 border-t case-hairline grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="mt-16 sm:mt-24 pt-10 sm:pt-12 border-t case-hairline grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-3 flex justify-center lg:justify-start">
           <div class="verdict-seal">
             <span class="case-label">المنطوق</span>
@@ -610,18 +619,18 @@
           <p class="font-display text-base sm:text-lg text-cream leading-9">
             «حكمت المحكمة: أولاً: في الدعوى الأصلية برفضها وألزمت المدعى بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة. ثانياً: في الطلب العارض: بعدم قبول دعواه وألزمت المدعى فيه بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة.»
           </p>
-          <p class="text-[11px] text-stone-500 mt-3">منطوق الحكم — صفحة 5. المدعى في الدعوى الأصلية هو البنك.</p>
+          <p class="text-[11px] text-stone-500 mt-3">منطوق الحكم — صفحة <span class="num"><span class="num">٥</span></span>. المدعى في الدعوى الأصلية هو البنك.</p>
         </div>
 
         <div class="lg:col-span-3 space-y-4">
-          <p class="text-xs font-light text-stone-400 leading-7">وبجلسة 6 يوليو 2013 حكمت المحكمة بعدم قبول التماس البنك، وتغريمه أربعمائة جنيه، وإلزامه بالمصاريف وأتعاب المحاماة.</p>
+          <p class="text-xs font-light text-stone-400 leading-7">وبجلسة <span class="num"><span class="num">٦</span></span> يوليو <span class="num"><span class="num">٢٠١٣</span></span> حكمت المحكمة بعدم قبول التماس البنك، وتغريمه أربعمائة جنيه، وإلزامه بالمصاريف وأتعاب المحاماة.</p>
           <button type="button" id="workCaseBtn" class="btn-notched-white px-6 py-2.5 text-xs font-medium tracking-wide inline-flex items-center gap-2">
             <span>قراءة ملف القضية</span>
             <i data-lucide="arrow-left" class="w-3.5 h-3.5 stroke-[1.5]"></i>
           </button>
         </div>
       </div>
-      <div class="mt-14 sm:mt-20 pt-8 border-t case-hairline">
+      <div class="mt-20 sm:mt-28 pt-10 sm:pt-12 border-t case-hairline">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="space-y-2.5">
             <p class="case-label">الأوراق · بالدليل</p>
@@ -632,42 +641,44 @@
           </p>
         </div>
 
-        <div class="mt-8 space-y-7 sm:space-y-8">
+        <div class="mt-10 space-y-10 sm:space-y-14">
           <figure class="case-plate">
-            <button type="button" class="case-plate-shot" data-plate="assets/img/case/plate-1.jpg" data-cap="منطوق الحكم في القضية 83 لسنة 3ق — صفحة 5" data-alt="مقتطف من صفحة 5 من الحكم يظهر منطوق الحكم">
-              <img src="assets/img/case/plate-1.jpg" alt="مقتطف من صفحة 5 من الحكم يظهر منطوق الحكم" loading="lazy" />
+            <button type="button" class="case-plate-shot" data-plate="assets/img/case/plate-1.jpg" data-cap="منطوق الحكم في القضية ٨٣ لسنة ٣ق — صفحة ٥" data-alt="مقتطف من صفحة ٥ من الحكم يظهر منطوق الحكم">
+              <img src="assets/img/case/plate-1.jpg" alt="مقتطف من صفحة ٥ من الحكم يظهر منطوق الحكم" loading="lazy" />
             </button>
             <figcaption>
-              <p class="case-label">الحكم · صفحة 5</p>
+              <p class="case-label">الحكم · صفحة <span class="num"><span class="num">٥</span></span></p>
               <p class="text-sm font-medium text-cream mt-2.5">منطوق الحكم في الدعوى الأصلية والطلب العارض</p>
-              <p class="text-xs font-light text-stone-400 leading-7 mt-2">محكمة الإسكندرية الاقتصادية — الدائرة الاستئنافية الأولى، 3 مارس 2013: رفض الدعوى، وإلزام المدعي — البنك — بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة، وعدم قبول الطلب العارض.</p>
+              <p class="text-xs font-light text-stone-400 leading-7 mt-2">محكمة الإسكندرية الاقتصادية — الدائرة الاستئنافية الأولى، <span class="num"><span class="num">٣</span></span> مارس <span class="num"><span class="num">٢٠١٣</span></span>: رفض الدعوى، وإلزام المدعي — البنك — بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة، وعدم قبول الطلب العارض.</p>
             </figcaption>
           </figure>
 
           <figure class="case-plate">
-            <button type="button" class="case-plate-shot" data-plate="assets/img/case/plate-2.jpg" data-cap="حكم الالتماس — صفحة 9، جلسة 6 يوليو 2013" data-alt="مقتطف من صفحة 9 من حكم الالتماس يظهر منطوقه">
-              <img src="assets/img/case/plate-2.jpg" alt="مقتطف من صفحة 9 من حكم الالتماس يظهر منطوقه" loading="lazy" />
+            <button type="button" class="case-plate-shot" data-plate="assets/img/case/plate-2.jpg" data-cap="حكم الالتماس — صفحة ٩، جلسة ٦ يوليو ٢٠١٣" data-alt="مقتطف من صفحة ٩ من حكم الالتماس يظهر منطوقه">
+              <img src="assets/img/case/plate-2.jpg" alt="مقتطف من صفحة ٩ من حكم الالتماس يظهر منطوقه" loading="lazy" />
             </button>
             <figcaption>
-              <p class="case-label">حكم الالتماس · صفحة 9</p>
+              <p class="case-label">حكم الالتماس · صفحة <span class="num"><span class="num">٩</span></span></p>
               <p class="text-sm font-medium text-cream mt-2.5">عدم قبول الالتماس وتغريم مقدمه</p>
-              <p class="text-xs font-light text-stone-400 leading-7 mt-2">جلسة السبت 6 يوليو 2013: عدم قبول الالتماس المقدم من البنك، مع تغريم الملتمس بصفته بمبلغ أربعمائة جنيه وإلزامه بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة.</p>
+              <p class="text-xs font-light text-stone-400 leading-7 mt-2">جلسة السبت <span class="num"><span class="num">٦</span></span> يوليو <span class="num"><span class="num">٢٠١٣</span></span>: عدم قبول الالتماس المقدم من البنك، مع تغريم الملتمس بصفته بمبلغ أربعمائة جنيه وإلزامه بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة.</p>
             </figcaption>
           </figure>
 
           <figure class="case-plate">
-            <button type="button" class="case-plate-shot" data-plate="assets/img/case/plate-3.jpg" data-cap="ترويسة مذكرة الدفاع الختامية — صفحة 1: اسم المحامي وصفته" data-alt="ترويسة مذكرة الدفاع الختامية تحمل اسم المحامي محمد عاطف وصفته وشعار المكتب">
+            <button type="button" class="case-plate-shot" data-plate="assets/img/case/plate-3.jpg" data-cap="ترويسة مذكرة الدفاع الختامية — صفحة ١: اسم المحامي وصفته" data-alt="ترويسة مذكرة الدفاع الختامية تحمل اسم المحامي محمد عاطف وصفته وشعار المكتب">
               <img src="assets/img/case/plate-3.jpg" alt="ترويسة مذكرة الدفاع الختامية تحمل اسم المحامي محمد عاطف وصفته وشعار المكتب" loading="lazy" />
             </button>
             <figcaption>
-              <p class="case-label">مذكرة الدفاع · صفحة 1</p>
+              <p class="case-label">مذكرة الدفاع · صفحة <span class="num"><span class="num">١</span></span></p>
               <p class="text-sm font-medium text-cream mt-2.5">الترويسة: الورقة تحمل اسم من أعدّها</p>
-              <p class="text-xs font-light text-stone-400 leading-7 mt-2">ترويسة المذكرة الختامية في الجنحة رقم 16647 لسنة 2014 جنح باب شرق: اسم المحامي وصفته وشعار المكتب — الورقة نفسها تحمل اسم من أعدّها.</p>
+              <p class="text-xs font-light text-stone-400 leading-7 mt-2">ترويسة المذكرة الختامية في الجنحة رقم <span class="num"><span class="num">١٦٦٤٧</span></span> لسنة <span class="num"><span class="num">٢٠١٤</span></span> جنح باب شرق: اسم المحامي وصفته وشعار المكتب — الورقة نفسها تحمل اسم من أعدّها.</p>
             </figcaption>
           </figure>
         </div>
       </div>
     </div>
+
+    <div class="case-ghost-strip" aria-hidden="true"><span class="case-ghost"><span class="num"><span class="num">٨٣/٣</span></span>ق</span></div>
   </section>
 
   <div id="plateBox" class="plate-box" aria-hidden="true" role="dialog" aria-modal="true">
@@ -735,7 +746,7 @@
             <!-- Floating White Stat Pill (Top Right) — 16 سنة خبرة -->
             <div class="bg-white/95 backdrop-blur-sm shadow-xl shadow-espresso/8 border border-bronze-line/40 rounded-xl px-4 py-3 text-center absolute -top-2 -right-3 sm:-right-8 min-w-[118px]">
               <div class="font-display text-2xl text-espresso leading-none">
-                <span class="stat-counter" data-target="16">16</span>
+                <span class="stat-counter" data-target="16"><span class="num"><span class="num">١٦</span></span></span>
               </div>
               <p class="text-[10px] text-stone-500 mt-1">سنة خبرة</p>
             </div>
@@ -743,7 +754,7 @@
             <!-- Floating White Stat Pill (Bottom Left) — مشاريع تقنية -->
             <div class="bg-white/95 backdrop-blur-sm shadow-xl shadow-espresso/8 border border-bronze-line/40 rounded-xl px-4 py-3 text-center absolute -bottom-3 -left-3 sm:-left-8 min-w-[130px]">
               <div class="font-display text-2xl text-espresso leading-none">
-                +<span class="stat-counter" data-target="3">3</span>
+                +<span class="stat-counter" data-target="3"><span class="num"><span class="num">٣</span></span></span>
               </div>
               <p class="text-[10px] text-stone-500 mt-1">مشاريع تقنية</p>
             </div>
@@ -855,15 +866,15 @@
               <h3 class="font-display text-2xl text-espresso">ميعاد</h3>
               <p class="text-xs font-light text-stone-600 mt-1.5">حساب ومراجعة المواعيد القانونية المصرية</p>
             </div>
-            <span class="shrink-0 text-[10px] px-2 py-0.5 bg-sand text-espresso tracking-wide">نسخة إصدار</span>
+            <span class="shrink-0 text-[10px] px-2 py-0.5 bg-sand text-espresso tracking-wide">نسخة إصدار موقّعة</span>
           </div>
           <p class="text-xs font-light text-stone-600 leading-7 mt-4">
             يحسب آخر ميعاد للطعن أو الاستئناف أو المعارضة، ويعرض طريق الحساب كاملاً: الواقعة، والقاعدة المطبقة، وعدد الأيام، وأثر العطلات، ثم السند القانوني.
           </p>
           <dl class="mt-5 text-[11px]">
             <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">الإصدار</dt><dd class="text-espresso"><span class="ltr">1.1.4</span></dd></div>
-            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">الحجم</dt><dd class="text-espresso">4.5 ميجابايت</dd></div>
-            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">أندرويد</dt><dd class="text-espresso">7.0 وأحدث</dd></div>
+            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">الحجم</dt><dd class="text-espresso"><span class="num"><span class="num">٤٫٥</span></span> ميجابايت</dd></div>
+            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">أندرويد</dt><dd class="text-espresso"><span class="num"><span class="num">٧٫٠</span></span> وأحدث</dd></div>
           </dl>
           <a href="apps/meead.html" class="mt-auto pt-6 inline-flex items-center gap-2 text-xs font-medium text-espresso hover:text-bronze transition-colors">
             صفحة البرنامج والتحميل
@@ -878,15 +889,15 @@
               <h3 class="font-display text-2xl text-espresso">الجلسات</h3>
               <p class="text-xs font-light text-stone-600 mt-1.5">أجندة يومية: الجلسات والتوكيلات وأوراق المحضرين</p>
             </div>
-            <span class="shrink-0 text-[10px] px-2 py-0.5 bg-sand text-espresso tracking-wide">نسخة إصدار موقّعة</span>
+            <span class="shrink-0 text-[10px] px-2 py-0.5 bg-sand text-espresso tracking-wide">نسخة إصدار</span>
           </div>
           <p class="text-xs font-light text-stone-600 leading-7 mt-4">
             جلسات اليوم والغد في مقدمة الشاشة، ولكل قضية توكيلها وأوراقها الإدارية، مع استرجاع بيانات الجلسة السابقة من رقم الدعوى.
           </p>
           <dl class="mt-5 text-[11px]">
             <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">الإصدار</dt><dd class="text-espresso"><span class="ltr">1.0.0</span></dd></div>
-            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">الحجم</dt><dd class="text-espresso">٦٦٫٨ ميجابايت (ملف واحد)</dd></div>
-            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">أندرويد</dt><dd class="text-espresso">٧.٠ أو أحدث</dd></div>
+            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">الحجم</dt><dd class="text-espresso"><span class="num">٦٦٫٨</span> ميجابايت (ملف واحد)</dd></div>
+            <div class="flex items-baseline justify-between border-t border-bronze-line/60 pt-2 pb-2"><dt class="text-stone-500">أندرويد</dt><dd class="text-espresso"><span class="num">٧٫٠</span> أو أحدث</dd></div>
           </dl>
           <a href="apps/agenda.html" class="mt-auto pt-6 inline-flex items-center gap-2 text-xs font-medium text-espresso hover:text-bronze transition-colors">
             صفحة البرنامج والتحميل
@@ -1004,7 +1015,7 @@
         <a href="#contact" class="hover:text-espresso transition-colors">تواصل معنا</a>
       </nav>
 
-      <p class="text-[11px] text-stone-500">© 2026 ATEFLAW. تصميم وتطوير محمد عاطف.</p>
+      <p class="text-[11px] text-stone-500">© <span class="num"><span class="num">٢٠٢٦</span></span> ATEFLAW. تصميم وتطوير محمد عاطف.</p>
     </div>
   </footer>
 
@@ -1185,7 +1196,7 @@
       {
         id: 'lawsuit-steps',
         title: 'إجراءات إقامة الدعوى',
-        date: 'يونيو 2026',
+        date: 'يونيو <span class="num">٢٠٢٦</span>',
         category: 'litigation',
         categoryLabel: 'إجراءات التقاضي',
         summary: 'شرح تفصيلي لكيفية رفع الدعوى في المحاكم المصرية.',
@@ -1198,7 +1209,7 @@
       {
         id: 'judgment-vs-appeal',
         title: 'الفرق بين الحكم والاستئناف',
-        date: 'مايو 2026',
+        date: 'مايو <span class="num">٢٠٢٦</span>',
         category: 'litigation',
         categoryLabel: 'إجراءات التقاضي',
         summary: 'فهم درجات التقاضي وكيفية الطعن على الأحكام.',
@@ -1211,7 +1222,7 @@
       {
         id: 'egypt-labor-contracts',
         title: 'عقود العمل في القانون المصري',
-        date: 'أبريل 2026',
+        date: 'أبريل <span class="num">٢٠٢٦</span>',
         category: 'labor',
         categoryLabel: 'قانون العمل',
         summary: 'حقوق وواجبات كل من صاحب العمل والعامل.',
@@ -1233,8 +1244,8 @@
       },
       deadlines: {
         items: [
-          { name: 'جلسة محكمة الإسكندرية الابتدائية', status: 'خلال 3 أيام' },
-          { name: 'تجديد خطاب الضمان البنكي', status: 'خلال 7 أيام' },
+          { name: 'جلسة محكمة الإسكندرية الابتدائية', status: 'خلال <span class="num">٣</span> أيام' },
+          { name: 'تجديد خطاب الضمان البنكي', status: 'خلال <span class="num">٧</span> أيام' },
           { name: 'آخر موعد للطعن بالاستئناف', status: 'مكتمل' }
         ]
       },
@@ -1367,39 +1378,39 @@
       badge: 'ملف قضية · محكمة الإسكندرية الاقتصادية',
       title: 'دعوى بنك على كفيل بمقتضى اتفاق تسوية',
       blocks: [
-        { t: 'meta', text: 'القضية رقم 83 لسنة 3ق اقتصادية الإسكندرية — الدائرة الاستئنافية الأولى — الحكم بجلسة 3 مارس 2013' },
+        { t: 'meta', text: 'القضية رقم <span class="num">٨٣</span> لسنة <span class="num">٣</span>ق اقتصادية الإسكندرية — الدائرة الاستئنافية الأولى — الحكم بجلسة <span class="num">٣</span> مارس <span class="num">٢٠١٣</span>' },
 
         { t: 'h', text: 'الوقائع' },
-        { t: 'p', text: 'منح البنك الشركة الدولية لصناعة الأغذية (جراتسيا) تسهيلات ائتمانية على مدى سنوات، حتى بلغت مديونيتها في 13 أكتوبر 2004 مبلغ 39,895,959.83 جنيهاً و8,361,811.13 دولاراً، بخلاف ما يستجد من فوائد وعمولات ومصاريف. تعثر السداد وتعددت الدعاوى والشكاوى بين الطرفين، فجلسا في 27 يوليو 2005 إلى اتفاق لإقرار المديونية وتسويتها.' },
-        { t: 'p', text: 'ثبّت الاتفاق مديونية الشركة نهائياً في 62,609,000 جنيه، لا يجوز تعديلها أو المنازعة فيها، وجدول سدادها على عشرة أقساط غير متساوية من 1 يناير 2006 إلى 1 يناير 2015، وأقرّ الطرفان بإنهاء ما بينهما من دعاوى وشكاوى.' },
+        { t: 'p', text: 'منح البنك الشركة الدولية لصناعة الأغذية (جراتسيا) تسهيلات ائتمانية على مدى سنوات، حتى بلغت مديونيتها في <span class="num">١٣</span> أكتوبر <span class="num">٢٠٠٤</span> مبلغ <span class="num">٣٩٬٨٩٥٬٩٥٩٫٨٣</span> جنيهاً، ومبلغ <span class="num">٨٬٣٦١٬٨١١٫١٣</span> دولاراً، بخلاف ما يستجد من فوائد وعمولات ومصاريف. تعثر السداد وتعددت الدعاوى والشكاوى بين الطرفين، فجلسا في <span class="num">٢٧</span> يوليو <span class="num">٢٠٠٥</span> إلى اتفاق لإقرار المديونية وتسويتها.' },
+        { t: 'p', text: 'ثبّت الاتفاق مديونية الشركة نهائياً في <span class="num amt">٦٢٬٦٠٩٬٠٠٠</span> جنيه، لا يجوز تعديلها أو المنازعة فيها، وجدول سدادها على عشرة أقساط غير متساوية من <span class="num">١</span> يناير <span class="num">٢٠٠٦</span> إلى <span class="num">١</span> يناير <span class="num">٢٠١٥</span>، وأقرّ الطرفان بإنهاء ما بينهما من دعاوى وشكاوى.' },
         { t: 'p', text: 'وتضمّن الاتفاق بنداً خامساً: إذا أخلّت الشركة بسداد قسط في موعده، اعتُبر الاتفاق لاغياً من تلقاء نفسه وكأن لم يكن، وعاد البنك إلى المديونية الواردة في تمهيده بفوائدها وعمولاتها.' },
-        { t: 'p', text: 'أقام البنك دعواه أمام محكمة الإسكندرية الاقتصادية على هذا الأساس، واختُصم فيها الكفيل المتضامن، الممثل القانوني للشركة، بصفته الشخصية وبصفته. وبجلسة 26 فبراير 2012 نُدب خبير مصرفي لفحص التعاملات، ثم حُجزت الدعوى للحكم.' },
-        { t: 'p', text: 'وعلى مسار موازٍ، كانت شيكات الاتفاق نفسها — بقيمة تسعة ملايين جنيه للشيك — أساساً لدعاوى جنائية بإصدار شيك بدون رصيد، منها الجنحة 2745 لسنة 2011 جنح باب شرق، والجنحة 16647 لسنة 2014 جنح باب شرق.' },
+        { t: 'p', text: 'أقام البنك دعواه أمام محكمة الإسكندرية الاقتصادية على هذا الأساس، واختُصم فيها الكفيل المتضامن، الممثل القانوني للشركة، بصفته الشخصية وبصفته. وبجلسة <span class="num">٢٦</span> فبراير <span class="num">٢٠١٢</span> نُدب خبير مصرفي لفحص التعاملات، ثم حُجزت الدعوى للحكم.' },
+        { t: 'p', text: 'وعلى مسار موازٍ، كانت شيكات الاتفاق نفسها — بقيمة تسعة ملايين جنيه للشيك — أساساً لدعاوى جنائية بإصدار شيك بدون رصيد، منها الجنحة <span class="num">٢٧٤٥</span> لسنة <span class="num">٢٠١١</span> جنح باب شرق، والجنحة <span class="num">١٦٦٤٧</span> لسنة <span class="num">٢٠١٤</span> جنح باب شرق.' },
 
         { t: 'h', text: 'ما بُني عليه الدفاع' },
         { t: 'h2', text: 'في الدعوى المدنية' },
         { t: 'ul', items: [
           'الدعوى قائمة على اتفاق التسوية وحده. والبنك نفسه تمسك بأن الاتفاق أصبح لاغياً بمقتضى بنده الخامس، فلا يصح أن يطالب بمقتضى عقد يعتبره لاغياً وكأن لم يكن.',
-          'البند الخامس تفاسخ بين الطرفين وفق المادة 158 من القانون المدني. ومتى سقط الالتزام الأصلي بالفسخ سقط معه ما يتبعه من شروط، فلم يبقَ في الاتفاق ما يُستمد منه سند للمطالبة.',
+          'البند الخامس تفاسخ بين الطرفين وفق المادة <span class="num">١٥٨</span> من القانون المدني. ومتى سقط الالتزام الأصلي بالفسخ سقط معه ما يتبعه من شروط، فلم يبقَ في الاتفاق ما يُستمد منه سند للمطالبة.',
           'المديونية الأصلية الواردة في تمهيد الاتفاق لم تكن محل خصومة: لم تُسند إليها الدعوى، ولم تُعرض على الخبير، ولم تُقدَّم بها عقود التسهيلات.',
           'طلب عارض بإلزام البنك بتقديم أصول عقود التسهيلات وكشوف حسابها، وندب لجنة خبراء ثلاثية، وبراءة ذمة الموكل من مبلغ الاتفاق، ورد أصول الصكوك.'
         ] },
 
         { t: 'h2', text: 'في الدعوى الجنائية — ستة دفوع' },
         { t: 'ol', items: [
-          'عدم جواز نظر الدعوى لسابقة الفصل فيها في الجنحة 2745 لسنة 2011 جنح باب شرق، المؤيدة استئنافياً بالبراءة بجلسة 27 أبريل 2013 (الاستئنافان 6285 و11121 لسنة 2013).',
-          'خلو الصك من البيانات الإلزامية المنصوص عليها في المادة 473 من قانون التجارة: لفظ «شيك» لم يرد في متن الصك، ولم يُذكر اسم من أصدره، وذُكر فرعان مختلفان للبنك المسحوب عليه.',
-          'عدم إثبات تاريخ الصك وفق المادة 3 من مواد إصدار قانون التجارة 17 لسنة 1999؛ فالصك حُرر مع اتفاق التسوية في 27 يوليو 2005، والتاريخ المطبوع عليه لاحق.',
-          'عدم قبول الدعويين المدنية والجنائية لرفعهما من غير ذي صفة: الصك حُرر لصالح بنك مصر رومانيا، الذي زالت شخصيته القانونية بعد استحواذ بنك لبنان والمهجر عليه بقرار من البنك المركزي في 4 أكتوبر 2005.',
+          'عدم جواز نظر الدعوى لسابقة الفصل فيها في الجنحة <span class="num">٢٧٤٥</span> لسنة <span class="num">٢٠١١</span> جنح باب شرق، المؤيدة استئنافياً بالبراءة بجلسة <span class="num">٢٧</span> أبريل <span class="num">٢٠١٣</span> (الاستئنافان <span class="num">٦٢٨٥</span> و<span class="num">١١١٢١</span> لسنة <span class="num">٢٠١٣</span>).',
+          'خلو الصك من البيانات الإلزامية المنصوص عليها في المادة <span class="num">٤٧٣</span> من قانون التجارة: لفظ «شيك» لم يرد في متن الصك، ولم يُذكر اسم من أصدره، وذُكر فرعان مختلفان للبنك المسحوب عليه.',
+          'عدم إثبات تاريخ الصك وفق المادة <span class="num">٣</span> من مواد إصدار قانون التجارة <span class="num">١٧</span> لسنة <span class="num">١٩٩٩</span>؛ فالصك حُرر مع اتفاق التسوية في <span class="num">٢٧</span> يوليو <span class="num">٢٠٠٥</span>، والتاريخ المطبوع عليه لاحق.',
+          'عدم قبول الدعويين المدنية والجنائية لرفعهما من غير ذي صفة: الصك حُرر لصالح بنك مصر رومانيا، الذي زالت شخصيته القانونية بعد استحواذ بنك لبنان والمهجر عليه بقرار من البنك المركزي في <span class="num">٤</span> أكتوبر <span class="num">٢٠٠٥</span>.',
           'انقضاء الدعوى الجنائية بمضي المدة.',
           'كون الجريمة المدعى بها مستحيلة: تحرير صك لصالح بنك زالت شخصيته قبل تاريخ الاستحقاق لا يقع به نشاط إجرامي.'
         ] },
         { t: 'h', text: 'النتيجة' },
-        { t: 'q', label: 'منطوق الحكم — صفحة 5', text: 'حكمت المحكمة: أولاً: في الدعوى الأصلية برفضها وألزمت المدعى بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة. ثانياً: في الطلب العارض: بعدم قبول دعواه وألزمت المدعى فيه بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة.' },
+        { t: 'q', label: 'منطوق الحكم — صفحة <span class="num">٥</span>', text: 'حكمت المحكمة: أولاً: في الدعوى الأصلية برفضها وألزمت المدعى بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة. ثانياً: في الطلب العارض: بعدم قبول دعواه وألزمت المدعى فيه بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة.' },
         { t: 'h2', text: 'من الأسباب' },
-        { t: 'p', text: 'رأت المحكمة أن البند الخامس تفاسخ بين الطرفين وفق المادة 158 من القانون المدني، وأنه متى سقط الالتزام الأصلي بالفسخ سقط معه ما يتبعه من شروط، فلا يجوز للبنك التمسك بالمديونية الواردة في التمهيد بعد أن اعتبر الاتفاق لاغياً وكأن لم يكن.' },
-        { t: 'p', text: 'ولم يقف الأمر عند الحكم: فقد أقام البنك التماساً في الحكم نفسه، فحكمت المحكمة بجلسة 6 يوليو 2013 بعدم قبول الالتماس وتغريم الملتمس بصفته وإلزامه بالمصاريف.' },
-        { t: 'q', label: 'منطوق حكم الالتماس — 6 يوليو 2013', text: 'حكمت المحكمة بعدم قبول الالتماس مع تغريم الملتمس بصفته بمبلغ أربعمائة جنيه وألزمته بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة.' },
+        { t: 'p', text: 'رأت المحكمة أن البند الخامس تفاسخ بين الطرفين وفق المادة <span class="num">١٥٨</span> من القانون المدني، وأنه متى سقط الالتزام الأصلي بالفسخ سقط معه ما يتبعه من شروط، فلا يجوز للبنك التمسك بالمديونية الواردة في التمهيد بعد أن اعتبر الاتفاق لاغياً وكأن لم يكن.' },
+        { t: 'p', text: 'ولم يقف الأمر عند الحكم: فقد أقام البنك التماساً في الحكم نفسه، فحكمت المحكمة بجلسة <span class="num">٦</span> يوليو <span class="num">٢٠١٣</span> بعدم قبول الالتماس وتغريم الملتمس بصفته وإلزامه بالمصاريف.' },
+        { t: 'q', label: 'منطوق حكم الالتماس — <span class="num">٦</span> يوليو <span class="num">٢٠١٣</span>', text: 'حكمت المحكمة بعدم قبول الالتماس مع تغريم الملتمس بصفته بمبلغ أربعمائة جنيه وألزمته بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة.' },
         { t: 'note', text: 'أسماء الأفراد محجوبة من هذا العرض. الأحكام والمستندات محفوظة في ملف المكتب.' }
       ]
     };
@@ -1481,7 +1492,7 @@
       const q = (query || '').trim().toLowerCase();
       const items = [
         ...SERVICES_DATA.map(s => ({ type: 'خدمة', title: s.title, sub: s.short, action: () => openServiceDetail(s.id) })),
-        { type: 'ملف', title: 'دعوى بنك على كفيل — 83/3ق', sub: 'ملف من العمل: اتفاق تسوية، بند الإلغاء، ورفض الدعوى', action: openWorkDetail },
+        { type: 'ملف', title: 'دعوى بنك على كفيل — <span class="num">٨٣/٣</span>ق', sub: 'ملف من العمل: اتفاق تسوية، بند الإلغاء، ورفض الدعوى', action: openWorkDetail },
         ...ARTICLES_DATA.map(a => ({ type: 'مقال', title: a.title, sub: a.summary, action: () => openArticleDetail(a.id) })),
         { type: 'منصة', title: 'Smart Lawyer — إدارة شركات المقاولات', sub: 'إدارة الملفات والمواعيد والتقارير الذكية', action: () => { closeModal('searchModal'); document.getElementById('smart-tech').scrollIntoView({ behavior: 'smooth' }); } }
       ];
