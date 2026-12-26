@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Static release invariants. Run: python tests/smoke.py"""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+import json, xml.etree.ElementTree as ET, re, sys
+ROOT=Path(__file__).resolve().parents[1]
+BASE='https://ateflaw.com'
+EXPECTED={
+ 'index.html':'/', 'profile/index.html':'/profile/', 'apps/meead.html':'/apps/meead', 'apps/agenda.html':'/apps/agenda',
+ 'privacy/index.html':'/privacy/', 'article/filing-a-case/index.html':'/article/filing-a-case/',
+ 'article/judgment-vs-appeal/index.html':'/article/judgment-vs-appeal/', 'article/labor-contracts/index.html':'/article/labor-contracts/'}
+class Probe(HTMLParser):
+ def __init__(self):super().__init__();self.ids=[];self.refs=[];self.canonical=[];self.robots=[];self.og=[];self.imgs=[];self.forms=[]
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if 'id' in a:self.ids.append(a['id'])
+  if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
+  if tag=='meta' and a.get('name')=='robots':self.robots.append(a.get('content',''))
+  if tag=='meta' and a.get('property')=='og:title':self.og.append(a.get('content',''))
+  if tag=='img':self.imgs.append(a.get('src',''))
+  if tag=='form':self.forms.append(a)
+  for k in ['href','src']:
+   if k in a:self.refs.append(a[k])
+def validate(name,canonical):
+ f=ROOT/name;txt=f.read_text();p=Probe();p.feed(txt)
+ assert len(p.ids)==len(set(p.ids)),(name,'duplicate ids')
+ assert p.canonical==[BASE+canonical],(name,p.canonical)
+ assert not any('noindex' in x.lower() for x in p.robots),(name,'noindex')
+ assert len(p.og)==1 and p.og[0],(name,'missing og title')
+ for v in p.refs:
+  if not v or v.startswith(('data:','mailto:','tel:','#','https://','http://','javascript:')):continue
+  q=urlsplit(v).path
+  if not q:continue
+  target=(ROOT/q.lstrip('/')) if q.startswith('/') else (f.parent/q)
+  assert target.is_file() or (target/'index.html').is_file() or target.with_suffix('.html').is_file(),(name,v)
+ for m in re.finditer(r'<script type="application/ld\+json">([\s\S]*?)</script>',txt):json.loads(m.group(1))
+ for form in p.forms:
+  if form.get('id')=='bookForm':assert form.get('method')=='dialog',(name,'form not fail-closed')
+ if name=='index.html':
+  assert len([v for v in p.imgs if '/case-evidence/' in v])==6
+  assert not any('application/pdf' in v or 'case-private-inputs' in v for v in p.refs)
+ if name=='profile/index.html':
+  assert 'data-ar="محمد عاطف" data-en="Mohamed Atef">محمد عاطف' in txt
+  assert not re.search(r'<(?:h[1-6]|p|a|span|li|b|strong)[^>]*data-ar="[^"]+"[^>]*>\s*</(?:h[1-6]|p|a|span|li|b|strong)>',txt),'empty Arabic fallback'
+for f,path in EXPECTED.items():validate(f,path)
+urls=[n.text for n in ET.parse(ROOT/'sitemap.xml').getroot().findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+assert set(urls)=={BASE+p for p in EXPECTED.values()} and len(urls)==8
+assert 'Sitemap: '+BASE+'/sitemap.xml' in (ROOT/'robots.txt').read_text()
+assert set(str(p.relative_to(ROOT)) for p in ROOT.rglob('*.pdf') if '.git' not in p.parts)=={'profile/cv.pdf'},'unexpected PDF in repository'
+print('PASS: 8 canonical pages, sitemap, local links, static Arabic profile, consultation form, evidence assets, and no raw case PDFs.')

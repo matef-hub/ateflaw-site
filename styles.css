@@ -3148,3 +3148,7 @@ textarea {
     display: none;
   }
 }
+
+/* Reliability: visible content even if scripts or observers fail. */
+.reveal,.reveal.in{opacity:1;transform:none;transition:none}
+.article-author{margin-top:12px;color:#67543e;font-size:.95rem}.article-author a{color:#835b20;text-decoration:underline;text-underline-offset:3px}.direct-contact{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px auto;color:#604a2c}.direct-contact a{text-decoration:underline;text-underline-offset:3px}
