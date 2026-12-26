@@ -134,7 +134,7 @@ html {
 
 body {
   margin: 0;
-  font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Plex fallback", "Cairo", system-ui, sans-serif;
   background: var(--cream);
   color: var(--ink);
   line-height: 1.75;
@@ -211,7 +211,7 @@ section {
 }
 
 .num {
-  font-family: Amiri, "IBM Plex Sans Arabic", serif;
+  font-family: Amiri, "Amiri fallback", "IBM Plex Sans Arabic", serif;
   unicode-bidi: isolate;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -334,7 +334,7 @@ section {
 }
 
 .brand-ar {
-  font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  font-family: "Cairo", "Cairo fallback", "IBM Plex Sans Arabic", sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--gold-ink);
@@ -601,7 +601,7 @@ section {
 }
 
 h1 {
-  font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  font-family: "Cairo", "Cairo fallback", "IBM Plex Sans Arabic", sans-serif;
   font-weight: 900;
   font-size: clamp(2.1rem, 4.2vw, 3.7rem);
   line-height: 1.15;
@@ -694,7 +694,7 @@ h1 {
 .arch-img {
   width: 100%;
   height: auto;
-  margin-bottom: -4px;
+  margin-bottom: 2px;
 }
 
 .hero-badge {
@@ -786,7 +786,7 @@ h1 {
 }
 
 .trust-num {
-  font-family: "Cairo", serif;
+  font-family: "Cairo", "Cairo fallback", serif;
   font-size: 1.9rem;
   font-weight: 800;
   color: var(--gold);
@@ -796,7 +796,7 @@ h1 {
 }
 
 .trust-heading {
-  font-family: "Cairo", sans-serif;
+  font-family: "Cairo", "Cairo fallback", sans-serif;
   font-size: 1.06rem;
   font-weight: 800;
   color: var(--gold);
@@ -873,7 +873,7 @@ h1 {
 }
 
 h2 {
-  font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  font-family: "Cairo", "Cairo fallback", "IBM Plex Sans Arabic", sans-serif;
   font-weight: 800;
   font-size: clamp(1.85rem, 3.3vw, 2.65rem);
   text-align: center;
@@ -965,7 +965,7 @@ h2.light {
   position: absolute;
   top: 6px;
   inset-inline-end: 14px;
-  font-family: "Cairo", serif;
+  font-family: "Cairo", "Cairo fallback", serif;
   font-size: 2.35rem;
   font-weight: 800;
   line-height: 1;
@@ -991,7 +991,7 @@ h2.light {
 }
 
 .s-card h3 {
-  font-family: "Cairo", sans-serif;
+  font-family: "Cairo", "Cairo fallback", sans-serif;
   font-size: 1.18rem;
   font-weight: 800;
   color: var(--ink);
@@ -1374,7 +1374,7 @@ h2.light {
 }
 
 .dash-cards strong {
-  font-family: "Cairo", serif;
+  font-family: "Cairo", "Cairo fallback", serif;
   font-size: 1.28rem;
   color: var(--paper);
   line-height: 1.2;
@@ -1473,7 +1473,7 @@ h2.light {
 }
 
 .case h3 {
-  font-family: "Cairo", serif;
+  font-family: "Cairo", "Cairo fallback", serif;
   font-size: 1.48rem;
   color: var(--ink);
   margin-bottom: 8px;
@@ -1502,7 +1502,7 @@ h2.light {
 }
 
 .timeline b {
-  font-family: Amiri, serif;
+  font-family: Amiri, "Amiri fallback", serif;
   font-size: 1.45rem;
   color: var(--gold);
   line-height: 1.2;
@@ -1524,7 +1524,7 @@ blockquote {
   border-inline-start: 4px solid var(--gold);
   border-radius: var(--radius-14);
   padding: 22px 26px;
-  font-family: Amiri, serif;
+  font-family: Amiri, "Amiri fallback", serif;
   font-size: 1.15rem;
   color: var(--ink-2);
 }
@@ -1532,7 +1532,7 @@ blockquote {
 blockquote cite {
   display: block;
   margin-top: 10px;
-  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Plex fallback", sans-serif;
   font-style: normal;
   font-size: 0.86rem;
   color: var(--muted);
@@ -1574,7 +1574,7 @@ blockquote cite {
 }
 
 .about-stats strong {
-  font-family: "Cairo", serif;
+  font-family: "Cairo", "Cairo fallback", serif;
   font-size: clamp(1.02rem, 1.35vw, 1.34rem);
   font-weight: 800;
   color: var(--gold-ink);
@@ -1816,7 +1816,7 @@ blockquote cite {
 }
 
 .docs-head h3 {
-  font-family: "Cairo", sans-serif;
+  font-family: "Cairo", "Cairo fallback", sans-serif;
   font-size: 1.4rem;
   font-weight: 800;
   color: var(--ink);
@@ -1880,7 +1880,7 @@ blockquote cite {
 }
 
 .doc-body h4 {
-  font-family: "Cairo", sans-serif;
+  font-family: "Cairo", "Cairo fallback", sans-serif;
   font-size: 1.06rem;
   font-weight: 800;
   line-height: 1.55;
@@ -1951,7 +1951,7 @@ blockquote cite {
 }
 
 .contact-mail {
-  font-family: Amiri, serif;
+  font-family: Amiri, "Amiri fallback", serif;
   font-size: clamp(1.3rem, 2.6vw, 1.9rem);
   color: var(--ink);
   border-bottom: 1px solid var(--gold-soft);
@@ -2246,7 +2246,7 @@ dialog.modal::backdrop {
 }
 
 .modal-title {
-  font-family: "Cairo", serif;
+  font-family: "Cairo", "Cairo fallback", serif;
   font-size: 1.5rem;
   color: var(--ink);
   text-align: start;
@@ -2794,7 +2794,7 @@ textarea {
 }
 
 .article-body h2 {
-  font-family: "Cairo", serif;
+  font-family: "Cairo", "Cairo fallback", serif;
   font-size: clamp(1.32rem, 2.4vw, 1.62rem);
   color: var(--ink);
   text-align: start;
@@ -2803,7 +2803,7 @@ textarea {
 }
 
 .article-body h3 {
-  font-family: "Cairo", sans-serif;
+  font-family: "Cairo", "Cairo fallback", sans-serif;
   font-size: 1.12rem;
   font-weight: 800;
   color: var(--ink-2);
@@ -2842,7 +2842,7 @@ textarea {
 }
 
 .article-body .source-cite cite {
-  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Plex fallback", sans-serif;
   font-style: normal;
   font-size: 0.86rem;
   font-weight: 600;
@@ -2860,14 +2860,14 @@ textarea {
 }
 
 .article-sources h2 {
-  font-family: "Cairo", serif;
+  font-family: "Cairo", "Cairo fallback", serif;
   font-size: clamp(1.25rem, 2.2vw, 1.45rem);
   color: var(--ink);
   text-align: start;
 }
 
 .article-sources h3 {
-  font-family: "Cairo", sans-serif;
+  font-family: "Cairo", "Cairo fallback", sans-serif;
   font-size: 1rem;
   font-weight: 800;
   color: var(--ink-2);
@@ -3034,7 +3034,7 @@ textarea {
 }
 
 .app-hero h1 {
-  font-family: "Cairo", sans-serif;
+  font-family: "Cairo", "Cairo fallback", sans-serif;
   font-weight: 800;
   font-size: clamp(1.9rem, 3.6vw, 2.55rem);
   line-height: 1.35;
@@ -3097,7 +3097,7 @@ textarea {
 }
 
 .app-dl-name {
-  font-family: "Cairo", sans-serif;
+  font-family: "Cairo", "Cairo fallback", sans-serif;
   font-weight: 800;
   font-size: 1.35rem;
   color: var(--ink);
@@ -3274,7 +3274,7 @@ textarea {
 }
 
 .app-note h3 {
-  font-family: "Cairo", sans-serif;
+  font-family: "Cairo", "Cairo fallback", sans-serif;
   font-size: 0.95rem;
   font-weight: 800;
   color: var(--ink);
