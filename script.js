@@ -354,7 +354,7 @@ $$('[data-service]').forEach(btn => {
   });
 });
 
-/* 9. تبويبات Smart Lawyer ولوحة المعاينة التفاعلية */
+
 const DASH_VIEWS = {
   overview: {
     kpis: ['٢٤', '٦', '١٢', '١٨'],
@@ -470,7 +470,7 @@ tabButtons.forEach((tab, idx) => {
   tab.addEventListener('click', () => activateTab(tab));
   tab.addEventListener('keydown', e => {
     let nextIdx = -1;
-    // في RTL: السهم الأيمن يرجع للتبويب السابق (بداية التبويبات) والأيسر يتقدم
+
     if (e.key === 'ArrowLeft') nextIdx = (idx + 1) % tabButtons.length;
     else if (e.key === 'ArrowRight') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
     else if (e.key === 'Home') nextIdx = 0;
@@ -482,7 +482,7 @@ tabButtons.forEach((tab, idx) => {
   });
 });
 
-/* 10. تصفية المقالات */
+
 const filters = $$('.filter');
 const articleCards = $$('#articleGrid .article-card');
 filters.forEach(f => {
@@ -499,14 +499,14 @@ filters.forEach(f => {
   });
 });
 
-/* 11. سطر مجالات الممارسة: سحب، عجلة، انزلاق عند الحافة، تنقّل بالأسهم */
+
 (function () {
   const wrap = document.getElementById('areasWrap');
   const rail = document.getElementById('areasRail');
   if (!wrap || !rail) return;
 
   const rtl = getComputedStyle(rail).direction === 'rtl';
-  const fwd = rtl ? -1 : 1;                      /* اتجاه التقدّم داخل السطر */
+  const fwd = rtl ? -1 : 1;
   const cards = [...rail.querySelectorAll('.area-card')];
 
   const maxScroll = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
@@ -523,7 +523,7 @@ filters.forEach(f => {
   setTimeout(edges, 300);
   edges();
 
-  /* ---------- السحب بالفأرة ---------- */
+
   let down = false, startX = 0, startScroll = 0, moved = 0;
   rail.addEventListener('pointerdown', e => {
     if (e.pointerType === 'touch') return;
@@ -546,10 +546,10 @@ filters.forEach(f => {
   rail.addEventListener('pointerup', endDrag);
   rail.addEventListener('pointercancel', endDrag);
   rail.addEventListener('pointerleave', endDrag);
-  /* لا تفتح الزر إذا كان الضغط سحبًا */
+
   rail.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
 
-  /* التمرير الحر أثناء العجلة أو الانزلاق، ثم الرجوع للالتصاق بأقرب كارت */
+
   let idleTimer = 0;
   function freeScroll() {
     rail.classList.add('free');
@@ -560,20 +560,20 @@ filters.forEach(f => {
     }, 180);
   }
 
-  /* ---------- العجلة: رأسية فوق السطر تحرّكه أفقيًا، وعند الطرف تتحرك الصفحة ---------- */
+
   rail.addEventListener('wheel', e => {
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     if (!d) return;
     const forward = d > 0;
-    if ((forward && atEnd()) || (!forward && atStart())) return;   /* اترك التمرير للصفحة */
+    if ((forward && atEnd()) || (!forward && atStart())) return;
     e.preventDefault();
     freeScroll();
     rail.scrollLeft += fwd * d * 2;
     edges();
   }, { passive: false });
 
-  /* ---------- انزلاق تلقائي عند طرفَي السطر ---------- */
-  const EDGE = 0.18;                    /* عرض منطقة الانزلاق من كل طرف */
+
+  const EDGE = 0.18;
   let driftDir = 0, driftSpeed = 0, driftRaf = 0;
 
   function stopDrift() {
@@ -600,9 +600,9 @@ filters.forEach(f => {
         e.clientY < box.top || e.clientY > box.bottom) { stopDrift(); return; }
     if (e.target.closest && e.target.closest('a, button, input, select, textarea')) { stopDrift(); return; }
 
-    const t = (e.clientX - box.left) / box.width;        /* 0 عند اليسار، 1 عند اليمين */
-    const toStartEdge = rtl ? 1 - t : t;                 /* المسافة إلى بداية السطر */
-    const toEndEdge = rtl ? t : 1 - t;                   /* المسافة إلى نهاية السطر */
+    const t = (e.clientX - box.left) / box.width;
+    const toStartEdge = rtl ? 1 - t : t;
+    const toEndEdge = rtl ? t : 1 - t;
 
     if (toEndEdge < EDGE) {
       driftDir = 1;
@@ -611,7 +611,7 @@ filters.forEach(f => {
       driftDir = -1;
       driftSpeed = 1.2 + 5.4 * (1 - toStartEdge / EDGE);
     } else {
-      stopDrift();                                        /* المنطقة الميتة في الوسط */
+      stopDrift();
       return;
     }
     if (!driftRaf) driftRaf = requestAnimationFrame(step);
@@ -623,7 +623,7 @@ filters.forEach(f => {
   addEventListener('blur', stopDrift);
   rail.addEventListener('touchstart', stopDrift, { passive: true });
 
-  /* ---------- الأسهم ---------- */
+
   const nearestIndex = () => {
     let best = 0, bestD = Infinity;
     const box = rail.getBoundingClientRect();
