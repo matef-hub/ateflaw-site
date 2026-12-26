@@ -11,6 +11,7 @@
   --gold-light:        #e2b45b;  /* الذهبي الفاتح، للنص على الداكن وللتدرجات */
   --gold-deep:         #a67a26;  /* الذهبي الغامق، للنص الصغير والتدرجات */
   --gold-soft:         #e3cf9f;  /* ذهبي باهت، للحدود الرقيقة */
+  --gold-ink:          #8f651f;  /* ذهبي النص الصغير على الكريمي: أغمق ليبلغ 4.5:1 */
   --link-gold:         #835b20;  /* لون الروابط على الورق: أغمق من الذهبي ليبقى مقروءًا */
   --night:             #100705;  /* أغمق لون دافئ: وسط قسم المحامي الذكي */
   --night-2:           #231108;  /* الداكن الدافئ المرتفع: الفوتر والشارات */
@@ -336,7 +337,7 @@ section {
   font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--gold-ink);
   margin-top: 1px;
 }
 
@@ -413,9 +414,13 @@ section {
   font-family: Georgia, serif;
   font-weight: 700;
   font-size: 0.95rem;
-  color: var(--gold);
+  color: var(--gold-ink);
   background: var(--linkedin-bg);
   transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.in-btn::before {
+  content: "in";
 }
 
 .in-btn:hover {
@@ -1572,7 +1577,7 @@ blockquote cite {
   font-family: "Cairo", serif;
   font-size: clamp(1.02rem, 1.35vw, 1.34rem);
   font-weight: 800;
-  color: var(--gold);
+  color: var(--gold-ink);
   display: block;
   line-height: 1.3;
 }
