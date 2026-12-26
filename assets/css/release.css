@@ -32,7 +32,6 @@
 .tech-phone-two{left:26%;bottom:4%;transform:rotate(8deg);z-index:3}
 .tech-caption{position:absolute;left:4%;bottom:3%;right:4%;z-index:5;background:#fffaf0ee;border:1px solid #dac49a;border-radius:13px;padding:10px 17px;display:flex;justify-content:space-between;align-items:center;gap:9px;box-shadow:0 8px 24px #3d2b1a22;font-size:.8rem;color:#675130}
 .tech-caption strong{color:#341d0f}
-.reveal{opacity:1;transform:none;transition:transform .25s ease}
 .section{padding-block:68px}
 .section .lead{color:#665344}
 .section-dark .lead{color:#ded1bc}
