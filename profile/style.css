@@ -341,3 +341,6 @@ h3{font-size:11pt;break-after:avoid}
 a{text-decoration:none;color:inherit}
 p,li,div{orphans:3;widows:3}
 }
+
+/* Reliability: static Arabic fallback, content visible even when browser storage or scripting fails. */
+.reveal,.sheet.turn,.sheet{opacity:1!important;transform:none!important;transition:none!important}.journey{height:auto!important}.stick{position:static!important;height:auto!important;padding-block:3rem!important}.steps{display:grid!important;gap:1rem;min-height:0!important;background:transparent!important;border:0!important;box-shadow:none!important}.step,.step.on,.step.past{position:relative!important;inset:auto!important;opacity:1!important;transform:none!important;pointer-events:auto!important;background:var(--ivory);border:1px solid var(--line);padding:1.35rem!important;min-height:0}.rimg img{aspect-ratio:auto!important;object-fit:contain!important;height:auto!important;max-height:260px;width:100%}.rimg{align-items:center;gap:10px}.stamp{opacity:.88;transform:rotate(-10deg)}

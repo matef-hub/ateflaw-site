@@ -78,21 +78,8 @@ if (burger && siteMenu) {
   });
 }
 
-/* 3. ظهور العناصر أسفل الشاشة مع التمرير */
-const reveals = $$('.reveal');
-if ('IntersectionObserver' in window && !reduceMotion) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.04, rootMargin: '0px 0px 80px 0px' });
-  reveals.forEach(el => io.observe(el));
-} else {
-  reveals.forEach(el => el.classList.add('in'));
-}
+/* 3. إظهار المحتوى افتراضيًا، دون اعتماد على الحركة أو IntersectionObserver. */
+$$('.reveal').forEach(el=>el.classList.add('in'));
 
 /* 4. عدّاد الخبرة */
 const counters = $$('[data-count]');
@@ -132,9 +119,10 @@ const bookModal = $('#bookModal');
 const serviceModal = $('#serviceModal');
 const dialogs = $$('dialog.modal');
 
+function closeDialog(dlg) { if (typeof dlg.close==='function') dlg.close(); else dlg.removeAttribute('open'); }
 function closeAllDialogs() {
   dialogs.forEach(d => {
-    if (d.open) d.close();
+    if (d.open) closeDialog(d);
   });
 }
 
@@ -168,7 +156,7 @@ function openDialog(dlg) {
 window.addEventListener('resize', () => dialogs.forEach(d => { if (d.open) syncModalScroll(d); }));
 
 /* fallback للمتصفحات التي لا تدعم closedby="any" */
-if (!('closedBy' in HTMLDialogElement.prototype)) {
+if (!('HTMLDialogElement' in window) || !('closedBy' in HTMLDialogElement.prototype)) {
   const isOutside = (e, dlg) => {
     const card = dlg.querySelector('.modal-card') || dlg;
     const r = card.getBoundingClientRect();
@@ -177,7 +165,7 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   dialogs.forEach(dlg => {
     let downOut = false;
     dlg.addEventListener('pointerdown', e => { downOut = isOutside(e, dlg); });
-    dlg.addEventListener('pointerup', e => { if (downOut && isOutside(e, dlg)) dlg.close(); });
+    dlg.addEventListener('pointerup', e => { if (downOut && isOutside(e, dlg)) closeDialog(dlg); });
   });
 }
 
@@ -195,7 +183,7 @@ $$('[data-book]').forEach(btn => {
 $$('[data-close]').forEach(btn => {
   btn.addEventListener('click', () => {
     const dlg = btn.closest('dialog');
-    if (dlg) dlg.close();
+    if (dlg) closeDialog(dlg);
   });
 });
 
@@ -226,19 +214,12 @@ if (bookForm) {
       '&body=' + encodeURIComponent(body);
     const ok = $('#formOk');
     ok.hidden = false;
-    ok.textContent = 'فتحنا برنامج البريد ورسالة الطلب جاهزة — أرسلها لتصل إلى المكتب.';
+    ok.textContent = 'حاول المتصفح فتح رسالة بريد مُعدّة. راجعها وأرسلها بنفسك؛ لم يُحجز موعد بعد.';
   }
 
   $('#mailSend')?.addEventListener('click', sendByMail);
 
-  /* Enter يعمل كإرسال في الحقول، ولا يعمل داخل مساحة الملخص */
-  bookForm.addEventListener('keydown', e => {
-    if (e.key !== 'Enter') return;
-    const t = e.target;
-    if (!t || t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON') return;
-    e.preventDefault();
-    sendByMail();
-  });
+  /* لا يُفتح البريد أو واتساب إلا بعد اختيار الزائر لطريقة التواصل. */
 
   $('#waSend')?.addEventListener('click', () => {
     if (!bookForm.reportValidity()) return;
@@ -246,7 +227,7 @@ if (bookForm) {
     window.open('https://wa.me/' + OFFICE_WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     const ok = $('#formOk');
     ok.hidden = false;
-    ok.textContent = 'فتحنا واتساب المكتب والرسالة جاهزة — أرسلها لتصل إلينا.';
+    ok.textContent = 'حاول المتصفح فتح واتساب برسالة مُعدّة. راجعها وأرسلها بنفسك؛ لم يُحجز موعد بعد.';
   });
 }
 
@@ -263,7 +244,7 @@ const SERVICES = {
     ]
   ],
   contracts: [
-    'نظم العقود',
+    'صياغة العقود ومراجعتها',
     [
       'صياغة العقود التجارية والمدنية والعقارية',
       'مراجعة العقود قبل التوقيع وتحديد المخاطر',

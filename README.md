@@ -48,6 +48,10 @@ Wrangler is required: the dashboard uploader only accepts HTML, CSS and JS, so i
 
 Every deploy must contain the **full** file set — root files, `assets/`, `apps/` and the whole `profile/` tree — because a deploy replaces the asset manifest. `profile/` is a separate page: leave it untouched unless the profile itself changes.
 
+Only cropped evidence under assets/img/case-evidence/ is suitable for publication. Do not copy the source case PDFs into this repository. The profile defaults to static Arabic and does not depend on JavaScript or browser storage.
+
+The repository includes a sitemap, canonical metadata, and worker static-asset exclusions. Submit https://ateflaw.com/sitemap.xml and request indexing in the verified Search Console property after deployment.
+
 Check the result at `https://ateflaw.com/`, `https://ateflaw.com/apps/meead.html`, `https://ateflaw.com/apps/agenda.html`, and `https://ateflaw.com/profile/`.
 
 ## Contributing

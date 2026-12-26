@@ -1,0 +1,10 @@
+.git/
+.github/
+.agents/
+.codex/
+README.md
+*.md
+wrangler.toml
+cv-src/
+tests/
+.gitignore
