@@ -11,6 +11,7 @@
   --gold-light:        #e2b45b;  /* الذهبي الفاتح، للنص على الداكن وللتدرجات */
   --gold-deep:         #a67a26;  /* الذهبي الغامق، للنص الصغير والتدرجات */
   --gold-soft:         #e3cf9f;  /* ذهبي باهت، للحدود الرقيقة */
+  --link-gold:         #835b20;  /* لون الروابط على الورق: أغمق من الذهبي ليبقى مقروءًا */
   --night:             #100705;  /* أغمق لون دافئ: وسط قسم المحامي الذكي */
   --night-2:           #231108;  /* الداكن الدافئ المرتفع: الفوتر والشارات */
   --night-3:           #101218;  /* أغمق سطح في اللوحة */
@@ -3262,7 +3263,7 @@ textarea {
 @media (scripting: none){
   .reveal,.reveal.in{opacity:1;transform:none;transition:none}
 }
-.article-author{margin-top:12px;color:var(--muted);font-size:.95rem}.article-author a{color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px}.direct-contact{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px auto;color:var(--muted)}.direct-contact a{text-decoration:underline;text-underline-offset:3px}
+.article-author{margin-top:12px;color:var(--muted);font-size:.95rem}.article-author a{color:var(--link-gold);text-decoration:underline;text-underline-offset:3px}.direct-contact{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px auto;color:var(--muted)}.direct-contact a{text-decoration:underline;text-underline-offset:3px}
 
 /* ================= FOCUS RING ON FORM FIELDS =================
    السبب الأصلي للكسر: حلقة التركيز كانت outline بسماكة 3px وإزاحة 3px، أي
