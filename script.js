@@ -3,7 +3,7 @@ const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const OFFICE_WHATSAPP = '201019393666';
+const OFFICE_WA_USERNAME = 'moat666';
 const OFFICE_EMAIL = 'moateflaw@gmail.com';
 
 /* أرقام عربية-هندية: لا أرقام لاتينية في نصوص الواجهة */
@@ -256,7 +256,7 @@ if (bookForm) {
   $('#waSend')?.addEventListener('click', () => {
     if (!bookForm.reportValidity()) return;
     const msg = composeRequest();
-    window.open('https://wa.me/' + OFFICE_WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    window.open('https://wa.me/' + OFFICE_WA_USERNAME + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     const ok = $('#formOk');
     ok.hidden = false;
     ok.textContent = 'حاول المتصفح فتح واتساب برسالة مُعدّة. راجعها وأرسلها بنفسك؛ لم يُحجز موعد بعد.';
