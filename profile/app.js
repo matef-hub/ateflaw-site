@@ -1,7 +1,7 @@
 (function(){
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var root=document.documentElement;
-var WA_NUMBER='201019393666';
+var WA_USERNAME='moat666';
 var EMAIL='moateflaw@gmail.com';
 var WORDS={ar:['مطوّر حلول قانونية.'],en:['legal-solutions developer.']};
 var MSG={ar:'السلام عليكم أستاذ محمد، اطلعت على صفحتك وأريد التواصل بخصوص:',en:'Hello Mr. Mohamed, I saw your profile page and would like to get in touch about:'};
@@ -11,7 +11,7 @@ var lang='ar';try{var stored=localStorage.getItem('lang');if(stored==='en'||stor
 var kw=document.getElementById('kword'),timer;
 function typeLoop(){clearTimeout(timer);if(kw)kw.textContent=WORDS[lang][0];}
 function links(){
-  document.getElementById('wa').href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(MSG[lang]);
+  document.getElementById('wa').href='https://wa.me/'+WA_USERNAME+'?text='+encodeURIComponent(MSG[lang]);
   document.getElementById('mail').href='mailto:'+EMAIL;
 }
 function apply(){
