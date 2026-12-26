@@ -1,7 +1,7 @@
 (function(){
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var root=document.documentElement;
-var WA_USERNAME='moat666';
+var WA_USERNAME='201019393666';
 var EMAIL='moateflaw@gmail.com';
 var WORDS={ar:['مطوّر حلول قانونية.'],en:['legal-solutions developer.']};
 var MSG={ar:'السلام عليكم أستاذ محمد، اطلعت على صفحتك وأريد التواصل بخصوص:',en:'Hello Mr. Mohamed, I saw your profile page and would like to get in touch about:'};
