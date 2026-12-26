@@ -500,32 +500,37 @@ filters.forEach(f => {
   });
 });
 
-/* 11. سطر مجالات الممارسة: سحب، تمرير أفقي، تنقّل بالأسهم */
+/* 11. سطر مجالات الممارسة: سحب، عجلة، انزلاق عند الحافة، تنقّل بالأسهم */
 (function () {
   const wrap = document.getElementById('areasWrap');
   const rail = document.getElementById('areasRail');
   if (!wrap || !rail) return;
 
   const rtl = getComputedStyle(rail).direction === 'rtl';
+  const fwd = rtl ? -1 : 1;                      /* اتجاه التقدّم داخل السطر */
   const cards = [...rail.querySelectorAll('.area-card')];
 
+  const maxScroll = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
+  const pos = () => Math.abs(rail.scrollLeft);
+  const atStart = () => pos() <= 2;
+  const atEnd = () => pos() >= maxScroll() - 2;
+
   const edges = () => {
-    const max = rail.scrollWidth - rail.clientWidth;
-    const pos = Math.abs(rail.scrollLeft);
-    wrap.classList.toggle('more-start', pos > 2);
-    wrap.classList.toggle('more-end', pos < max - 2);
+    wrap.classList.toggle('more-start', !atStart());
+    wrap.classList.toggle('more-end', !atEnd());
   };
   rail.addEventListener('scroll', () => requestAnimationFrame(edges), { passive: true });
   addEventListener('resize', edges);
   setTimeout(edges, 300);
   edges();
 
-  /* السحب بالفأرة على الحاسب */
+  /* ---------- السحب بالفأرة ---------- */
   let down = false, startX = 0, startScroll = 0, moved = 0;
   rail.addEventListener('pointerdown', e => {
     if (e.pointerType === 'touch') return;
     down = true; moved = 0; startX = e.clientX; startScroll = rail.scrollLeft;
     rail.classList.add('dragging');
+    stopDrift();
   });
   rail.addEventListener('pointermove', e => {
     if (!down) return;
@@ -545,6 +550,81 @@ filters.forEach(f => {
   /* لا تفتح الزر إذا كان الضغط سحبًا */
   rail.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
 
+  /* التمرير الحر أثناء العجلة أو الانزلاق، ثم الرجوع للالتصاق بأقرب كارت */
+  let idleTimer = 0;
+  function freeScroll() {
+    rail.classList.add('free');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      rail.classList.remove('free');
+      snapToNearest();
+    }, 180);
+  }
+
+  /* ---------- العجلة: رأسية فوق السطر تحرّكه أفقيًا، وعند الطرف تتحرك الصفحة ---------- */
+  rail.addEventListener('wheel', e => {
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (!d) return;
+    const forward = d > 0;
+    if ((forward && atEnd()) || (!forward && atStart())) return;   /* اترك التمرير للصفحة */
+    e.preventDefault();
+    freeScroll();
+    rail.scrollLeft += fwd * d * 2;
+    edges();
+  }, { passive: false });
+
+  /* ---------- انزلاق تلقائي عند طرفَي السطر ---------- */
+  const EDGE = 0.18;                    /* عرض منطقة الانزلاق من كل طرف */
+  let driftDir = 0, driftSpeed = 0, driftRaf = 0;
+
+  function stopDrift() {
+    const wasDrifting = !!driftDir;
+    driftDir = 0; driftSpeed = 0;
+    if (driftRaf) { cancelAnimationFrame(driftRaf); driftRaf = 0; }
+    if (wasDrifting) freeScroll();
+  }
+
+  function step() {
+    driftRaf = 0;
+    if (!driftDir) return;
+    if (!rail.classList.contains('free')) { rail.classList.add('free'); }
+    if ((driftDir > 0 && atEnd()) || (driftDir < 0 && atStart())) { stopDrift(); return; }
+    rail.scrollLeft += fwd * driftDir * driftSpeed;
+    edges();
+    driftRaf = requestAnimationFrame(step);
+  }
+
+  function updateDrift(e) {
+    if (reduceMotion || down) { stopDrift(); return; }
+    const box = rail.getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right ||
+        e.clientY < box.top || e.clientY > box.bottom) { stopDrift(); return; }
+    if (e.target.closest && e.target.closest('a, button, input, select, textarea')) { stopDrift(); return; }
+
+    const t = (e.clientX - box.left) / box.width;        /* 0 عند اليسار، 1 عند اليمين */
+    const toStartEdge = rtl ? 1 - t : t;                 /* المسافة إلى بداية السطر */
+    const toEndEdge = rtl ? t : 1 - t;                   /* المسافة إلى نهاية السطر */
+
+    if (toEndEdge < EDGE) {
+      driftDir = 1;
+      driftSpeed = 1.2 + 5.4 * (1 - toEndEdge / EDGE);
+    } else if (toStartEdge < EDGE) {
+      driftDir = -1;
+      driftSpeed = 1.2 + 5.4 * (1 - toStartEdge / EDGE);
+    } else {
+      stopDrift();                                        /* المنطقة الميتة في الوسط */
+      return;
+    }
+    if (!driftRaf) driftRaf = requestAnimationFrame(step);
+  }
+
+  rail.addEventListener('pointermove', updateDrift);
+  rail.addEventListener('pointerleave', stopDrift);
+  rail.addEventListener('pointerdown', stopDrift);
+  addEventListener('blur', stopDrift);
+  rail.addEventListener('touchstart', stopDrift, { passive: true });
+
+  /* ---------- الأسهم ---------- */
   const nearestIndex = () => {
     let best = 0, bestD = Infinity;
     const box = rail.getBoundingClientRect();
@@ -564,9 +644,9 @@ filters.forEach(f => {
 
   rail.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      const step = e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : (rtl ? -1 : 1);
+      const step2 = e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : (rtl ? -1 : 1);
       e.preventDefault();
-      goTo(nearestIndex() + step);
+      goTo(nearestIndex() + step2);
     } else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
     else if (e.key === 'End') { e.preventDefault(); goTo(cards.length - 1); }
   });
