@@ -1,114 +1,40 @@
 :root {
-  /* ---- اللوحة الأساسية: الورق والحبر ---- */
-  --cream:                 #fbf6eb;
-  --cream-2:               #f4ecdc;
-  --paper:                 #fffdf8;
-  --topbar-bg:             #f3ead9;
-  --brown:                 #28160c;
-  --brown-2:               #462b19;
-  --ink:                   #2b1a10;
-  --muted:                 #6c5846;
-  --line:                  #e5d5b5;
-  --dark:                  #140907;
-  --white:                 #fff;
-  --mask-ink:              #000;
-  --cream-ink:             #fff8e6;
-  /* ---- الأسطح الفاتحة ---- */
-  --paper-2:               #fffef9;
-  --paper-3:               #fffdf7;
-  --paper-4:               #fcf7ec;
-  --sand-1:                #fbf7ee;
-  --sand-2:                #fdf6e6;
-  --sand-3:                #f7eedb;
-  --sand-4:                #fbf5e8;
-  --sand-5:                #faf3e4;
-  --sand-6:                #f8ebd0;
-  --sand-7:                #f7efe0;
-  --sand-8:                #fbf2dd;
-  --sand-9:                #f4e6c8;
-  --sand-10:               #efe2c8;
-  --sand-11:               #f3e5c3;
-  --sand-12:               #f7ecd2;
-  --sand-13:               #e9d9b8;
-  --sand-14:               #eadcc2;
-  --sand-15:               #e7d8ba;
-  --sand-16:               #e6d7b8;
-  --sand-17:               #e6dbc5;
-  --sand-18:               #e2cca2;
-  --sand-19:               #e1d0b0;
-  --sand-20:               #dec79a;
-  --sand-21:               #d7c5a3;
-  --sand-22:               #d6c3a1;
-  --sand-23:               #d5c3a2;
-  --sand-24:               #e6c98f;
-  /* ---- الذهبي والبرونزي ---- */
-  --gold:                  #b8892e;
-  --gold-rich:             #c9983a;
-  --gold-light:            #e2b45b;
-  --gold-soft:             #e3cf9f;
-  --gold-deep:             #a67a26;
-  --gold-deep-2:           #9a6e22;
-  --gold-deep-3:           #8f651d;
-  --gold-deep-4:           #8a6318;
-  --gold-deep-5:           #835b20;
-  --gold-deep-6:           #b7852b;
-  --gold-deep-7:           #b98a2f;
-  --gold-deep-8:           #89631e;
-  --gold-mid:              #c99b43;
-  --gold-mid-2:            #c99d45;
-  --gold-mid-3:            #c9a24b;
-  --gold-warm:             #d7a64d;
-  --gold-warm-2:           #dcb464;
-  --gold-warm-3:           #e5b862;
-  --gold-warm-4:           #f5d88e;
-  --gold-warm-5:           #c89336;
-  --gold-warm-6:           #b17d22;
-  --gold-warm-7:           #ab7922;
-  --gold-warm-8:           #b88b35;
-  --bronze:                #543e2d;
-  --bronze-2:              #4b3829;
-  --bronze-3:              #67543e;
-  --bronze-4:              #846a4d;
-  --bronze-5:              #8b7a5e;
-  --bronze-6:              #9e8a66;
-  --bronze-7:              #a99573;
-  --bronze-8:              #b4a282;
-  --bronze-9:              #b49b72;
-  --bronze-10:             #604a2c;
-  /* ---- الواجهة الداكنة: قسم المحامي الذكي واللوحة ---- */
-  --night-1:               #1b0d09;
-  --night-2:               #100705;
-  --night-3:               #231108;
-  --night-4:               #12141a;
-  --night-5:               #181a21;
-  --night-6:               #16181f;
-  --night-7:               #14161c;
-  --night-8:               #1b1e26;
-  --night-9:               #101218;
-  --night-10:              #171a22;
-  --night-11:              #151820;
-  --night-12:              #3c1f11;
-  --night-13:              #221008;
-  --night-14:              #231209;
-  --night-15:              #2b180b;
-  --night-16:              #221107;
-  --night-17:              #251308;
-  --night-18:              #251309;
-  --night-19:              #422e20;
-  --night-20:              #3d2a1c;
-  /* ---- العلامات والحالات ---- */
-  --linkedin-blue:         #0a66c2;
-  --wa-a:                  #33d96b;
-  --wa-b:                  #20b151;
-  --status-dot:            #37d47a;
-  --up-ink:                #46cf82;
-  --chip-green-bg:         #1d643d;
-  --chip-green-ink:        #c9f2da;
-  --chip-brown-bg:         #4e3419;
-  --chip-brown-ink:        #ecd29c;
-  --ok-bg:                 #e7f6ec;
-  --ok-line:               #9fd8b4;
-  --ok-ink:                #14532d;
+  /* ---- اللوحة: تسعة عشر لونًا، لكل واحد معنى ---- */
+  --cream:             #fbf6eb;  /* خلفية الصفحة، وأفتح نهاية للتدرجات */
+  --cream-2:           #f4ecdc;  /* الأشرطة والشرائح الأغمق من الخلفية */
+  --paper:             #fffdf8;  /* الكروت والنوافذ، وهو الأبيض في الموقع */
+  --ink:               #28160c;  /* العناوين والنص الأساسي */
+  --ink-2:             #462b19;  /* النص الثانوي القريب من الأساسي */
+  --muted:             #6c5846;  /* النص الخفيف والتفاصيل */
+  --line:              #e5d5b5;  /* كل الحدود والخطوط الفاصلة */
+  --gold:              #b8892e;  /* الذهبي الأساسي */
+  --gold-light:        #e2b45b;  /* الذهبي الفاتح، للنص على الداكن وللتدرجات */
+  --gold-deep:         #a67a26;  /* الذهبي الغامق، للنص الصغير والتدرجات */
+  --gold-soft:         #e3cf9f;  /* ذهبي باهت، للحدود الرقيقة */
+  --link-gold:         #835b20;  /* لون الروابط على الورق: أغمق من الذهبي ليبقى مقروءًا */
+  --night:             #100705;  /* أغمق لون دافئ: وسط قسم المحامي الذكي */
+  --night-2:           #231108;  /* الداكن الدافئ المرتفع: الفوتر والشارات */
+  --night-3:           #101218;  /* أغمق سطح في اللوحة */
+  --night-4:           #16181f;  /* ألواح اللوحة والشرائط */
+  --night-5:           #1b1e26;  /* الصفوف المرتفعة داخل اللوحة */
+  --cream-ink:         #f4e6c8;  /* النص الفاتح على الداكن */
+  --cream-muted:       #d6c3a1;  /* النص الفاتح الثانوي على الداكن */
+  --night-muted:       #9e8a66;  /* التسميات والأرقام على الداكن */
+
+  /* ---- الحالات والعلامات: لكل واحد معنى ---- */
+  --linkedin-blue:     #0a66c2;  /* لينكدإن */
+  --wa:                #20b151;  /* واتساب */
+  --wa-light:          #33d96b;  /* أعلى تدرج زر واتساب */
+  --up:                #46cf82;  /* الأرقام الإيجابية والنقطة الخضراء */
+  --ok-bg:             #e7f6ec;  /* خلفية رسالة النجاح */
+  --ok-line:           #9fd8b4;  /* حد رسالة النجاح */
+  --ok-ink:            #14532d;  /* نص رسالة النجاح */
+  --chip-green-bg:     #1d643d;  /* شريحة «مكتمل» */
+  --chip-green-ink:    #c9f2da;  /* نص شريحة «مكتمل» */
+  --chip-brown-bg:     #4e3419;  /* شريحة بنية */
+  --chip-brown-ink:    #ecd29c;  /* نص الشريحة البنية */
+  --mask-ink:          #000;     /* لون القناع في mask-image، لا يُرى */
+
   /* ---- ألوان نصف شفافة: الحدود والزخارف ---- */
   --header-bg:             rgba(251, 246, 235, 0.96);
   --linkedin-bg:           rgba(255, 253, 247, 0.75);
@@ -135,6 +61,7 @@
   --about-badge-a:         rgba(60, 31, 17, 0.94);
   --about-badge-b:         rgba(34, 16, 8, 0.94);
   --backdrop:              rgba(24, 13, 7, 0.65);
+
   /* ---- ألوان الظلال ---- */
   --shadow-ink:            rgba(74, 47, 28, 0.11);
   --shadow-ink-soft:       rgba(74, 47, 28, 0.06);
@@ -153,6 +80,7 @@
   --btn-gold-glow-hover:   rgba(177, 125, 34, 0.42);
   --btn-gold-inset:        rgba(255, 246, 220, 0.5);
   --btn-gold-inset-hover:  rgba(255, 246, 220, 0.6);
+
   /* ---- الظلال ---- */
   --shadow:                0 18px 42px var(--shadow-ink);
   --shadow-card:           0 8px 24px var(--shadow-ink-soft);
@@ -171,6 +99,7 @@
   --shadow-app-icon:       0 2px 5px var(--shadow-ink-app), 0 8px 18px -8px var(--shadow-ink-app-strong);
   --shadow-app-hero-icon:  0 3px 8px var(--shadow-ink-app), 0 12px 26px -12px var(--shadow-ink-app-hero);
   --focus-ring:            inset 0 0 0 2px var(--gold);
+
   /* ---- الزوايا ---- */
   --radius-2:              2px;
   --radius-6:              6px;
@@ -186,6 +115,8 @@
   --radius-26:             26px;
   --radius-pill:           999px;
   --radius-full:           50%;
+  /* ارتفاع الهيدر: يستخدمه حساب موضع الأقسام */
+  --header-h: 76px;
 
   /* ارتفاع الهيدر: يستخدمه حساب موضع الأقسام */
   --header-h: 76px;
@@ -255,8 +186,8 @@ section {
   top: 12px;
   right: 12px;
   z-index: 500;
-  background: var(--brown);
-  color: var(--white);
+  background: var(--ink);
+  color: var(--paper);
   padding: 10px 18px;
   border-radius: var(--radius-pill);
   font-weight: 700;
@@ -287,10 +218,10 @@ section {
 
 /* ================= TOP UTILITY BAR ================= */
 .topbar {
-  background: var(--topbar-bg);
+  background: var(--cream-2);
   border-bottom: 1px solid var(--line);
   font-size: 0.8rem;
-  color: var(--brown-2);
+  color: var(--ink-2);
 }
 
 .topbar-in {
@@ -317,7 +248,7 @@ section {
 }
 
 .top-mail {
-  color: var(--brown);
+  color: var(--ink);
   font-weight: 600;
   transition: color 0.2s;
 }
@@ -342,7 +273,7 @@ section {
 .top-sep {
   width: 1px;
   height: 13px;
-  background: var(--sand-23);
+  background: var(--cream-muted);
 }
 
 /* ================= HEADER & NAVBAR ================= */
@@ -352,7 +283,7 @@ section {
   z-index: 100;
   background: var(--header-bg);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--sand-14);
+  border-bottom: 1px solid var(--line);
   transition: box-shadow 0.25s ease;
 }
 
@@ -392,7 +323,7 @@ section {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.45rem;
   letter-spacing: 0.14em;
-  color: var(--brown);
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -415,7 +346,7 @@ section {
   gap: 5px;
   font-size: 0.6rem;
   font-weight: 600;
-  color: var(--bronze);
+  color: var(--muted);
   white-space: nowrap;
 }
 
@@ -450,7 +381,7 @@ section {
 .site-menu a:hover,
 .site-menu a.active,
 .site-menu a[aria-current="page"] {
-  color: var(--brown);
+  color: var(--ink);
 }
 
 .site-menu a.active::after,
@@ -475,7 +406,7 @@ section {
 .in-btn {
   width: 36px;
   height: 36px;
-  border: 1.25px solid var(--gold-mid-2);
+  border: 1.25px solid var(--gold);
   border-radius: var(--radius-full);
   display: grid;
   place-items: center;
@@ -489,7 +420,7 @@ section {
 
 .in-btn:hover {
   background: var(--gold);
-  color: var(--white);
+  color: var(--paper);
   transform: translateY(-1px);
 }
 
@@ -500,7 +431,7 @@ section {
   border: 1px solid var(--line);
   border-radius: var(--radius-10);
   background: var(--paper);
-  color: var(--brown);
+  color: var(--ink);
   padding: 8px;
 }
 
@@ -524,8 +455,8 @@ section {
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, var(--gold-warm-3) 0%, var(--gold-warm-5) 55%, var(--gold-warm-6) 100%);
-  color: var(--night-17);
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+  color: var(--ink);
   box-shadow: var(--shadow-btn-gold);
 }
 
@@ -542,7 +473,7 @@ section {
   background: var(--chev-bg);
   display: inline-grid;
   place-items: center;
-  color: var(--night-15);
+  color: var(--ink);
   flex-shrink: 0;
 }
 
@@ -558,13 +489,13 @@ section {
 
 .btn-outline-wa {
   background: var(--btn-wa-bg);
-  border-color: var(--bronze-4);
-  color: var(--brown);
+  border-color: var(--muted);
+  color: var(--ink);
 }
 
 .btn-outline-wa:hover {
   border-color: var(--gold);
-  background: var(--white);
+  background: var(--paper);
   transform: translateY(-2px);
 }
 
@@ -588,7 +519,7 @@ section {
   background:
     radial-gradient(640px 380px at 85% 15%, var(--hero-glow-a), transparent 65%),
     radial-gradient(680px 420px at 18% 45%, var(--hero-glow-b), transparent 70%),
-    linear-gradient(180deg, var(--paper-4) 0%, var(--sand-7) 100%);
+    linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
   pointer-events: none;
 }
 
@@ -637,7 +568,7 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--gold-deep-3);
+  color: var(--gold-deep);
   font-weight: 700;
   font-size: 0.92rem;
   margin-bottom: 8px;
@@ -669,13 +600,13 @@ h1 {
   font-weight: 900;
   font-size: clamp(2.1rem, 4.2vw, 3.7rem);
   line-height: 1.15;
-  color: var(--night-18);
+  color: var(--ink);
   letter-spacing: -0.01em;
 }
 
 .gold-title,
 .gold-text {
-  color: var(--gold-deep-6);
+  color: var(--gold);
 }
 
 .swoosh-wrap {
@@ -696,9 +627,9 @@ h1 {
   margin-top: 14px;
   font-size: clamp(0.98rem, 1.3vw, 1.14rem);
   font-weight: 600;
-  color: var(--night-19);
+  color: var(--ink-2);
   line-height: 1.62;
-  border-inline-start: 2.5px solid var(--gold-mid);
+  border-inline-start: 2.5px solid var(--gold);
   padding-inline-start: 14px;
 }
 
@@ -719,7 +650,7 @@ h1 {
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
-  color: var(--night-20);
+  color: var(--ink-2);
   font-weight: 600;
   font-size: 0.89rem;
 }
@@ -732,7 +663,7 @@ h1 {
 
 .hero-points li + li {
   padding-inline-start: 14px;
-  border-inline-start: 1px solid var(--sand-21);
+  border-inline-start: 1px solid var(--cream-muted);
 }
 
 .ico-point {
@@ -767,9 +698,9 @@ h1 {
   bottom: 32px;
   z-index: 3;
   min-width: 178px;
-  background: linear-gradient(155deg, var(--night-12) 0%, var(--night-13) 100%);
-  color: var(--sand-9);
-  border: 1.5px solid var(--gold-deep-7);
+  background: linear-gradient(155deg, var(--night-2) 0%, var(--night) 100%);
+  color: var(--cream-ink);
+  border: 1.5px solid var(--gold);
   outline: 1px solid var(--badge-ring);
   outline-offset: -5px;
   border-radius: var(--radius-10);
@@ -783,7 +714,7 @@ h1 {
 .badge-scales {
   width: 25px;
   height: 25px;
-  color: var(--gold-warm-2);
+  color: var(--gold-light);
   flex-shrink: 0;
 }
 
@@ -791,14 +722,14 @@ h1 {
   display: block;
   font-size: 0.92rem;
   font-weight: 700;
-  color: var(--sand-6);
+  color: var(--cream-ink);
   line-height: 1.35;
 }
 
 .hero-badge small {
   display: block;
   font-size: 0.78rem;
-  color: var(--gold-warm-2);
+  color: var(--gold-light);
 }
 
 /* ================= TRUST STRIP ================= */
@@ -811,7 +742,7 @@ h1 {
 .trust {
   width: min(1040px, 100%);
   margin-inline: auto;
-  background: linear-gradient(180deg, var(--paper-3) 0%, var(--sand-5) 100%);
+  background: linear-gradient(180deg, var(--paper) 0%, var(--cream) 100%);
   border: 1px solid var(--line);
   border-radius: var(--radius-20);
   box-shadow: var(--shadow);
@@ -836,8 +767,8 @@ h1 {
   width: 56px;
   height: 56px;
   border-radius: var(--radius-full);
-  background: var(--sand-3);
-  border: 1px solid var(--sand-20);
+  background: var(--cream-2);
+  border: 1px solid var(--gold-soft);
   display: grid;
   place-items: center;
   color: var(--gold);
@@ -872,7 +803,7 @@ h1 {
   display: block;
   font-weight: 700;
   font-size: 0.96rem;
-  color: var(--brown);
+  color: var(--ink);
 }
 
 .trust-item small {
@@ -899,7 +830,7 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  color: var(--gold-deep-2);
+  color: var(--gold-deep);
   font-weight: 700;
   font-size: 0.92rem;
 }
@@ -909,11 +840,11 @@ h1 {
   content: "";
   width: 44px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-mid-3));
+  background: linear-gradient(90deg, transparent, var(--gold));
 }
 
 .kicker-lined::after {
-  background: linear-gradient(90deg, var(--gold-mid-3), transparent);
+  background: linear-gradient(90deg, var(--gold), transparent);
 }
 
 .kicker-lined.start {
@@ -941,7 +872,7 @@ h2 {
   font-weight: 800;
   font-size: clamp(1.85rem, 3.3vw, 2.65rem);
   text-align: center;
-  color: var(--brown);
+  color: var(--ink);
   line-height: 1.35;
   margin: 4px 0 24px;
 }
@@ -951,7 +882,7 @@ h2.align-start {
 }
 
 h2.light {
-  color: var(--sand-8);
+  color: var(--cream-ink);
   text-align: start;
   margin-bottom: 12px;
 }
@@ -970,7 +901,7 @@ h2.light {
 }
 
 .lead.light {
-  color: var(--sand-19);
+  color: var(--line);
   text-align: start;
   margin-inline: 0;
   margin-bottom: 18px;
@@ -996,8 +927,8 @@ h2.light {
 
 .s-card {
   position: relative;
-  background: linear-gradient(180deg, var(--paper-2) 0%, var(--sand-4) 100%);
-  border: 1px solid var(--sand-15);
+  background: linear-gradient(180deg, var(--paper) 0%, var(--cream) 100%);
+  border: 1px solid var(--line);
   border-radius: var(--radius-16);
   padding: 24px 18px 20px;
   box-shadow: var(--shadow-card);
@@ -1016,7 +947,7 @@ h2.light {
   left: 18%;
   right: 18%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
 .s-card:hover {
@@ -1041,8 +972,8 @@ h2.light {
   width: 52px;
   height: 52px;
   border-radius: var(--radius-full);
-  background: var(--sand-3);
-  border: 1px solid var(--sand-18);
+  background: var(--cream-2);
+  border: 1px solid var(--gold-soft);
   display: grid;
   place-items: center;
   color: var(--gold);
@@ -1058,7 +989,7 @@ h2.light {
   font-family: "Cairo", sans-serif;
   font-size: 1.18rem;
   font-weight: 800;
-  color: var(--brown);
+  color: var(--ink);
   margin-bottom: 6px;
 }
 
@@ -1106,7 +1037,7 @@ h2.light {
 .services-aside p {
   font-size: 0.9rem;
   line-height: 1.7;
-  color: var(--bronze-2);
+  color: var(--muted);
   margin-bottom: 14px;
 }
 
@@ -1129,13 +1060,13 @@ h2.light {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  background: linear-gradient(150deg, var(--brown-2), var(--brown));
+  background: linear-gradient(150deg, var(--ink-2), var(--ink));
   border-color: var(--gold);
-  color: var(--sand-9);
+  color: var(--cream-ink);
 }
 
 .s-card-cta h3 {
-  color: var(--white);
+  color: var(--paper);
 }
 
 .s-card-cta p {
@@ -1148,8 +1079,8 @@ h2.light {
   background:
     radial-gradient(620px 360px at 14% 25%, var(--dark-glow-a), transparent 65%),
     radial-gradient(520px 360px at 88% 75%, var(--dark-glow-b), transparent 60%),
-    linear-gradient(155deg, var(--night-1) 0%, var(--night-2) 55%, var(--night-3) 100%);
-  color: var(--sand-9);
+    linear-gradient(155deg, var(--night-2) 0%, var(--night) 55%, var(--night-2) 100%);
+  color: var(--cream-ink);
   padding: 62px 0;
 }
 
@@ -1201,13 +1132,13 @@ h2.light {
 
 .tab:hover {
   border-color: var(--gold-light);
-  color: var(--white);
+  color: var(--paper);
 }
 
 .tab[aria-selected="true"] {
-  background: linear-gradient(135deg, var(--gold-warm), var(--gold-warm-7));
-  border-color: var(--gold-warm-4);
-  color: var(--night-16);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-deep));
+  border-color: var(--gold-soft);
+  color: var(--ink);
 }
 
 .tab[aria-selected="true"]::after {
@@ -1215,7 +1146,7 @@ h2.light {
   position: absolute;
   inset-inline: 18%;
   bottom: -4px;
-  border-block-end: 2px solid var(--gold-warm-4);
+  border-block-end: 2px solid var(--gold-soft);
 }
 
 .tab-panel {
@@ -1223,7 +1154,7 @@ h2.light {
 }
 
 .tab-text {
-  color: var(--sand-22);
+  color: var(--cream-muted);
   font-size: 0.93rem;
   min-height: 3.2em;
 }
@@ -1242,7 +1173,7 @@ h2.light {
   justify-content: space-between;
   align-items: center;
   padding: 10px 14px;
-  background: var(--night-5);
+  background: var(--night-4);
   border-bottom: 1px solid var(--dash-topbar-line);
   font-size: 0.78rem;
 }
@@ -1258,7 +1189,7 @@ h2.light {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--sand-16);
+  color: var(--cream-ink);
   font-weight: 600;
 }
 
@@ -1266,14 +1197,14 @@ h2.light {
   width: 7px;
   height: 7px;
   border-radius: var(--radius-full);
-  background: var(--status-dot);
+  background: var(--up);
 }
 
 .dash-top-icons {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--bronze-6);
+  color: var(--night-muted);
 }
 
 .dash-top-icons svg {
@@ -1285,7 +1216,7 @@ h2.light {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--sand-11);
+  color: var(--cream-ink);
   font-weight: 700;
 }
 
@@ -1308,7 +1239,7 @@ h2.light {
 }
 
 .dash-sidebar {
-  background: var(--night-6);
+  background: var(--night-4);
   border-inline-end: 1px solid var(--dash-hairline);
   padding: 10px 8px;
   display: flex;
@@ -1322,7 +1253,7 @@ h2.light {
   border: 0;
   border-radius: var(--radius-8);
   padding: 7px 10px;
-  color: var(--bronze-8);
+  color: var(--night-muted);
   font-size: 0.78rem;
   font-weight: 600;
   display: flex;
@@ -1340,16 +1271,16 @@ h2.light {
 
 .dash-nav-item:hover {
   background: var(--dash-hover-bg);
-  color: var(--sand-12);
-}
-
-.dash-nav-item.active {
-  background: linear-gradient(90deg, var(--gold-warm-8), var(--gold-deep-8));
   color: var(--cream-ink);
 }
 
+.dash-nav-item.active {
+  background: linear-gradient(90deg, var(--gold), var(--gold-deep));
+  color: var(--paper);
+}
+
 .dash-cases {
-  background: var(--night-7);
+  background: var(--night-4);
   border-inline-end: 1px solid var(--dash-hairline);
   padding: 12px 10px;
 }
@@ -1357,7 +1288,7 @@ h2.light {
 .dash-col-head {
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--sand-22);
+  color: var(--cream-muted);
   margin-bottom: 10px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--dash-hairline);
@@ -1370,7 +1301,7 @@ h2.light {
 }
 
 .dash-list li {
-  background: var(--night-8);
+  background: var(--night-5);
   border: 1px solid var(--dash-hairline-soft);
   border-radius: var(--radius-9);
   padding: 8px;
@@ -1381,7 +1312,7 @@ h2.light {
 
 .dash-case-title {
   font-size: 0.74rem;
-  color: var(--sand-16);
+  color: var(--cream-ink);
   font-weight: 600;
 }
 
@@ -1395,7 +1326,7 @@ h2.light {
 
 .chip.gold {
   background: var(--gold);
-  color: var(--white);
+  color: var(--paper);
 }
 
 .chip.brown {
@@ -1413,7 +1344,7 @@ h2.light {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background: var(--night-9);
+  background: var(--night-3);
 }
 
 .dash-cards {
@@ -1423,7 +1354,7 @@ h2.light {
 }
 
 .dash-cards div {
-  background: var(--night-10);
+  background: var(--night-4);
   border: 1px solid var(--dash-card-line);
   border-radius: var(--radius-10);
   padding: 9px 8px;
@@ -1433,25 +1364,25 @@ h2.light {
 .dash-cards small {
   display: block;
   font-size: 0.68rem;
-  color: var(--bronze-7);
+  color: var(--night-muted);
   margin-bottom: 3px;
 }
 
 .dash-cards strong {
   font-family: "Cairo", serif;
   font-size: 1.28rem;
-  color: var(--white);
+  color: var(--paper);
   line-height: 1.2;
 }
 
 .dash-cards em {
-  color: var(--up-ink);
+  color: var(--up);
   font-style: normal;
   font-size: 0.72rem;
 }
 
 .dash-chart {
-  background: var(--night-11);
+  background: var(--night-4);
   border: 1px solid var(--dash-hairline);
   border-radius: var(--radius-10);
   padding: 10px 10px 8px;
@@ -1477,7 +1408,7 @@ h2.light {
   padding-block: 6px;
   font-size: 0.68rem;
   line-height: 1;
-  color: var(--bronze-5);
+  color: var(--night-muted);
   direction: ltr;
 }
 
@@ -1487,15 +1418,15 @@ h2.light {
   padding-inline: 8px 28px;
   margin-top: 4px;
   font-size: 0.68rem;
-  color: var(--bronze-5);
+  color: var(--night-muted);
 }
 
 .dash-foot {
-  background: var(--night-6);
+  background: var(--night-4);
   border-top: 1px solid var(--dash-hairline-soft);
   padding: 6px 14px;
   font-size: 0.72rem;
-  color: var(--bronze-6);
+  color: var(--night-muted);
   text-align: end;
 }
 
@@ -1525,7 +1456,7 @@ h2.light {
 
 .case-head strong {
   font-size: 1.12rem;
-  color: var(--brown);
+  color: var(--ink);
 }
 
 .case-result {
@@ -1539,7 +1470,7 @@ h2.light {
 .case h3 {
   font-family: "Cairo", serif;
   font-size: 1.48rem;
-  color: var(--brown);
+  color: var(--ink);
   margin-bottom: 8px;
 }
 
@@ -1574,7 +1505,7 @@ h2.light {
 
 .timeline strong {
   display: block;
-  color: var(--brown);
+  color: var(--ink);
   margin-bottom: 4px;
 }
 
@@ -1590,7 +1521,7 @@ blockquote {
   padding: 22px 26px;
   font-family: Amiri, serif;
   font-size: 1.15rem;
-  color: var(--brown-2);
+  color: var(--ink-2);
 }
 
 blockquote cite {
@@ -1678,7 +1609,7 @@ blockquote cite {
   height: 48px;
   border-radius: var(--radius-12);
   background: var(--linkedin-blue);
-  color: var(--white);
+  color: var(--paper);
   display: grid;
   place-items: center;
   font-family: Georgia, serif;
@@ -1689,7 +1620,7 @@ blockquote cite {
 
 .linkedin-card strong {
   display: block;
-  color: var(--brown);
+  color: var(--ink);
 }
 
 .linkedin-card small {
@@ -1715,7 +1646,7 @@ blockquote cite {
   overflow: hidden;
   border: 1px solid var(--gold-soft);
   box-shadow: var(--shadow);
-  background: var(--sand-10);
+  background: var(--cream-ink);
 }
 
 .about-frame img {
@@ -1729,7 +1660,7 @@ blockquote cite {
   bottom: 20px;
   inset-inline-start: 20px;
   background: linear-gradient(155deg, var(--about-badge-a), var(--about-badge-b));
-  color: var(--sand-9);
+  color: var(--cream-ink);
   border: 1px solid var(--gold);
   border-radius: var(--radius-14);
   padding: 14px 20px;
@@ -1780,7 +1711,7 @@ blockquote cite {
   padding: 3px 13px;
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--brown-2);
+  color: var(--ink-2);
 }
 
 .note {
@@ -1804,7 +1735,7 @@ blockquote cite {
   border-radius: var(--radius-pill);
   padding: 7px 22px;
   font-weight: 700;
-  color: var(--brown-2);
+  color: var(--ink-2);
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
@@ -1812,7 +1743,7 @@ blockquote cite {
 .filter:hover {
   background: var(--gold);
   border-color: var(--gold);
-  color: var(--white);
+  color: var(--paper);
 }
 
 .article-card {
@@ -1841,7 +1772,7 @@ blockquote cite {
 
 .article-card:hover .article-more,
 .article-card:focus-visible .article-more {
-  color: var(--brown);
+  color: var(--ink);
 }
 
 .article-card:focus-visible {
@@ -1884,14 +1815,14 @@ blockquote cite {
 }
 
 .contact-online {
-  color: var(--brown-2);
+  color: var(--ink-2);
   font-weight: 600;
 }
 
 .contact-mail {
   font-family: Amiri, serif;
   font-size: clamp(1.3rem, 2.6vw, 1.9rem);
-  color: var(--brown);
+  color: var(--ink);
   border-bottom: 1px solid var(--gold-soft);
   padding-bottom: 2px;
   transition: color 0.2s, border-color 0.2s;
@@ -1916,7 +1847,7 @@ blockquote cite {
 
 .in-mini {
   background: var(--linkedin-blue);
-  color: var(--white);
+  color: var(--paper);
   border-radius: var(--radius-6);
   padding: 1px 8px;
   font-family: Georgia, serif;
@@ -1924,8 +1855,8 @@ blockquote cite {
 }
 
 .footer {
-  background: var(--night-14);
-  color: var(--sand-13);
+  background: var(--night-2);
+  color: var(--cream-ink);
   padding: 34px 0 78px;
 }
 
@@ -1940,7 +1871,7 @@ blockquote cite {
 .footer strong {
   font-family: Georgia, serif;
   letter-spacing: 0.12em;
-  color: var(--white);
+  color: var(--paper);
 }
 
 .footer em {
@@ -1960,13 +1891,13 @@ blockquote cite {
 }
 
 .footer-mail {
-  color: var(--white);
+  color: var(--paper);
   font-weight: 600;
 }
 
 .footer small {
   width: 100%;
-  color: var(--bronze-9);
+  color: var(--night-muted);
   font-size: 0.84rem;
 }
 
@@ -1993,8 +1924,8 @@ blockquote cite {
   width: 48px;
   height: 48px;
   border-radius: var(--radius-full);
-  background: linear-gradient(135deg, var(--wa-a), var(--wa-b));
-  color: var(--white);
+  background: linear-gradient(135deg, var(--wa-light), var(--wa));
+  color: var(--paper);
   display: grid;
   place-items: center;
   box-shadow: var(--shadow-wa-circle);
@@ -2010,13 +1941,13 @@ blockquote cite {
   order: 2;
   position: relative;
   margin-left: 9px;
-  background: var(--white);
-  color: var(--brown);
+  background: var(--paper);
+  color: var(--ink);
   font-weight: 700;
   font-size: 0.84rem;
   padding: 7px 13px;
   border-radius: var(--radius-10);
-  border: 1px solid var(--sand-17);
+  border: 1px solid var(--line);
   box-shadow: var(--shadow-wa-bubble);
   direction: rtl;
   white-space: nowrap;
@@ -2030,9 +1961,9 @@ blockquote cite {
   transform: translateY(-50%) rotate(45deg);
   width: 10px;
   height: 10px;
-  background: var(--white);
-  border-left: 1px solid var(--sand-17);
-  border-bottom: 1px solid var(--sand-17);
+  background: var(--paper);
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .mobile-bar {
@@ -2042,7 +1973,7 @@ blockquote cite {
   right: 0;
   left: 0;
   z-index: 130;
-  background: var(--brown);
+  background: var(--ink);
   padding: 10px 12px;
   gap: 8px;
   border-top: 1px solid var(--gold);
@@ -2052,7 +1983,7 @@ blockquote cite {
 .mobile-bar a {
   flex: 1;
   background: var(--gold);
-  color: var(--night-17);
+  color: var(--ink);
   border: 0;
   border-radius: var(--radius-10);
   padding: 11px 8px;
@@ -2063,7 +1994,7 @@ blockquote cite {
 
 .mobile-bar a {
   background: var(--linkedin-blue);
-  color: var(--white);
+  color: var(--paper);
 }
 
 /* ================= NATIVE <DIALOG> MODALS ================= */
@@ -2186,7 +2117,7 @@ dialog.modal::backdrop {
 .modal-title {
   font-family: "Cairo", serif;
   font-size: 1.5rem;
-  color: var(--brown);
+  color: var(--ink);
   text-align: start;
   margin: 4px 0 18px;
   padding-inline-end: 44px;
@@ -2201,7 +2132,7 @@ dialog.modal::backdrop {
   border-radius: var(--radius-full);
   border: 1px solid var(--line);
   background: var(--cream);
-  color: var(--brown-2);
+  color: var(--ink-2);
   display: grid;
   place-items: center;
   z-index: 2;
@@ -2220,7 +2151,7 @@ label {
   grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   font-weight: 600;
-  color: var(--brown-2);
+  color: var(--ink-2);
   font-size: 0.92rem;
   width: 100%;
   min-width: 0;
@@ -2237,7 +2168,7 @@ textarea {
   border: 1.4px solid var(--line);
   border-radius: var(--radius-12);
   padding: 10px 14px;
-  background: var(--white);
+  background: var(--paper);
   color: var(--ink);
 }
 
@@ -2302,7 +2233,7 @@ textarea {
 
 .field-static .field-label {
   font-weight: 600;
-  color: var(--brown-2);
+  color: var(--ink-2);
   font-size: 0.92rem;
 }
 
@@ -2310,8 +2241,8 @@ textarea {
   border: 1.4px solid var(--line);
   border-radius: var(--radius-12);
   padding: 10px 14px;
-  background: var(--sand-1);
-  color: var(--brown-2);
+  background: var(--cream);
+  color: var(--ink-2);
   font-weight: 600;
   font-size: 0.94rem;
   margin: 0;
@@ -2319,13 +2250,13 @@ textarea {
 }
 
 .noscript-note {
-  border: 1px solid var(--sand-24);
-  background: var(--sand-2);
+  border: 1px solid var(--gold-soft);
+  background: var(--cream);
   border-radius: var(--radius-12);
   padding: 11px 14px;
   font-weight: 600;
   font-size: 0.9rem;
-  color: var(--brown-2);
+  color: var(--ink-2);
   line-height: 1.75;
 }
 
@@ -2702,9 +2633,9 @@ textarea {
   display: inline-block;
   font-weight: 700;
   font-size: 0.8rem;
-  color: var(--gold-deep-4);
-  background: var(--sand-3);
-  border: 1px solid var(--sand-18);
+  color: var(--gold-deep);
+  background: var(--cream-2);
+  border: 1px solid var(--gold-soft);
   border-radius: var(--radius-pill);
   padding: 5px 14px;
   margin-bottom: 16px;
@@ -2713,7 +2644,7 @@ textarea {
 .article-head h1 {
   font-size: clamp(1.85rem, 3.6vw, 2.55rem);
   line-height: 1.4;
-  color: var(--brown);
+  color: var(--ink);
   text-align: start;
 }
 
@@ -2721,7 +2652,7 @@ textarea {
   margin-top: 16px;
   font-size: 1.06rem;
   line-height: 1.95;
-  color: var(--brown-2);
+  color: var(--ink-2);
   max-width: 42rem;
 }
 
@@ -2734,7 +2665,7 @@ textarea {
 .article-body h2 {
   font-family: "Cairo", serif;
   font-size: clamp(1.32rem, 2.4vw, 1.62rem);
-  color: var(--brown);
+  color: var(--ink);
   text-align: start;
   margin: 36px 0 10px;
   line-height: 1.5;
@@ -2744,7 +2675,7 @@ textarea {
   font-family: "Cairo", sans-serif;
   font-size: 1.12rem;
   font-weight: 800;
-  color: var(--brown-2);
+  color: var(--ink-2);
   text-align: start;
   margin: 26px 0 8px;
   line-height: 1.6;
@@ -2800,7 +2731,7 @@ textarea {
 .article-sources h2 {
   font-family: "Cairo", serif;
   font-size: clamp(1.25rem, 2.2vw, 1.45rem);
-  color: var(--brown);
+  color: var(--ink);
   text-align: start;
 }
 
@@ -2808,7 +2739,7 @@ textarea {
   font-family: "Cairo", sans-serif;
   font-size: 1rem;
   font-weight: 800;
-  color: var(--brown-2);
+  color: var(--ink-2);
   text-align: start;
   margin: 22px 0 4px;
 }
@@ -2838,7 +2769,7 @@ textarea {
 }
 
 .article-sources a:hover {
-  color: var(--brown);
+  color: var(--ink);
 }
 
 .article-back {
@@ -2857,7 +2788,7 @@ textarea {
 
 .policy h1 {
   font-size: clamp(2rem, 4.2vw, 3.1rem);
-  color: var(--brown);
+  color: var(--ink);
   line-height: 1.35;
 }
 
@@ -2976,14 +2907,14 @@ textarea {
   font-weight: 800;
   font-size: clamp(1.9rem, 3.6vw, 2.55rem);
   line-height: 1.35;
-  color: var(--brown);
+  color: var(--ink);
 }
 
 .app-standfirst {
   margin-top: 12px;
   font-size: 1.02rem;
   line-height: 1.95;
-  color: var(--brown-2);
+  color: var(--ink-2);
   max-width: 46rem;
 }
 
@@ -3014,8 +2945,8 @@ textarea {
   align-items: start;
   padding: 24px 26px 26px;
   margin-bottom: 44px;
-  background: linear-gradient(180deg, var(--paper-2) 0%, var(--sand-4) 100%);
-  border: 1px solid var(--sand-15);
+  background: linear-gradient(180deg, var(--paper) 0%, var(--cream) 100%);
+  border: 1px solid var(--line);
   border-radius: var(--radius-16);
   box-shadow: var(--shadow-card);
 }
@@ -3038,7 +2969,7 @@ textarea {
   font-family: "Cairo", sans-serif;
   font-weight: 800;
   font-size: 1.35rem;
-  color: var(--brown);
+  color: var(--ink);
   margin: 8px 0 14px;
 }
 
@@ -3076,7 +3007,7 @@ textarea {
 }
 
 .spec-row span:last-child {
-  color: var(--brown);
+  color: var(--ink);
   font-weight: 600;
   text-align: end;
 }
@@ -3091,7 +3022,7 @@ textarea {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--gold-deep-2);
+  color: var(--gold-deep);
 }
 
 .app-hash code {
@@ -3103,7 +3034,7 @@ textarea {
   word-break: break-all;
   font-size: 0.72rem;
   line-height: 1.7;
-  color: var(--brown-2);
+  color: var(--ink-2);
   background: var(--cream-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-8);
@@ -3116,7 +3047,7 @@ textarea {
   margin-top: 12px;
   font-size: 0.84rem;
   font-weight: 700;
-  color: var(--brown-2);
+  color: var(--ink-2);
 }
 
 .app-release-link:hover {
@@ -3187,7 +3118,7 @@ textarea {
   padding-inline-start: 22px;
   font-size: 0.95rem;
   line-height: 1.9;
-  color: var(--brown-2);
+  color: var(--ink-2);
 }
 
 .app-list li::before {
@@ -3215,14 +3146,14 @@ textarea {
   font-family: "Cairo", sans-serif;
   font-size: 0.95rem;
   font-weight: 800;
-  color: var(--brown);
+  color: var(--ink);
   margin-bottom: 6px;
 }
 
 .app-note p {
   font-size: 0.9rem;
   line-height: 1.95;
-  color: var(--brown-2);
+  color: var(--ink-2);
 }
 
 .app-back {
@@ -3332,7 +3263,7 @@ textarea {
 @media (scripting: none){
   .reveal,.reveal.in{opacity:1;transform:none;transition:none}
 }
-.article-author{margin-top:12px;color:var(--bronze-3);font-size:.95rem}.article-author a{color:var(--gold-deep-5);text-decoration:underline;text-underline-offset:3px}.direct-contact{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px auto;color:var(--bronze-10)}.direct-contact a{text-decoration:underline;text-underline-offset:3px}
+.article-author{margin-top:12px;color:var(--muted);font-size:.95rem}.article-author a{color:var(--link-gold);text-decoration:underline;text-underline-offset:3px}.direct-contact{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px auto;color:var(--muted)}.direct-contact a{text-decoration:underline;text-underline-offset:3px}
 
 /* ================= FOCUS RING ON FORM FIELDS =================
    السبب الأصلي للكسر: حلقة التركيز كانت outline بسماكة 3px وإزاحة 3px، أي
