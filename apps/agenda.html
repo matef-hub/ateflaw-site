@@ -1,110 +1,145 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>الجلسات — أجندة يومية للمحامي | ATEFLAW</title>
-  <meta name="description" content="الجلسات: أجندة يومية للمحامي المصري — الجلسات والتوكيلات وأوراق المحضرين والأعمال الإدارية، تعمل دون اتصال بالإنترنت. نسخة إصدار موقّعة، بملف APK واحد." />
-  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
-  <script src="../assets/js/lucide.min.js"></script>
-  <style>
-    body { font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; background-color: #F5F1E9; color: #1E1712; overflow-x: hidden; }
-    .font-display { font-family: "Amiri", Georgia, serif; font-weight: 400; }
-    .btn-notched {
-      position: relative; border-radius: 0;
-      -webkit-mask:
-        radial-gradient(circle 7px at 0 0, transparent 98%, #000 100%) top left,
-        radial-gradient(circle 7px at 100% 0, transparent 98%, #000 100%) top right,
-        radial-gradient(circle 7px at 0 100%, transparent 98%, #000 100%) bottom left,
-        radial-gradient(circle 7px at 100% 100%, transparent 98%, #000 100%) bottom right;
-      -webkit-mask-size: 51% 51%; -webkit-mask-repeat: no-repeat;
-      mask:
-        radial-gradient(circle 7px at 0 0, transparent 98%, #000 100%) top left,
-        radial-gradient(circle 7px at 100% 0, transparent 98%, #000 100%) top right,
-        radial-gradient(circle 7px at 0 100%, transparent 98%, #000 100%) bottom left,
-        radial-gradient(circle 7px at 100% 100%, transparent 98%, #000 100%) bottom right;
-      mask-size: 51% 51%; mask-repeat: no-repeat;
-      background-color: #463218; color: #FAF7F1;
-      transition: background-color .25s ease, transform .25s ease;
-    }
-    .btn-notched:hover { background-color: #5D4322; transform: translateY(-1px); }
-    .editorial-header { background: rgba(245,241,233,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-    .spec-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-top: 1px solid rgba(158,120,67,.22); }
-    .app-list li { position: relative; padding-right: 1rem; }
-    .app-list li::before { content: ""; position: absolute; right: 0; top: .95em; width: 6px; height: 1px; background: #9E7843; }
-    .app-lead { line-height: 2; }
-    .shot { border: 1px solid rgba(158,120,67,.28); background: #FAF7F1; }
-    .shot img { display: block; width: 100%; height: auto; }
-    .shot-cap { font-size: 10.5px; letter-spacing: .02em; color: #6B5C4C; }
-    .hash { direction: ltr; unicode-bidi: isolate; display: block; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; line-height: 1.9; color: #463218; }
-  </style>
-  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+  <meta name="description" content="الجلسات: أجندة يومية للمحامي المصري — جلسات اليوم والغد، والتوكيلات، وأوراق المحضرين، والأعمال الإدارية، مع استرجاع بيانات الجلسة السابقة برقم الدعوى.">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232b1a10'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23c9a24b' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E">
 </head>
-<body class="antialiased selection:bg-bronze-light/30 selection:text-espresso">
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">تخطي إلى المحتوى الرئيسي</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
-  <header class="editorial-header sticky top-0 z-40 border-b border-bronze-line/60">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8">
-      <div class="flex items-center justify-between h-16 gap-4">
-        <a href="../index.html" class="font-display text-xl tracking-wide text-espresso">ATEFLAW</a>
-        <div class="flex items-center gap-5">
-          <a href="../index.html#apps" class="text-xs text-stone-700 hover:text-bronze transition-colors">برامج المحامين</a>
-          <a href="../index.html#contact" class="btn-notched hidden sm:inline-flex items-center justify-center px-5 py-2 text-[11px] font-medium tracking-wider">احجز استشارة</a>
-        </div>
+  <!-- HEADER & NAVIGATION -->
+  <header class="header" id="header">
+    <div class="wrap header-in">
+      <a class="brand" href="/" aria-label="ATEFLAW — مكتب محمد عاطف للمحاماة والاستشارات القانونية">
+        <svg class="brand-mark" viewBox="0 0 72 56" aria-hidden="true">
+          <path d="M36 4v34M14 12h44M14 12l-8 16h16zM58 12l-8 16h16zM6 28c2 5 14 5 16 0M50 28c2 5 14 5 16 0" fill="none" stroke="#b98a2f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 52L36 14l18 38M26 38h20" fill="none" stroke="#2b1a10" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="36" cy="6" r="3" fill="#b98a2f"/>
+        </svg>
+        <span class="brand-text">
+          <strong dir="ltr">ATEF<em>LAW</em></strong>
+          <span class="brand-ar">مكتب محمد عاطف</span>
+          <small class="brand-sub"><span class="brand-rule" aria-hidden="true"></span>للمحاماة والاستشارات القانونية<span class="brand-rule" aria-hidden="true"></span></small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <ul id="site-menu" class="site-menu">
+          <li><a href="/">الرئيسية</a></li>
+          <li><a href="/#apps" class="active">برامج المحامين</a></li>
+          <li><a href="/#services">الخدمات</a></li>
+          <li><a href="/#work">سوابق ونتائج</a></li>
+          <li><a href="/#about">عن المكتب</a></li>
+          <li><a href="/#articles">المقالات</a></li>
+          <li><a href="/#contact">تواصل</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="in-btn" href="https://www.linkedin.com/in/moateflawyer" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        <button type="button" class="btn btn-gold header-cta" data-book>
+          <span>احجز استشارة</span>
+          <span class="btn-chev" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 6l-6 6 6 6"/>
+            </svg>
+          </span>
+        </button>
+        <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="site-menu" aria-label="فتح القائمة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-5 sm:px-8">
+  <main id="main-content" tabindex="-1" class="app-page">
+    <div class="wrap">
+      <a class="app-crumb" href="/#apps"><span aria-hidden="true">→</span> برامج المحامين</a>
 
-    <section class="pt-12 sm:pt-16 pb-10 sm:pb-12 border-b border-bronze-line/60">
-      <a href="../index.html#apps" class="inline-flex items-center gap-2 text-[11px] text-stone-500 hover:text-bronze transition-colors">
-        <i data-lucide="arrow-right" class="w-3.5 h-3.5 stroke-[1.5]"></i>
-        برامج المحامين
-      </a>
-      <h1 class="font-display text-4xl sm:text-5xl text-espresso mt-5">الجلسات</h1>
-      <p class="text-sm sm:text-base font-light text-stone-600 mt-4 app-lead max-w-2xl">
-        أجندة يومية للمحامي المصري: جلسات اليوم والغد، والتوكيلات، وأوراق المحضرين، والأعمال الإدارية — بديلاً عن دفتر ورقي كبير يُتصفَّح كل صباح.
-      </p>
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 text-[11px] text-stone-500">
-        <span>الإصدار <span class="ltr">1.0.0</span></span>
-        <span class="text-bronze">·</span>
-        <span>٢٣ ديسمبر ٢٠٢٦</span>
-        <span class="text-bronze">·</span>
-        <span><span class="num">٦٦٫٨</span> ميجابايت</span>
-        <span class="text-bronze">·</span>
-        <span>أندرويد <span class="num">٧٫٠</span> أو أحدث</span>
-      </div>
-    </section>
-
-    <section class="py-12 sm:py-14 grid lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-7">
-        <h2 class="text-sm font-medium text-espresso mb-1">الشاشات</h2>
-        <p class="text-xs font-light text-stone-500 mb-6">لقطات من داخل التطبيق.</p>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <figure class="shot p-1.5">
-            <img src="../assets/img/apps/agenda/home.jpg" alt="شاشة الجلسات اليومية في تطبيق الجلسات" loading="lazy" />
-            <figcaption class="shot-cap px-1 pt-2 pb-1">الجلسات اليومية</figcaption>
-          </figure>
-          <figure class="shot p-1.5">
-            <img src="../assets/img/apps/agenda/session.jpg" alt="شاشة بيانات الجلسة والدعوى" loading="lazy" />
-            <figcaption class="shot-cap px-1 pt-2 pb-1">بيانات الجلسة والدعوى</figcaption>
-          </figure>
-          <figure class="shot p-1.5">
-            <img src="../assets/img/apps/agenda/poa.jpg" alt="شاشة التوكيلات في التطبيق" loading="lazy" />
-            <figcaption class="shot-cap px-1 pt-2 pb-1">التوكيلات</figcaption>
-          </figure>
-          <figure class="shot p-1.5">
-            <img src="../assets/img/apps/agenda/bailiff.jpg" alt="شاشة أوراق المحضرين في التطبيق" loading="lazy" />
-            <figcaption class="shot-cap px-1 pt-2 pb-1">أوراق المحضرين</figcaption>
-          </figure>
-          <figure class="shot p-1.5">
-            <img src="../assets/img/apps/agenda/admin.jpg" alt="شاشة الأعمال الإدارية في التطبيق" loading="lazy" />
-            <figcaption class="shot-cap px-1 pt-2 pb-1">الأعمال الإدارية</figcaption>
-          </figure>
+      <header class="app-hero">
+        <img class="app-hero-ico" src="/assets/img/apps/agenda/icon.png" alt="أيقونة تطبيق الجلسات" width="192" height="192">
+        <div>
+          <h1>الجلسات</h1>
+          <p class="app-standfirst">أجندة يومية للمحامي المصري: جلسات اليوم والغد، والتوكيلات، وأوراق المحضرين، والأعمال الإدارية — بديلاً عن دفتر ورقي كبير يُتصفَّح كل صباح.</p>
+          <ul class="app-meta">
+            <li>الإصدار <span class="num">١٫٠٫٠</span></li>
+            <li class="app-meta-dot" aria-hidden="true"></li>
+            <li><span class="num">٢٣ ديسمبر ٢٠٢٦</span></li>
+            <li class="app-meta-dot" aria-hidden="true"></li>
+            <li><span class="num">٦٦٫٨ ميجابايت</span></li>
+            <li class="app-meta-dot" aria-hidden="true"></li>
+            <li>أندرويد <span class="num">٧٫٠ أو أحدث</span></li>
+          </ul>
         </div>
+      </header>
 
-        <h2 class="text-sm font-medium text-espresso mb-4">ما يفعله التطبيق</h2>
-        <ul class="space-y-3 text-xs sm:text-sm font-light text-stone-600 app-lead app-list">
+      <div class="app-release">
+        <div class="app-release-main">
+          <p class="kicker-lined"><span>التحميل المباشر</span></p>
+          <p class="app-dl-name">الجلسات <span class="num">١٫٠٫٠</span></p>
+          <a class="btn btn-gold app-dl-btn" href="https://github.com/matef-hub/agenda/releases/download/v1.0.0/agenda-1.0.0.apk">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>
+            </svg>
+            <span>تحميل ملف APK</span>
+          </a>
+          <p class="app-dl-note">ملف واحد بحجم <span class="num">٦٦٫٨</span> ميجابايت، يتم تثبيته على أي هاتف يعمل بنظام أندرويد. وقد يطلب النظام عند التثبيت السماح بالتثبيت من مصدر غير معروف، فامنح هذا الإذن لهذا الملف مرة واحدة.</p>
+        </div>
+        <div class="app-release-specs">
+          <div class="app-specs">
+              <div class="spec-row"><span>الإصدار</span><span><span class="num">١٫٠٫٠</span></span></div>
+              <div class="spec-row"><span>تاريخ الإصدار</span><span><span class="num">٢٣</span> ديسمبر <span class="num">٢٠٢٦</span></span></div>
+              <div class="spec-row"><span>حجم الملف</span><span><span class="num">٦٦٫٨</span> ميجابايت</span></div>
+              <div class="spec-row"><span>نظام أندرويد</span><span><span class="num">٧٫٠</span> أو أحدث</span></div>
+              <div class="spec-row"><span>الصلاحيات</span><span>الإنترنت، وقراءة التقويم والكتابة عليه</span></div>
+              <div class="spec-row"><span>التوقيع</span><span>مفتاح إصدار خاص بالتطبيق، غير مفتاح التطوير</span></div>
+          </div>
+          <div class="app-hash">
+            <p class="app-hash-label">SHA-256 للملف</p>
+            <code>08e1d6d2e244a8b2f0f808c3ed0517c250c5457023f83c9af803b1c17216d3c7</code>
+          </div>
+          <a class="app-release-link" href="https://github.com/matef-hub/agenda/releases/tag/v1.0.0">صفحة الإصدار على GitHub <span aria-hidden="true">←</span></a>
+        </div>
+      </div>
+
+      <section class="app-shots-block">
+        <h2 class="app-shots-title">الشاشات</h2>
+        <p class="app-shots-cap">لقطات من داخل التطبيق.</p>
+        <div class="app-shots">
+            <figure class="shot">
+              <img src="/assets/img/apps/agenda/home.jpg" alt="شاشة الجلسات اليومية في تطبيق الجلسات" loading="lazy">
+              <figcaption>الجلسات اليومية</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/assets/img/apps/agenda/session.jpg" alt="شاشة بيانات الجلسة والدعوى" loading="lazy">
+              <figcaption>بيانات الجلسة والدعوى</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/assets/img/apps/agenda/poa.jpg" alt="شاشة التوكيلات في التطبيق" loading="lazy">
+              <figcaption>التوكيلات</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/assets/img/apps/agenda/bailiff.jpg" alt="شاشة أوراق المحضرين في التطبيق" loading="lazy">
+              <figcaption>أوراق المحضرين</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/assets/img/apps/agenda/admin.jpg" alt="شاشة الأعمال الإدارية في التطبيق" loading="lazy">
+              <figcaption>الأعمال الإدارية</figcaption>
+            </figure>
+        </div>
+      </section>
+
+      <section class="app-section">
+        <h2>ما يفعله التطبيق</h2>
+        <ul class="app-list">
           <li>الجلسات اليومية: جلسات اليوم في مقدمة الشاشة عند فتح التطبيق، وجلسات الغد إلى جانبها.</li>
           <li>التوكيلات: لكل توكيل صفحته وتفاصيله، مستقلة عن باقي الصفحات.</li>
           <li>أوراق المحضرين: متابعة أوراق المحضرين لكل قضية.</li>
@@ -113,60 +148,99 @@
           <li>حماية التطبيق بقفل بالبصمة أو برقم سري، ونسخة احتياطية واستعادة للبيانات.</li>
           <li>واجهة عربية من اليمين إلى اليسار، ويعمل دون اتصال بالإنترنت.</li>
         </ul>
+      </section>
 
-        <div class="mt-8 border-r-2 border-bronze pr-4">
-          <p class="text-[11px] font-medium text-espresso">عن النسخة</p>
-          <p class="text-xs font-light text-stone-600 leading-7 mt-1.5">
-            هذه أول نسخة إصدار موقّعة من التطبيق، بملف واحد بدلاً من النسخ التجريبية المقسَّمة. والبيانات كلها محفوظة على الهاتف، ولا تُرفع إلى أي خادم. والتطبيق ما زال في مرحلة التطوير، ونرحّب بملاحظات المستخدمين.
-          </p>
-        </div>
+      <div class="app-note">
+        <h3>عن النسخة</h3>
+        <p>هذه أول نسخة إصدار من التطبيق، بملف واحد بدلاً من النسخ التجريبية المقسَّمة. والبيانات كلها محفوظة على الهاتف، ولا تُرفع إلى أي خادم. والتطبيق ما زال في مرحلة التطوير، ونرحّب بملاحظات المستخدمين.</p>
       </div>
 
-      <aside class="lg:col-span-5">
-        <div class="border border-bronze-line bg-cream p-6 sm:p-7">
-          <p class="text-[10px] tracking-[0.18em] text-bronze font-light">التحميل المباشر</p>
-          <p class="font-display text-xl text-espresso mt-2">الجلسات <span class="ltr">1.0.0</span></p>
-          <a href="https://github.com/matef-hub/agenda/releases/download/v1.0.0/agenda-1.0.0.apk"
-             class="btn-notched w-full mt-5 inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-medium tracking-wide">
-            <i data-lucide="download" class="w-4 h-4 stroke-[1.5]"></i>
-            تحميل ملف APK
-          </a>
-          <p class="text-[10.5px] font-light text-stone-500 mt-3 leading-6">
-            ملف واحد بحجم <span class="num">٦٦٫٨</span> ميجابايت، يتم تثبيته على أي هاتف يعمل بنظام أندرويد. وقد يطلب النظام عند التثبيت السماح بالتثبيت من مصدر غير معروف، فامنح هذا الإذن لهذا الملف مرة واحدة.
-          </p>
-
-          <div class="mt-6">
-            <div class="spec-row"><span class="text-[11px] text-stone-500">الإصدار</span><span class="text-[11px] text-espresso"><span class="ltr">1.0.0</span></span></div>
-            <div class="spec-row"><span class="text-[11px] text-stone-500">تاريخ الإصدار</span><span class="text-[11px] text-espresso">٢٣ ديسمبر ٢٠٢٦</span></div>
-            <div class="spec-row"><span class="text-[11px] text-stone-500">حجم الملف</span><span class="text-[11px] text-espresso"><span class="num">٦٦٫٨</span> ميجابايت</span></div>
-            <div class="spec-row"><span class="text-[11px] text-stone-500">نظام أندرويد</span><span class="text-[11px] text-espresso"><span class="num">٧٫٠</span> أو أحدث</span></div>
-            <div class="spec-row"><span class="text-[11px] text-stone-500">الصلاحيات</span><span class="text-[11px] text-espresso">الإنترنت، وقراءة التقويم والكتابة عليه</span></div>
-            <div class="spec-row"><span class="text-[11px] text-stone-500">التوقيع</span><span class="text-[11px] text-espresso">مفتاح إصدار خاص بالتطبيق، غير مفتاح التطوير</span></div>
-          </div>
-
-          <div class="mt-5 pt-4 border-t border-bronze-line/60">
-            <p class="text-[10px] tracking-[0.14em] text-bronze font-light">SHA-256 للملف</p>
-            <code class="hash mt-1.5">08e1d6d2e244a8b2f0f808c3ed0517c250c5457023f83c9af803b1c17216d3c7</code>
-          </div>
-
-          <a href="https://github.com/matef-hub/agenda/releases/tag/v1.0.0"
-             class="mt-4 inline-flex items-center gap-2 text-[11px] text-stone-600 hover:text-bronze transition-colors">
-            صفحة الإصدار على GitHub
-            <i data-lucide="arrow-left" class="w-3 h-3 stroke-[1.5]"></i>
-          </a>
-        </div>
-      </aside>
-    </section>
+      <div class="app-back">
+        <a class="btn btn-gold" href="/#contact">احجز استشارة</a>
+        <a class="btn btn-outline-wa" href="/#apps">كل برامج المحامين</a>
+      </div>
+    </div>
 
   </main>
 
-  <footer class="border-t border-bronze-line/60 bg-cream">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-      <p class="text-[11px] font-light text-stone-500">ATEFLAW — مكتب محمد عاطف للمحاماة والاستشارات القانونية، الإسكندرية.</p>
-      <a href="../index.html" class="text-[11px] text-stone-600 hover:text-bronze transition-colors">العودة إلى الموقع</a>
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <span><strong dir="ltr">ATEF<em>LAW</em></strong> — مكتب محمد عاطف للمحاماة والاستشارات القانونية</span>
+      <nav aria-label="روابط التذييل">
+        <a href="/#services">الخدمات</a>
+        <a href="/#smart">Smart Lawyer</a>
+        <a href="/#work">سوابق ونتائج</a>
+        <a href="/#apps">برامج المحامين</a>
+        <a href="/#articles">المقالات</a>
+        <a href="/profile/">السيرة المهنية</a>
+        <a href="/privacy/">سياسة الخصوصية</a>
+        <a href="https://www.linkedin.com/in/moateflawyer" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+      <a class="footer-mail" href="mailto:moateflaw@gmail.com" dir="ltr">moateflaw@gmail.com</a>
+      <small>الإسكندرية — مصر · الاستشارات تُقدَّم عن بُعد (أونلاين) · المحتوى إرشادي ولا يغني عن الاستشارة القانونية</small>
     </div>
   </footer>
 
-  <script>if (window.lucide) lucide.createIcons();</script>
+  <!-- MOBILE STICKY BAR -->
+  <div class="mobile-bar">
+    <button type="button" data-book>احجز استشارة</button>
+    <button type="button" data-book data-channel="whatsapp">واتساب</button>
+    <a href="https://www.linkedin.com/in/moateflawyer" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+
+  <!-- NATIVE BOOKING DIALOG -->
+  <dialog class="modal" id="bookModal" aria-labelledby="bookTitle" closedby="any">
+    <div class="modal-card">
+      <button type="button" class="modal-x" data-close aria-label="إغلاق">✕</button>
+      <p class="kicker-lined start"><span>حجز استشارة</span></p>
+      <h2 id="bookTitle" class="modal-title">احجز استشارة قانونية</h2>
+      <form id="bookForm">
+        <div class="modal-fields">
+
+          <noscript>
+            <p class="noscript-note">فعّل جافاسكريبت لإرسال الطلب من هنا، أو راسلنا على <a href="mailto:moateflaw@gmail.com" dir="ltr">moateflaw@gmail.com</a></p>
+          </noscript>
+          <label for="bookName">الاسم الكامل
+            <input id="bookName" required name="name" autocomplete="name" autofocus>
+          </label>
+          <label for="bookPhone">رقم الهاتف أو واتساب
+            <input id="bookPhone" required name="phone" inputmode="tel" autocomplete="tel" dir="ltr">
+          </label>
+          <label for="bookTopic">موضوع الاستشارة
+            <select id="bookTopic" name="topic">
+              <option>قضية مدنية</option>
+              <option>تأسيس شركات</option>
+              <option>عقود</option>
+              <option>نزاع تجاري</option>
+              <option>أخرى</option>
+            </select>
+          </label>
+          <div class="form-row">
+            <div class="field-static">
+              <span class="field-label" id="bookTypeLabel">نوع الاستشارة</span>
+              <p class="field-value">الاستشارات تُقدَّم أونلاين</p>
+              <input type="hidden" id="bookType" name="type" value="أونلاين">
+            </div>
+            <label for="bookWhen">الموعد المفضل
+              <input id="bookWhen" name="when" placeholder="مثال: الأحد صباحًا">
+            </label>
+          </div>
+          <label for="bookSummary">ملخص موجز
+            <textarea id="bookSummary" required name="summary" rows="3"></textarea>
+          </label>
+          <p class="privacy">
+            بياناتك وملخص قضيتك سريان، ولا يُستخدمان إلا لدراسة طلبك والرد عليك — <a href="/privacy/">سياسة الخصوصية</a>.
+          </p>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-gold" id="mailSend">إرسال الطلب بالبريد</button>
+          <button type="button" class="btn btn-outline-wa" id="waSend">إرسال عبر واتساب</button>
+        </div>
+        <p class="form-ok" id="formOk" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="/script.js?v=3"></script>
 </body>
 </html>
