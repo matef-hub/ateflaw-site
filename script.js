@@ -1,23 +1,23 @@
-
+// ATEFLAW — تفاعلات الموقع
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const OFFICE_WA_USERNAME = 'moat666';
+const OFFICE_WA_USERNAME = '201019393666';
 const OFFICE_EMAIL = 'moateflaw@gmail.com';
 
-
+/* أرقام عربية-هندية: لا أرقام لاتينية في نصوص الواجهة */
 const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 const toArabic = value => String(value).replace(/[0-9]/g, d => AR_DIGITS[+d]);
 
-
+/* 1. شريط تقدم القراءة + ظل الهيدر + تتبع القسم النشط */
 const header = $('#header');
 const progressEl = $('#progress');
 const navLinks = $$('#site-menu a');
 const trackedSections = navLinks
   .map(a => {
     const href = a.getAttribute('href') || '';
-    if (!href.startsWith('#')) return null;
+    if (!href.startsWith('#')) return null; // روابط الأقسام في صفحات أخرى
     const target = $(href);
     return target ? { link: a, target } : null;
   })
@@ -31,7 +31,7 @@ function onScroll() {
   if (header) header.classList.toggle('scrolled', h.scrollTop > 16);
 
   const marker = scrollY + 150;
-
+  /* القسم النشط هو أقرب قسم بدأ فعلاً، بترتيب الصفحة لا بترتيب القائمة */
   let activeItem = null;
   for (const item of trackedSections) {
     if (item.target.offsetTop <= marker && (!activeItem || item.target.offsetTop >= activeItem.target.offsetTop)) {
@@ -39,7 +39,7 @@ function onScroll() {
     }
   }
   if (!activeItem) activeItem = trackedSections[0];
-
+  /* في الصفحات الداخلية لا توجد أقسام متتبعة: نترك التحديد المكتوب في الصفحة كما هو */
   const trackedLinks = new Set(trackedSections.map(item => item.link));
   navLinks.forEach(a => {
     if (!trackedLinks.has(a)) return;
@@ -52,7 +52,7 @@ function onScroll() {
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-
+/* 2. قائمة الموبايل */
 const burger = $('#burger');
 const siteMenu = $('#site-menu');
 function setMenuOpen(open) {
@@ -78,7 +78,8 @@ if (burger && siteMenu) {
   });
 }
 
-
+/* 3. حركة الظهور عند التمرير، مع ضمان ألا يبقى أي محتوى مخفيًا.
+   بلا IntersectionObserver، أو مع تقليل الحركة، أو عند أي خطأ: يظهر كل شيء فورًا. */
 document.documentElement.classList.add("reveal-ready");
 
 const reveals = $$('.reveal');
@@ -98,7 +99,7 @@ if (reveals.length) {
       }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
       reveals.forEach(el => revealIO.observe(el));
 
-
+      /* شبكة أمان مستقلة عن المراقب: كل ما وصل إلى الشاشة أو تجاوزها يظهر */
       const sweepReveals = () => {
         const h = window.innerHeight || document.documentElement.clientHeight;
         reveals.forEach(el => {
@@ -116,7 +117,7 @@ if (reveals.length) {
       addEventListener('load', sweepReveals);
       sweepReveals();
       setTimeout(sweepReveals, 1200);
-
+      /* خطأ برمجي غير متوقع بعد التحميل لا يترك محتوى مخفيًا */
       addEventListener('error', showAllReveals);
     } catch (err) {
       showAllReveals();
@@ -124,7 +125,7 @@ if (reveals.length) {
   }
 }
 
-
+/* 4. عدّاد الخبرة */
 const counters = $$('[data-count]');
 if ('IntersectionObserver' in window && !reduceMotion) {
   const cio = new IntersectionObserver(entries => {
@@ -145,7 +146,7 @@ if ('IntersectionObserver' in window && !reduceMotion) {
   counters.forEach(el => cio.observe(el));
 }
 
-
+/* 6. النوافذ الحوارية الأصلية (<dialog>) */
 const bookModal = $('#bookModal');
 const serviceModal = $('#serviceModal');
 const dialogs = $$('dialog.modal');
@@ -157,7 +158,7 @@ function closeAllDialogs() {
   });
 }
 
-
+/* تلاشٍ أسفل منطقة الحقول يظهر فقط عندما يكون هناك المزيد للتمرير */
 function syncModalScroll(dlg) {
   if (!dlg) return;
   const scroller = dlg.querySelector('.modal-fields') || dlg.querySelector('.service-list');
@@ -186,7 +187,7 @@ function openDialog(dlg) {
 
 window.addEventListener('resize', () => dialogs.forEach(d => { if (d.open) syncModalScroll(d); }));
 
-
+/* fallback للمتصفحات التي لا تدعم closedby="any" */
 if (!('HTMLDialogElement' in window) || !('closedBy' in HTMLDialogElement.prototype)) {
   const isOutside = (e, dlg) => {
     const card = dlg.querySelector('.modal-card') || dlg;
@@ -218,7 +219,7 @@ $$('[data-close]').forEach(btn => {
   });
 });
 
-
+/* 7. نموذج حجز الاستشارة (بريد أو واتساب) */
 const bookForm = $('#bookForm');
 function composeRequest() {
   const f = new FormData(bookForm);
@@ -234,7 +235,7 @@ function composeRequest() {
 }
 
 if (bookForm) {
-
+  /* النموذج لا يُرسل بأي طريقة تقليدية: لا method ولا action، والحدث يُلغى دائمًا. */
   bookForm.addEventListener('submit', e => e.preventDefault());
 
   function sendByMail() {
@@ -250,7 +251,7 @@ if (bookForm) {
 
   $('#mailSend')?.addEventListener('click', sendByMail);
 
-
+  /* لا يُفتح البريد أو واتساب إلا بعد اختيار الزائر لطريقة التواصل. */
 
   $('#waSend')?.addEventListener('click', () => {
     if (!bookForm.reportValidity()) return;
@@ -262,7 +263,7 @@ if (bookForm) {
   });
 }
 
-
+/* 8. تفاصيل الخدمات */
 const SERVICES = {
   companies: [
     'تأسيس الشركات وإعادة هيكلتها',
