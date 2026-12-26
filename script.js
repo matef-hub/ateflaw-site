@@ -78,8 +78,52 @@ if (burger && siteMenu) {
   });
 }
 
-/* 3. إظهار المحتوى افتراضيًا، دون اعتماد على الحركة أو IntersectionObserver. */
-$$('.reveal').forEach(el=>el.classList.add('in'));
+/* 3. حركة الظهور عند التمرير، مع ضمان ألا يبقى أي محتوى مخفيًا.
+   بلا IntersectionObserver، أو مع تقليل الحركة، أو عند أي خطأ: يظهر كل شيء فورًا. */
+document.documentElement.classList.add("reveal-ready");
+
+const reveals = $$('.reveal');
+const showAllReveals = () => reveals.forEach(el => el.classList.add('in'));
+
+if (reveals.length) {
+  if (!('IntersectionObserver' in window) || reduceMotion) {
+    showAllReveals();
+  } else {
+    try {
+      const revealIO = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in');
+          revealIO.unobserve(e.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      reveals.forEach(el => revealIO.observe(el));
+
+      /* شبكة أمان مستقلة عن المراقب: كل ما وصل إلى الشاشة أو تجاوزها يظهر */
+      const sweepReveals = () => {
+        const h = window.innerHeight || document.documentElement.clientHeight;
+        reveals.forEach(el => {
+          if (el.classList.contains('in')) return;
+          if (el.getBoundingClientRect().top < h * 0.94) el.classList.add('in');
+        });
+      };
+      let sweepRaf = 0;
+      const queueSweep = () => {
+        if (sweepRaf) return;
+        sweepRaf = requestAnimationFrame(() => { sweepRaf = 0; sweepReveals(); });
+      };
+      addEventListener('scroll', queueSweep, { passive: true });
+      addEventListener('resize', queueSweep);
+      addEventListener('load', sweepReveals);
+      sweepReveals();
+      setTimeout(sweepReveals, 1200);
+      /* خطأ برمجي غير متوقع بعد التحميل لا يترك محتوى مخفيًا */
+      addEventListener('error', showAllReveals);
+    } catch (err) {
+      showAllReveals();
+    }
+  }
+}
 
 /* 4. عدّاد الخبرة */
 const counters = $$('[data-count]');
@@ -100,18 +144,6 @@ if ('IntersectionObserver' in window && !reduceMotion) {
     });
   }, { threshold: 0.4 });
   counters.forEach(el => cio.observe(el));
-}
-
-/* 5. عرض جميع الخدمات الإضافية */
-const toggleServicesBtn = $('#toggleAllServices');
-const moreServices = $('#moreServices');
-if (toggleServicesBtn && moreServices) {
-  toggleServicesBtn.addEventListener('click', () => {
-    const isHidden = moreServices.hidden;
-    moreServices.hidden = !isHidden;
-    toggleServicesBtn.setAttribute('aria-expanded', String(isHidden));
-    toggleServicesBtn.textContent = isHidden ? 'إخفاء الخدمات الإضافية ↑' : '← عرض جميع الخدمات';
-  });
 }
 
 /* 6. النوافذ الحوارية الأصلية (<dialog>) */
@@ -234,53 +266,82 @@ if (bookForm) {
 /* 8. تفاصيل الخدمات */
 const SERVICES = {
   companies: [
-    'تأسيس الشركات',
+    'تأسيس الشركات وإعادة هيكلتها',
     [
-      'اختيار الشكل القانوني المناسب لنشاطك',
-      'صياغة عقد التأسيس والنظام الأساسي',
-      'القيد بالسجل التجاري واستخراج البطاقة الضريبية',
-      'الحوكمة واللوائح الداخلية بعد التأسيس',
-      'الامتثال الدوري وتعديلات عقود الشركات'
+      'تأسيس شركات الأشخاص والأموال وشركات الشخص الواحد.',
+      'صياغة عقود التأسيس والأنظمة الأساسية واتفاقيات الشركاء.',
+      'تعديل نشاط الشركة وصلاحيات المديرين وزيادة رأس المال أو تخفيضه.',
+      'تنظيم دخول شركاء جدد والتنازل عن الحصص والاتفاق على طريقة تقييمها.',
+      'إعداد محاضر اجتماعات مجالس الإدارة والجمعيات العامة.',
+      'مباشرة إجراءات حل الشركات وتصفيتها.',
     ]
   ],
   contracts: [
-    'صياغة العقود ومراجعتها',
+    'صياغة ومراجعة العقود',
     [
-      'صياغة العقود التجارية والمدنية والعقارية',
-      'مراجعة العقود قبل التوقيع وتحديد المخاطر',
-      'عقود المقاولات والمستخلصات وخطابات الضمان',
-      'عقود العمل والشراكة والوكالات',
-      'إدارة دورة حياة العقد وتجديده'
+      'صياغة ومراجعة اتفاقيات عدم الإفصاح (NDA) وتحديد المعلومات السرية ومن يحق له الاطلاع عليها وأوجه استخدامها ومدة الالتزام بالسرية.',
+      'صياغة عقود المقاولات ومقاولات الباطن وشروط صرف المستخلصات.',
+      'مراجعة عقود التوريد والتوزيع والوكالة التجارية وشروط الحصرية والإنهاء.',
+      'إعداد عقود العمل والاستشارات وتقديم الخدمات.',
+      'مراجعة خطابات الضمان وشروط الإفراج عن المبالغ المحتجزة.',
+      'إعداد ملحق تعديل الأسعار والمواعيد وإخطارات التنفيذ واتفاقات الإنهاء.',
     ]
   ],
   disputes: [
-    'النزاعات التجارية',
+    'المنازعات التجارية والمصرفية',
     [
-      'دراسة ملف النزاع من أوراقه قبل أي إجراء',
-      'التمثيل أمام المحاكم الاقتصادية والمدنية',
-      'التحكيم التجاري وتنفيذ أحكامه',
-      'منازعات الشركاء والتعويضات',
-      'التسويات الودية وصياغة اتفاقاتها'
+      'مباشرة المنازعات الناشئة عن عقود التسهيلات الائتمانية والكفالات المصرفية.',
+      'المطالبة بقيمة التوريدات والأعمال المنفذة والدفاع في دعاوى المطالبة.',
+      'التفاوض على جدولة المديونيات وصياغة اتفاقات التسوية.',
+      'مباشرة منازعات الشركاء بشأن الإدارة وتوزيع الأرباح وتقدير قيمة الحصص.',
+      'تمثيل الأطراف أمام هيئات التحكيم في المنازعات التجارية ودعاوى التعويض.',
+      'استئناف الأحكام التجارية ومتابعة تنفيذها.',
     ]
   ],
-  governance: [
-    'الحوكمة واللوائح الداخلية',
+  court: [
+    'قضايا المحكمة الاقتصادية',
     [
-      'لوائح داخلية وسياسات امتثال للشركات',
-      'تنظيم علاقات الشركاء ومجالس الإدارة',
-      'سياسات الموارد البشرية والجزاءات',
-      'إدارة التعارضات والمخاطر القانونية'
+      'بحث اختصاص المحكمة الاقتصادية بنظر النزاع.',
+      'إعداد صحف الدعاوى ومذكرات الدفاع في المنازعات المصرفية.',
+      'مراجعة كشوف الحساب وبيان المبالغ محل الاعتراض وأسباب الاعتراض عليها.',
+      'مباشرة دعاوى التعويض عن أعمال المنافسة غير المشروعة.',
+      'الحضور أمام الخبراء وتقديم المستندات والرد على تقارير الخبرة.',
+      'إعداد صحف الاستئناف ومتابعة تنفيذ الأحكام.',
+    ]
+  ],
+  labor: [
+    'القضايا العمالية',
+    [
+      'إثبات علاقة العمل وتاريخ بدايتها والأجر المتفق عليه.',
+      'المطالبة بالأجور المتأخرة ومقابل ساعات العمل الإضافية.',
+      'مباشرة دعاوى المطالبة بالمقابل النقدي لرصيد الإجازات.',
+      'رفع دعاوى التعويض عن الفصل التعسفي والدفاع فيها.',
+      'بحث النزاع حول الاستقالة أو الانقطاع عن العمل ومراجعة الإنذارات.',
+      'متابعة الشكاوى أمام مكاتب العمل والتفاوض على تسوية المستحقات.',
+    ]
+  ],
+  corporate: [
+    'الشؤون القانونية للشركات والحوكمة',
+    [
+      'إعداد لوائح تنظيم العمل والجزاءات ومراجعة أحكام الإجازات وساعات العمل.',
+      'إجراء التحقيقات الداخلية وسماع أقوال العاملين والشهود وإعداد محاضر التحقيق.',
+      'مراجعة أسباب وإجراءات النقل وتوقيع الجزاءات وإنهاء الخدمة.',
+      'تحديد اختصاصات المديرين وحدود التفويض بالتوقيع عن الشركة.',
+      'إعداد سياسات تعارض المصالح وسرية المعلومات وحماية بيانات العاملين والعملاء.',
+      'تحديث اللوائح والقرارات عند تعديل التشريعات أو تغيير هيكل الشركة.',
     ]
   ],
   civil: [
-    'القضايا المدنية',
+    'التقاضي والمنازعات المدنية',
     [
-      'منازعات الملكية والحيازة والعقارات',
-      'دعاوى التعويض والمسؤولية المدنية',
-      'منازعات الكفالة والمديونيات البنكية',
-      'الطعون والاستئنافات والتنفيذ'
+      'مباشرة دعاوى الملكية والحيازة والطرد والإخلاء والمطالبة بمقابل الانتفاع.',
+      'رفع دعاوى صحة ونفاذ العقود وفسخها وبطلانها والدفاع فيها.',
+      'المطالبة بالديون ومباشرة دعاوى براءة الذمة ومنازعات الشيكات.',
+      'بحث حدود التزام الكفيل والدفاع عنه في دعاوى المطالبة بالدين.',
+      'مباشرة دعاوى التعويض عن الأضرار الناشئة عن الإخلال بالعقد أو الفعل الضار.',
+      'استئناف الأحكام المدنية ومباشرة إشكالات التنفيذ ومنازعات الحجز.',
     ]
-  ]
+  ],
 };
 
 $$('[data-service]').forEach(btn => {
@@ -438,3 +499,75 @@ filters.forEach(f => {
     });
   });
 });
+
+/* 11. سطر مجالات الممارسة: سحب، تمرير أفقي، تنقّل بالأسهم */
+(function () {
+  const wrap = document.getElementById('areasWrap');
+  const rail = document.getElementById('areasRail');
+  if (!wrap || !rail) return;
+
+  const rtl = getComputedStyle(rail).direction === 'rtl';
+  const cards = [...rail.querySelectorAll('.area-card')];
+
+  const edges = () => {
+    const max = rail.scrollWidth - rail.clientWidth;
+    const pos = Math.abs(rail.scrollLeft);
+    wrap.classList.toggle('more-start', pos > 2);
+    wrap.classList.toggle('more-end', pos < max - 2);
+  };
+  rail.addEventListener('scroll', () => requestAnimationFrame(edges), { passive: true });
+  addEventListener('resize', edges);
+  setTimeout(edges, 300);
+  edges();
+
+  /* السحب بالفأرة على الحاسب */
+  let down = false, startX = 0, startScroll = 0, moved = 0;
+  rail.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch') return;
+    down = true; moved = 0; startX = e.clientX; startScroll = rail.scrollLeft;
+    rail.classList.add('dragging');
+  });
+  rail.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 3) moved = 1;
+    rail.scrollLeft = startScroll + (rtl ? 1 : -1) * dx;
+  });
+  const endDrag = () => {
+    if (!down) return;
+    down = false;
+    rail.classList.remove('dragging');
+    snapToNearest();
+  };
+  rail.addEventListener('pointerup', endDrag);
+  rail.addEventListener('pointercancel', endDrag);
+  rail.addEventListener('pointerleave', endDrag);
+  /* لا تفتح الزر إذا كان الضغط سحبًا */
+  rail.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+
+  const nearestIndex = () => {
+    let best = 0, bestD = Infinity;
+    const box = rail.getBoundingClientRect();
+    cards.forEach((c, i) => {
+      const r = c.getBoundingClientRect();
+      const d = rtl ? Math.abs(r.right - box.right) : Math.abs(r.left - box.left);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    return best;
+  };
+  const goTo = i => {
+    const c = cards[Math.max(0, Math.min(cards.length - 1, i))];
+    if (!c) return;
+    c.scrollIntoView({ block: 'nearest', inline: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+  const snapToNearest = () => goTo(nearestIndex());
+
+  rail.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const step = e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : (rtl ? -1 : 1);
+      e.preventDefault();
+      goTo(nearestIndex() + step);
+    } else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+    else if (e.key === 'End') { e.preventDefault(); goTo(cards.length - 1); }
+  });
+})();

@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="no-js">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8"><script>document.documentElement.classList.remove("no-js");setTimeout(function(){if(!document.documentElement.classList.contains("reveal-ready"))document.documentElement.classList.add("no-js")},2000)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>محمد عاطف | محامٍ ومستشار قانوني بالإسكندرية | ATEFLAW</title>
   <meta name="description" content="محمد عاطف، محامٍ بالاستئناف العالي ومجلس الدولة ومستشار قانوني للشركات بالإسكندرية. قضايا مدنية وتجارية، تأسيس الشركات والعقود، وبرمجيات قانونية.">
@@ -275,26 +275,29 @@
         <p class="kicker-lined"><span>خدماتنا القانونية</span></p>
         <h2>مجالات <span class="gold-text">الممارسة القانونية</span></h2>
 
-        <div class="services-row">
-          <article class="s-card">
+        <p class="areas-intro">استشارات وتمثيل قانوني للأفراد والشركات، وفقًا لطبيعة كل ملف ومستنداته.</p>
+
+        <div class="areas-rail-wrap" id="areasWrap">
+          <div class="areas-rail" id="areasRail" role="region" tabindex="0"
+               aria-label="مجالات الممارسة القانونية" aria-describedby="areasHint">
+          <article class="s-card area-card" data-area="companies">
             <span class="s-num" aria-hidden="true">٠١</span>
             <span class="s-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 9l9-5 9 5H3zM4 20h16M6 20v-8M10 20v-8M14 20v-8M18 20v-8"/>
               </svg>
             </span>
-            <div>
-              <h3>تأسيس الشركات</h3>
-              <p>المشورة في اختيار الشكل القانوني للشركة، وإعداد عقود التأسيس وتعديلها، ومتابعة إجراءات التأسيس.</p>
+            <div class="area-body">
+              <h3>تأسيس الشركات وإعادة هيكلتها</h3>
+              <p>نتولى تأسيس الشركات وتعديل عقودها، وننظم اتفاق الشركاء على حصصهم وصلاحيات الإدارة والتوقيع وكيفية التخارج.</p>
               <button type="button" class="more" data-service="companies">اعرف المزيد ←</button>
             </div>
             <svg class="s-wave" viewBox="0 0 280 56" fill="none" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0 38C65 14 140 50 280 20" stroke="rgba(201,162,75,0.22)" stroke-width="1.2"/>
-              <path d="M0 46C80 22 170 55 280 30" stroke="rgba(201,162,75,0.14)" stroke-width="1"/>
             </svg>
           </article>
 
-          <article class="s-card">
+          <article class="s-card area-card" data-area="contracts">
             <span class="s-num" aria-hidden="true">٠٢</span>
             <span class="s-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
@@ -303,73 +306,98 @@
                 <path d="M16.5 19.5l3.5-3.5-1.5-1.5-3.5 3.5-.5 2 2-.5z"/>
               </svg>
             </span>
-            <div>
-              <h3>صياغة العقود ومراجعتها</h3>
-              <p>إعداد العقود التجارية والمدنية والعقارية، ومراجعة الالتزامات والضمانات وشروط تسوية المنازعات.</p>
+            <div class="area-body">
+              <h3>صياغة ومراجعة العقود</h3>
+              <p>نصوغ العقود ونراجع شروط السداد والتسليم وإنهاء التعاقد. وعند تبادل معلومات سرية أثناء التفاوض، نعدّ اتفاقيات عدم الإفصاح (NDA).</p>
               <button type="button" class="more" data-service="contracts">اعرف المزيد ←</button>
             </div>
             <svg class="s-wave" viewBox="0 0 280 56" fill="none" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0 38C65 14 140 50 280 20" stroke="rgba(201,162,75,0.22)" stroke-width="1.2"/>
-              <path d="M0 46C80 22 170 55 280 30" stroke="rgba(201,162,75,0.14)" stroke-width="1"/>
             </svg>
           </article>
 
-          <article class="s-card">
+          <article class="s-card area-card" data-area="disputes">
             <span class="s-num" aria-hidden="true">٠٣</span>
             <span class="s-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3v18M5 7h14M5 7l-3 6h6L5 7zM19 7l-3 6h6l-3-6zM8 21h8"/>
               </svg>
             </span>
-            <div>
-              <h3>النزاعات التجارية</h3>
-              <p>دراسة المنازعات التجارية والشركات والتعويضات، وإعداد الدفاع والتمثيل أمام الجهات المختصة.</p>
+            <div class="area-body">
+              <h3>المنازعات التجارية والمصرفية</h3>
+              <p>نمثل الشركات والأفراد في منازعات البنوك والمعاملات التجارية. وفي مطالبات الديون، نراجع أصل المبلغ المطلوب وما سُدّد منه قبل التفاوض أو التقاضي.</p>
               <button type="button" class="more" data-service="disputes">اعرف المزيد ←</button>
             </div>
             <svg class="s-wave" viewBox="0 0 280 56" fill="none" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0 38C65 14 140 50 280 20" stroke="rgba(201,162,75,0.22)" stroke-width="1.2"/>
-              <path d="M0 46C80 22 170 55 280 30" stroke="rgba(201,162,75,0.14)" stroke-width="1"/>
             </svg>
           </article>
 
-          <aside class="services-aside">
-            <p>استشارات وتمثيل قانوني للأفراد والشركات، وفقًا لطبيعة كل ملف ومستنداته.</p>
-            <button type="button" class="all-services-btn" id="toggleAllServices" aria-expanded="false" aria-controls="moreServices">
-              ← عرض جميع الخدمات
-            </button>
-          </aside>
-        </div>
-
-        <!-- REVEALED ON CLICK OF "عرض جميع الخدمات" -->
-        <div class="services-more" id="moreServices" hidden>
-          <article class="s-card">
+          <article class="s-card area-card" data-area="court">
             <span class="s-num" aria-hidden="true">٠٤</span>
+            <span class="s-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 5.5l4 4-6.5 6.5-4-4 6.5-6.5zM11.5 11.5L5 18M3 21h9M16 4l4 4"/>
+              </svg>
+            </span>
+            <div class="area-body">
+              <h3>قضايا المحكمة الاقتصادية</h3>
+              <p>نتولى رفع الدعاوى والدفاع فيها أمام المحكمة الاقتصادية. نراجع مستندات المعاملة ونحدد مواضع الخلاف في الحسابات والعقود قبل إعداد الطلبات والدفوع.</p>
+              <button type="button" class="more" data-service="court">اعرف المزيد ←</button>
+            </div>
+            <svg class="s-wave" viewBox="0 0 280 56" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 38C65 14 140 50 280 20" stroke="rgba(201,162,75,0.22)" stroke-width="1.2"/>
+            </svg>
+          </article>
+
+          <article class="s-card area-card" data-area="labor">
+            <span class="s-num" aria-hidden="true">٠٥</span>
+            <span class="s-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="8" r="3"/>
+                <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
+                <circle cx="17.5" cy="9.5" r="2.3"/>
+                <path d="M21 20c0-2.4-1.6-4.4-3.8-5"/>
+              </svg>
+            </span>
+            <div class="area-body">
+              <h3>القضايا العمالية</h3>
+              <p>نمثل العمال وأصحاب العمل في المنازعات المتعلقة بالأجور والفصل وإنهاء الخدمة. نراجع عقد العمل وكشوف الأجر وسجلات الحضور والمراسلات لتحديد مستحقات كل طرف.</p>
+              <button type="button" class="more" data-service="labor">اعرف المزيد ←</button>
+            </div>
+            <svg class="s-wave" viewBox="0 0 280 56" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 38C65 14 140 50 280 20" stroke="rgba(201,162,75,0.22)" stroke-width="1.2"/>
+            </svg>
+          </article>
+
+          <article class="s-card area-card" data-area="corporate">
+            <span class="s-num" aria-hidden="true">٠٦</span>
             <span class="s-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/>
                 <path d="M9.5 12l2 2 3.5-3.5"/>
               </svg>
             </span>
-            <div>
-              <h3>الحوكمة واللوائح الداخلية</h3>
-              <p>إعداد اللوائح الداخلية ومراجعة الأطر القانونية المنظمة لإدارة الشركة وعلاقات الشركاء والعاملين.</p>
-              <button type="button" class="more" data-service="governance">اعرف المزيد ←</button>
+            <div class="area-body">
+              <h3>الشؤون القانونية للشركات والحوكمة</h3>
+              <p>نعاون إدارة الشركة في القرارات اليومية المتعلقة بالعاملين، من بحث الشكاوى وإجراء التحقيقات إلى مراجعة قرارات الجزاء وإنهاء الخدمة.</p>
+              <button type="button" class="more" data-service="corporate">اعرف المزيد ←</button>
             </div>
             <svg class="s-wave" viewBox="0 0 280 56" fill="none" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0 38C65 14 140 50 280 20" stroke="rgba(201,162,75,0.22)" stroke-width="1.2"/>
             </svg>
           </article>
 
-          <article class="s-card">
-            <span class="s-num" aria-hidden="true">٠٥</span>
+          <article class="s-card area-card" data-area="civil">
+            <span class="s-num" aria-hidden="true">٠٧</span>
             <span class="s-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14.5 5.5l4 4-6.5 6.5-4-4 6.5-6.5zM11.5 11.5L5 18M3 21h9M16 4l4 4"/>
+                <path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5"/><circle cx="12.5" cy="15" r="2.4"/>
               </svg>
             </span>
-            <div>
-              <h3>القضايا المدنية</h3>
-              <p>منازعات الملكية والتعويض والمسؤولية المدنية، من دراسة المستندات حتى التنفيذ.</p>
+            <div class="area-body">
+              <h3>التقاضي والمنازعات المدنية</h3>
+              <p>نتولى رفع الدعاوى المدنية والدفاع فيها، ونحضر أمام الخبراء ونراجع تقاريرهم ونعدّ الاعتراضات عليها، ونتابع إجراءات الاستئناف وتنفيذ الأحكام.</p>
               <button type="button" class="more" data-service="civil">اعرف المزيد ←</button>
             </div>
             <svg class="s-wave" viewBox="0 0 280 56" fill="none" preserveAspectRatio="none" aria-hidden="true">
@@ -377,7 +405,7 @@
             </svg>
           </article>
 
-          <article class="s-card s-card-cta">
+          <article class="s-card s-card-cta area-card">
             <h3>مسألة قانونية أخرى</h3>
             <p>قدّم نبذة موجزة عن موضوعك لتحديد نطاق الاستشارة والإجراء المناسب.</p>
             <button type="button" class="btn btn-gold" data-book>
@@ -389,7 +417,10 @@
               </span>
             </button>
           </article>
+          </div>
+          <p class="areas-hint" id="areasHint">اسحب السطر يمينًا ويسارًا، أو استخدم الأسهم، لعرض بقية المجالات.</p>
         </div>
+
       </div>
     </section>
 
