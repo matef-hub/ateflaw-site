@@ -101,10 +101,12 @@ if (reveals.length) {
 
       const sweepReveals = () => {
         const h = window.innerHeight || document.documentElement.clientHeight;
+        const due = [];
         reveals.forEach(el => {
           if (el.classList.contains('in')) return;
-          if (el.getBoundingClientRect().top < h * 0.94) el.classList.add('in');
+          if (el.getBoundingClientRect().top < h * 0.94) due.push(el);
         });
+        due.forEach(el => el.classList.add('in'));
       };
       let sweepRaf = 0;
       const queueSweep = () => {
