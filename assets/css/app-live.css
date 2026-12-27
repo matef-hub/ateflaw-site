@@ -359,6 +359,7 @@
 
 .al-card-shots {
   display: flex;
+  align-items: flex-start;
   gap: 8px;
   margin-top: 16px;
 }
@@ -389,11 +390,11 @@
   }
   .al-lead { display: contents; }
   .al-head { order: 1; }
-  .al-stage { order: 2; margin: 20px 0 4px; }
-  .al-standfirst { order: 3; }
-  .al-quote { order: 4; }
-  .al-dl { order: 5; }
-  .al-size { order: 6; }
+  .al-standfirst { order: 2; }
+  .al-dl { order: 3; }
+  .al-size { order: 4; }
+  .al-stage { order: 5; margin: 22px 0 4px; }
+  .al-quote { order: 6; margin-top: 20px; }
   .al-grid { grid-template-columns: 1fr; }
 }
 
