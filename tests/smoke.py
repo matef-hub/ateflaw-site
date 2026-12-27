@@ -7,7 +7,7 @@ import json, xml.etree.ElementTree as ET, re, sys
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://ateflaw.com'
 EXPECTED={
- 'index.html':'/', 'profile/index.html':'/profile/', 'apps/meead.html':'/apps/meead', 'apps/agenda.html':'/apps/agenda',
+ 'index.html':'/', 'profile/index.html':'/profile/', 'apps/index.html':'/apps/', 'apps/meead.html':'/apps/meead', 'apps/agenda.html':'/apps/agenda',
  'privacy/index.html':'/privacy/', 'article/filing-a-case/index.html':'/article/filing-a-case/',
  'article/judgment-vs-appeal/index.html':'/article/judgment-vs-appeal/', 'article/labor-contracts/index.html':'/article/labor-contracts/'}
 class Probe(HTMLParser):
@@ -45,7 +45,7 @@ def validate(name,canonical):
   assert not re.search(r'<(?:h[1-6]|p|a|span|li|b|strong)[^>]*data-ar="[^"]+"[^>]*>\s*</(?:h[1-6]|p|a|span|li|b|strong)>',txt),'empty Arabic fallback'
 for f,path in EXPECTED.items():validate(f,path)
 urls=[n.text for n in ET.parse(ROOT/'sitemap.xml').getroot().findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-assert set(urls)=={BASE+p for p in EXPECTED.values()} and len(urls)==8
+assert set(urls)=={BASE+p for p in EXPECTED.values()} and len(urls)==len(EXPECTED)
 assert 'Sitemap: '+BASE+'/sitemap.xml' in (ROOT/'robots.txt').read_text()
 assert set(str(p.relative_to(ROOT)) for p in ROOT.rglob('*.pdf') if '.git' not in p.parts)=={'profile/cv.pdf'},'unexpected PDF in repository'
-print('PASS: 8 canonical pages, sitemap, local links, static Arabic profile, consultation form, evidence assets, and no raw case PDFs.')
+print('PASS: %d canonical pages, sitemap, local links, static Arabic profile, consultation form, evidence assets, and no raw case PDFs.' % len(EXPECTED))

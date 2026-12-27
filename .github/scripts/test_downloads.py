@@ -20,10 +20,10 @@ class Sync(unittest.TestCase):
             html = render(Path(f'apps/{app}.html').read_text(), app, data)
             self.assertEqual(html, render(html, app, data))
             self.assertIn(data['download'], html)
-            self.assertEqual(html.count('٤٫٥٠'), 3)
-            self.assertEqual(html.count('٤٫٥٠</span> ميجابايت'), 3)
-            home = render(home, app, data, True)
-        self.assertEqual(home.count('٢٫٣٫٤'), 2)
+            self.assertIn(data['release'], html)
+            self.assertEqual(html.count('٤٫٥٠'), 1)
+            self.assertEqual(html.count('٤٫٥٠</span> ميجابايت'), 1)
+            self.assertEqual(render(home, app, data, True), home)
 
     def test_invalid(self):
         for change in [dict(draft=True), dict(prerelease=True), dict(assets=[]), dict(tag_name='v1-beta')]:

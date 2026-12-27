@@ -33,7 +33,7 @@
   }
 
   async function update(app, repo) {
-    if (!document.querySelector('[data-apk="' + app + '-version"]')) return;
+    if (!document.querySelector('[data-apk="' + app + '-version"], [data-apk="' + app + '-download"]')) return;
     const key = 'ateflaw-apk-' + app;
     try {
       const saved = localStorage.getItem(key);
