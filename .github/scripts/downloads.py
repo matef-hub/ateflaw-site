@@ -44,8 +44,7 @@ def details(app, release):
 
 def render(page, app, data, home=False):
     counts = {'version': 1, 'size': 1} if home else {
-        'version': 3, 'size': 3, 'date': 2, 'download': 1,
-        **({'release': 1, 'sha256': 1} if app == 'agenda' else {})}
+        'size': 1, 'download': 1, 'release': 1}
     for key, count in counts.items():
         marker = f'data-apk="{app}-{key}"'
         prefix, tail = (' href="', '[^"]*') if key in ('release', 'download') else ('>', '[^<]*')

@@ -20,8 +20,9 @@ class Sync(unittest.TestCase):
             html = render(Path(f'apps/{app}.html').read_text(), app, data)
             self.assertEqual(html, render(html, app, data))
             self.assertIn(data['download'], html)
-            self.assertEqual(html.count('٤٫٥٠'), 3)
-            self.assertEqual(html.count('٤٫٥٠</span> ميجابايت'), 3)
+            self.assertIn(data['release'], html)
+            self.assertEqual(html.count('٤٫٥٠'), 1)
+            self.assertEqual(html.count('٤٫٥٠</span> ميجابايت'), 1)
             home = render(home, app, data, True)
         self.assertEqual(home.count('٢٫٣٫٤'), 2)
 
