@@ -57,3 +57,7 @@ Check the result at `https://ateflaw.com/`, `https://ateflaw.com/apps/meead.html
 ## Contributing
 
 Changes go through a branch and a pull request for Mohamed's review. Please do not push to `main` directly.
+
+## Android downloads
+
+The [download sync](https://github.com/matef-hub/ateflaw-site/actions/workflows/downloads.yml) checks the latest stable GitHub release for both apps every 15 minutes and can also be run manually. Publish a release such as `v1.2.0` with one matching `agenda-1.2.0.apk` or `meead-1.2.0.apk`. Agenda also requires GitHub's SHA-256 digest. Missing or ambiguous assets leave the previous link in place. The workflow writes only changed pages to main, triggering the existing Cloudflare deployment. Keep units outside data-apk spans. Run `python .github/scripts/test_downloads.py` after changing those elements.

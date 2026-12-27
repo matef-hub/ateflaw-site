@@ -21,6 +21,7 @@ class Sync(unittest.TestCase):
             self.assertEqual(html, render(html, app, data))
             self.assertIn(data['download'], html)
             self.assertEqual(html.count('٤٫٥٠'), 3)
+            self.assertEqual(html.count('٤٫٥٠</span> ميجابايت'), 3)
             home = render(home, app, data, True)
         self.assertEqual(home.count('٢٫٣٫٤'), 2)
 
