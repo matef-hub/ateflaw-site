@@ -380,6 +380,172 @@
   width: 100%;
 }
 
+
+/* ---------- three-screen flip (apps index cards) ---------- */
+.al-3 .al-screen {
+  animation-name: alFlip3;
+  animation-delay: calc(var(--i, 0) * var(--al-cycle, 15s) / 3);
+}
+
+@keyframes alFlip3 {
+  0% { opacity: 0; transform: scale(1.015); }
+  3% { opacity: 1; transform: scale(1); }
+  30% { opacity: 1; transform: scale(1); }
+  33.3% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; }
+}
+
+.al-phone-sm {
+  width: 112px;
+  min-width: 0;
+  padding: 5px;
+  border-radius: 20px;
+  animation: none;
+  box-shadow:
+    0 16px 30px -18px var(--shadow-ink-app-hero),
+    0 0 0 1px rgba(226, 180, 91, 0.3);
+}
+
+.al-phone-sm .al-screens {
+  border-radius: 15px;
+}
+
+/* ---------- rotating facts panel (desktop) ---------- */
+.al-reel {
+  display: none;
+  position: relative;
+}
+
+.al-reel-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  animation-duration: var(--al-reel-cycle, 45s);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.al-reel-9 .al-reel-item {
+  animation-name: alReel9;
+  animation-delay: calc(var(--i, 0) * var(--al-reel-cycle, 45s) / 9);
+}
+
+.al-reel-10 .al-reel-item {
+  animation-name: alReel10;
+  animation-delay: calc(var(--i, 0) * var(--al-reel-cycle, 50s) / 10);
+}
+
+.al-reel-kicker {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--gold-deep);
+}
+
+.al-reel-item p {
+  font-size: 0.89rem;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+
+.al-reel-item p a {
+  color: var(--gold-ink);
+  font-weight: 700;
+  border-bottom: 1px solid var(--gold-soft);
+}
+
+.al-reel-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gold-soft);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.al-reel-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  animation: alBar var(--al-reel-cycle, 45s) linear infinite;
+}
+
+@keyframes alBar {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+@keyframes alReel9 {
+  0% { opacity: 0; }
+  1.6% { opacity: 1; }
+  10.311% { opacity: 1; }
+  11.111% { opacity: 0; }
+  12.711% { opacity: 1; }
+  21.422% { opacity: 1; }
+  22.222% { opacity: 0; }
+  23.822% { opacity: 1; }
+  32.533% { opacity: 1; }
+  33.333% { opacity: 0; }
+  34.933% { opacity: 1; }
+  43.644% { opacity: 1; }
+  44.444% { opacity: 0; }
+  46.044% { opacity: 1; }
+  54.756% { opacity: 1; }
+  55.556% { opacity: 0; }
+  57.156% { opacity: 1; }
+  65.867% { opacity: 1; }
+  66.667% { opacity: 0; }
+  68.267% { opacity: 1; }
+  76.978% { opacity: 1; }
+  77.778% { opacity: 0; }
+  79.378% { opacity: 1; }
+  88.089% { opacity: 1; }
+  88.889% { opacity: 0; }
+  90.489% { opacity: 1; }
+  99.2% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes alReel10 {
+  0% { opacity: 0; }
+  1.6% { opacity: 1; }
+  9.2% { opacity: 1; }
+  10% { opacity: 0; }
+  11.6% { opacity: 1; }
+  19.2% { opacity: 1; }
+  20% { opacity: 0; }
+  21.6% { opacity: 1; }
+  29.2% { opacity: 1; }
+  30% { opacity: 0; }
+  31.6% { opacity: 1; }
+  39.2% { opacity: 1; }
+  40% { opacity: 0; }
+  41.6% { opacity: 1; }
+  49.2% { opacity: 1; }
+  50% { opacity: 0; }
+  51.6% { opacity: 1; }
+  59.2% { opacity: 1; }
+  60% { opacity: 0; }
+  61.6% { opacity: 1; }
+  69.2% { opacity: 1; }
+  70% { opacity: 0; }
+  71.6% { opacity: 1; }
+  79.2% { opacity: 1; }
+  80% { opacity: 0; }
+  81.6% { opacity: 1; }
+  89.2% { opacity: 1; }
+  90% { opacity: 0; }
+  91.6% { opacity: 1; }
+  99.2% { opacity: 1; }
+  100% { opacity: 0; }
+}
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .al-hero {
@@ -408,4 +574,221 @@
   .al-screens { border-radius: 31px; }
   .al-dl-btn { width: 100%; }
   .al-card { padding: 20px 18px 18px; }
+}
+
+/* ---------- one-screen desktop: hero + phone + rotating facts, no scroll ---------- */
+@media (min-width: 1200px) and (min-height: 740px) {
+  .app-page {
+    padding: 14px 0 22px;
+  }
+  .app-crumb {
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+  }
+  .al-hero {
+    gap: 16px 46px;
+    padding-bottom: 16px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  .al-ico {
+    width: 62px;
+    height: 62px;
+    flex-basis: 62px;
+    border-radius: var(--radius-16);
+  }
+  .al-hero h1 {
+    font-size: clamp(1.6rem, 2.2vw, 2rem);
+  }
+  .al-tag {
+    margin-top: 4px;
+    font-size: 0.93rem;
+    line-height: 1.6;
+  }
+  .al-standfirst {
+    margin-top: 9px;
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+  .al-quote {
+    margin-top: 11px;
+    padding: 9px 13px;
+    font-size: 0.84rem;
+    line-height: 1.8;
+  }
+  .al-dl {
+    margin-top: 14px;
+    gap: 10px 16px;
+  }
+  .al-dl-btn {
+    min-width: 190px;
+    padding: 8px 18px;
+    font-size: 0.88rem;
+  }
+  .al-gh {
+    font-size: 0.82rem;
+  }
+  .al-size {
+    margin-top: 7px;
+    font-size: 0.76rem;
+    line-height: 1.75;
+  }
+  .al-stage .al-phone {
+    width: min(272px, calc((100vh - 432px) / var(--ar, 2)));
+    min-width: 186px;
+  }
+  body.app-doc {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  body.app-doc > footer {
+    margin-top: auto;
+  }
+  .app-doc .footer {
+    padding: 20px 0 24px;
+  }
+  .app-doc .footer-in {
+    gap: 12px 22px;
+  }
+  .al-phone-sm {
+    width: min(150px, calc((100vh - 520px) / var(--ar, 2)));
+    min-width: 0;
+    padding: 4px;
+    border-radius: 14px;
+  }
+  body.app-doc main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .al-grid {
+    margin-top: 14px;
+  }
+  .al-card {
+    padding: 15px 18px;
+  }
+  .note {
+    margin-top: 12px;
+  }
+  .al-phone-sm .al-screens {
+    border-radius: 12px;
+  }
+  .al-cap {
+    font-size: 0.78rem;
+  }
+  .al-more {
+    display: none;
+  }
+  .al-reel {
+    display: block;
+    height: 138px;
+    margin-top: 16px;
+    padding: 12px 15px 17px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-12);
+    box-shadow: var(--shadow-card-sm);
+    overflow: hidden;
+  }
+  .app-back {
+    margin-top: 0;
+    gap: 10px;
+  }
+  .app-back .btn {
+    padding: 7px 18px;
+    font-size: 0.86rem;
+  }
+  .al-grid {
+    margin-top: 20px;
+    gap: 18px;
+  }
+  .al-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 20px;
+  }
+  .al-card-art {
+    display: flex;
+    justify-content: center;
+  }
+  .al-card p {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+  .al-card-cta {
+    padding-top: 12px;
+  }
+  .al-card-cta .btn {
+    padding: 8px 16px;
+    font-size: 0.86rem;
+  }
+  .al-card h2 {
+    font-size: 1.15rem;
+  }
+  .al-lead {
+    font-size: 0.92rem;
+  }
+  .note {
+    margin-top: 14px;
+    font-size: 0.82rem;
+  }
+}
+
+/* shorter laptop screens (1280-1366 x 768-800): keep the same one-screen rule */
+@media (min-width: 1200px) and (min-height: 700px) and (max-height: 830px) {
+  .al-hero {
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+  }
+  .al-hero h1 {
+    font-size: 1.62rem;
+  }
+  .al-standfirst {
+    margin-top: 7px;
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+  .al-quote {
+    margin-top: 8px;
+    padding: 7px 11px;
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+  .al-dl {
+    margin-top: 10px;
+  }
+  .al-size {
+    margin-top: 5px;
+    font-size: 0.73rem;
+  }
+  .al-reel {
+    height: 96px;
+    margin-top: 11px;
+    padding: 9px 12px 14px;
+  }
+  .al-reel-kicker {
+    margin-bottom: 4px;
+    font-size: 0.68rem;
+  }
+  .al-reel-item p {
+    font-size: 0.82rem;
+    line-height: 1.68;
+  }
+  .al-phone-sm {
+    width: min(110px, calc((100vh - 470px) / var(--ar, 2)));
+    min-width: 0;
+  }
+  .al-stage .al-phone {
+    min-width: 150px;
+  }
+  .al-card {
+    padding: 12px 16px;
+  }
+  .al-card p {
+    font-size: 0.84rem;
+  }
 }
