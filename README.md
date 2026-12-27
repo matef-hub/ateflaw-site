@@ -60,4 +60,6 @@ Changes go through a branch and a pull request for Mohamed's review. Please do n
 
 ## Android downloads
 
-The [download sync](https://github.com/matef-hub/ateflaw-site/actions/workflows/downloads.yml) checks the latest stable GitHub release for both apps every 15 minutes and can also be run manually. Publish a release such as `v1.2.0` with one matching `agenda-1.2.0.apk` or `meead-1.2.0.apk`. Agenda also requires GitHub's SHA-256 digest. Missing or ambiguous assets leave the previous link in place. The workflow writes only changed pages to main, triggering the existing Cloudflare deployment. Keep units outside data-apk spans. Run `python .github/scripts/test_downloads.py` after changing those elements.
+Each app publishes download.json on its dedicated ateflaw-download branch when a stable GitHub release is published or edited, or when its signed release workflow completes. Attach one versioned APK such as agenda-1.2.0.apk or meead-1.2.0.apk to v1.2.0. Agenda also requires the GitHub SHA-256 digest. For delayed uploads, rerun "Publish ATEFLAW download metadata" in the app repository.
+
+The homepage and app pages read these public metadata files on page load. The last working values are cached locally. The [manual sync](https://github.com/matef-hub/ateflaw-site/actions/workflows/downloads.yml) refreshes the static HTML fallback. There is no periodic release check. Keep units outside data-apk spans. Run node tests/downloads.cjs and python .github/scripts/test_downloads.py after changing those elements.
