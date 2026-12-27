@@ -682,6 +682,15 @@ h1 {
 .hero-art {
   position: relative;
   z-index: 2;
+  /* Centred in the hero row rather than seated on its bottom edge: the arch is
+     wider than it is tall, so bottom-aligning it pooled all the leftover height
+     as one void above the statue. */
+  align-self: center;
+}
+
+/* The tech tab's stage is a fixed-height composition that already fills the
+   row; it keeps its seat so nothing about it moves. */
+.hero[data-hero-mode="tech"] .hero-art {
   align-self: end;
 }
 
@@ -695,6 +704,20 @@ h1 {
   width: 100%;
   height: auto;
   margin-bottom: 2px;
+}
+
+/* In the two-column hero the arch cannot reach the row's height, so its bottom
+   edge is dissolved into the page instead of cutting across the statue's base
+   and the books. Single-column layouts keep the image edge intact, where it
+   already meets the trust strip. */
+@media (min-width: 961px) {
+  .arch-stage {
+    width: min(560px, 100%);
+  }
+  .arch-img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 92%, rgba(0, 0, 0, 0.05) 100%);
+    mask-image: linear-gradient(to bottom, #000 92%, rgba(0, 0, 0, 0.05) 100%);
+  }
 }
 
 .hero-badge {
@@ -3551,10 +3574,13 @@ dialog.modal {
 .areas-rail-wrap {
   position: relative;
   margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 /* Practice areas: a horizontal line that moves right and left. No visible
-   scrollbar; it is driven by drag, wheel and the edges. */
+   scrollbar; it is moved by the arrows, by drag, by the wheel or the keyboard. */
 .areas-rail {
   display: flex;
   align-items: stretch;
@@ -3564,13 +3590,8 @@ dialog.modal {
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
   padding: 4px 2px 12px;
   cursor: grab;
-}
-
-.areas-rail {
-  
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -3603,6 +3624,12 @@ dialog.modal {
   align-content: start;
 }
 
+/* The last card snaps to the strip's far edge, so the end of the line is a
+   resting place the scroll can actually reach. */
+.areas-rail .area-card:last-child {
+  scroll-snap-align: end;
+}
+
 .area-card .area-body {
   display: flex;
   flex-direction: column;
@@ -3617,40 +3644,116 @@ dialog.modal {
   padding-top: 12px;
 }
 
-
-.areas-rail-wrap::before,
-.areas-rail-wrap::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 12px;
-  width: 76px;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 0.2s ease;
+/* The strip dissolves into the page while there is more of it to reach on
+   that side. A mask only fades the cards out; it never paints over them. */
+@property --areas-fade-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }
 
-.areas-rail-wrap.more-end::after {
-  inset-inline-end: 0;
-  background: linear-gradient(to left, var(--paper) 34%, var(--fade-out));
-  opacity: 1;
+@property --areas-fade-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }
 
-.areas-rail-wrap.more-start::before {
-  inset-inline-start: 0;
-  background: linear-gradient(to right, var(--paper) 34%, var(--fade-out));
-  opacity: 1;
+.areas-rail-mask {
+  --areas-fade-l: 0px;
+  --areas-fade-r: 0px;
+  flex: 1 1 auto;
+  min-width: 0;
+  transition: --areas-fade-l 0.2s ease, --areas-fade-r 0.2s ease;
+  -webkit-mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 0) 0, #000 var(--areas-fade-l),
+      #000 calc(100% - var(--areas-fade-r)), rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 0) 0, #000 var(--areas-fade-l),
+      #000 calc(100% - var(--areas-fade-r)), rgba(0, 0, 0, 0) 100%);
 }
 
-.areas-hint {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 0.84rem;
-  line-height: 1.6;
+[dir="rtl"] .areas-rail-wrap.more-start .areas-rail-mask {
+  --areas-fade-r: 44px;
+}
+
+[dir="rtl"] .areas-rail-wrap.more-end .areas-rail-mask {
+  --areas-fade-l: 44px;
+}
+
+[dir="ltr"] .areas-rail-wrap.more-start .areas-rail-mask {
+  --areas-fade-l: 44px;
+}
+
+[dir="ltr"] .areas-rail-wrap.more-end .areas-rail-mask {
+  --areas-fade-r: 44px;
+}
+
+/* Quiet arrows: a hairline ring and a gold chevron, no fill. They recede at
+   the end they cannot move toward. */
+.areas-arrow {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gold-ink);
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.areas-arrow svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.areas-arrow:hover {
+  color: var(--gold-deep);
+  border-color: var(--gold-soft);
+  background: rgba(184, 137, 46, 0.07);
+}
+
+.areas-arrow:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.areas-arrow[disabled] {
+  opacity: 0.26;
+  cursor: default;
+  border-color: var(--line);
+  color: var(--gold-ink);
+  background: transparent;
+}
+
+[dir="rtl"] .areas-arrow--prev svg,
+[dir="ltr"] .areas-arrow--next svg {
+  transform: scaleX(-1);
 }
 
 @media (max-width: 640px) {
+  .areas-rail-wrap {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .areas-rail-mask {
+    flex: 1 0 100%;
+    order: 1;
+  }
+  .areas-arrow {
+    order: 2;
+    width: 40px;
+    height: 40px;
+  }
+  .areas-arrow svg {
+    width: 19px;
+    height: 19px;
+  }
   .areas-rail {
     gap: 12px;
     padding-bottom: 10px;
@@ -3658,17 +3761,19 @@ dialog.modal {
   .areas-rail .area-card {
     flex-basis: clamp(264px, 82vw, 320px);
   }
-  .areas-rail-wrap::before,
-  .areas-rail-wrap::after {
-    width: 34px;
+  [dir="rtl"] .areas-rail-wrap.more-start .areas-rail-mask {
+    --areas-fade-r: 26px;
   }
-  .areas-hint {
-    font-size: 0.8rem;
+  [dir="rtl"] .areas-rail-wrap.more-end .areas-rail-mask {
+    --areas-fade-l: 26px;
+  }
+  [dir="ltr"] .areas-rail-wrap.more-start .areas-rail-mask {
+    --areas-fade-l: 26px;
+  }
+  [dir="ltr"] .areas-rail-wrap.more-end .areas-rail-mask {
+    --areas-fade-r: 26px;
   }
 }
-
-
-
 
 .select-wrap {
   position: relative;

@@ -222,8 +222,8 @@
               <div class="tech-head"><span class="tech-dots">● ● ●</span><b dir="ltr">AHKAM.APP</b></div>
               <div class="tech-search"><b>أحكام</b><span>البحث في الأحكام القضائية المصرية</span><div>⌕ &nbsp; الشرط الصريح الفاسخ</div><small>عرض توضيحي لتجربة البحث</small></div>
             </div>
-            <div class="tech-phone tech-phone-one"><img src="/assets/img/apps/meead/calculator.jpg" alt="شاشة حساب ميعاد" width="430" height="764" loading="lazy" decoding="async"></div>
-            <div class="tech-phone tech-phone-two"><img src="/assets/img/apps/agenda/home.jpg" alt="شاشة الجلسات اليومية" width="430" height="932" loading="lazy" decoding="async"></div>
+            <div class="tech-phone tech-phone-one"><img src="/assets/img/apps/meead/calculator.jpg" srcset="/assets/img/apps/meead/calculator-246.webp 246w" alt="شاشة حساب ميعاد" width="430" height="764" loading="lazy" decoding="async"></div>
+            <div class="tech-phone tech-phone-two"><img src="/assets/img/apps/agenda/home.jpg" srcset="/assets/img/apps/agenda/home-246.webp 246w" alt="شاشة الجلسات اليومية" width="430" height="932" loading="lazy" decoding="async"></div>
             <div class="tech-caption"><span>من تطوير المكتب</span><strong>أحكام · ميعاد · الجلسات</strong></div>
           </div>
         </div>
@@ -283,8 +283,13 @@
         <p class="areas-intro">استشارات وتمثيل قانوني للأفراد والشركات، وفقًا لطبيعة كل ملف ومستنداته.</p>
 
         <div class="areas-rail-wrap" id="areasWrap">
+          <button type="button" class="areas-arrow areas-arrow--prev" id="areasPrev"
+                  aria-label="المجال السابق" aria-controls="areasRail" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <div class="areas-rail-mask">
           <div class="areas-rail" id="areasRail" role="region" tabindex="0"
-               aria-label="مجالات الممارسة القانونية" aria-describedby="areasHint">
+               aria-label="مجالات الممارسة القانونية">
           <article class="s-card area-card" data-area="companies">
             <span class="s-num" aria-hidden="true">٠١</span>
             <span class="s-ico" aria-hidden="true">
@@ -423,7 +428,11 @@
             </button>
           </article>
           </div>
-          <p class="areas-hint" id="areasHint">اسحب السطر يمينًا ويسارًا، أو استخدم الأسهم، لعرض بقية المجالات.</p>
+          </div>
+          <button type="button" class="areas-arrow areas-arrow--next" id="areasNext"
+                  aria-label="المجال التالي" aria-controls="areasRail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
         </div>
 
       </div>
@@ -480,7 +489,7 @@
         <!-- HIGH-FIDELITY SMART LAWYER DASHBOARD MOCKUP -->
 <div class="smart-visual">
         <div class="smart-view-switch" role="group" aria-label="نوع المعاينة"><button type="button" class="smart-view active" data-smart-view="real" aria-pressed="true">لقطة فعلية</button><button type="button" class="smart-view" data-smart-view="demo" aria-pressed="false">تجربة تفاعلية</button></div>
-        <div id="smartReal" class="smart-real"><button type="button" class="smart-shot" data-evidence-title="Smart Lawyer | لوحة التحكم القانونية" data-evidence-source="لقطة فعلية من واجهة المنظومة"><img src="/profile/img/dash.jpg" alt="لوحة التحكم القانونية الفعلية: العقود والقضايا والتوقيعات والتنبيهات" width="1400" height="649" loading="lazy" decoding="async"><span class="smart-expand">تكبير اللقطة</span></button><div class="smart-real-caption"><span class="smart-real-dot"></span> لقطة فعلية من المنظومة — لوحة التحكم القانونية</div></div><div id="smartDemo" hidden>        <div class="dashboard" aria-label="معاينة تفاعلية لبرنامج Smart Lawyer — بيانات عينة">
+        <div id="smartReal" class="smart-real"><button type="button" class="smart-shot" data-evidence-title="Smart Lawyer | لوحة التحكم القانونية" data-evidence-source="لقطة فعلية من واجهة المنظومة"><img src="/profile/img/dash.jpg" srcset="/profile/img/dash-676.webp 676w, /profile/img/dash-1322.webp 1322w" sizes="(max-width: 700px) 338px, 661px" alt="لوحة التحكم القانونية الفعلية: العقود والقضايا والتوقيعات والتنبيهات" width="1400" height="649" loading="lazy" decoding="async"><span class="smart-expand">تكبير اللقطة</span></button><div class="smart-real-caption"><span class="smart-real-dot"></span> لقطة فعلية من المنظومة — لوحة التحكم القانونية</div></div><div id="smartDemo" hidden>        <div class="dashboard" aria-label="معاينة تفاعلية لبرنامج Smart Lawyer — بيانات عينة">
           <div class="dash-topbar">
             <div class="dash-topbar-right">
               <span class="dash-status"><i class="status-dot" aria-hidden="true"></i> نشط</span>
@@ -645,9 +654,9 @@
           <p>أقام البنك دعواه على كفيل متضامن بمقتضى اتفاق تسوية تضمن شرطًا صريحًا فاسخًا. وقد استندت صحيفة الدعوى إلى البند الخامس من الاتفاق؛ وتمحور الدفاع حول أثر التمسك به ومدى بقاء السند القانوني للمطالبة.</p>
 
 <div class="evidence-section"><div class="evidence-heading"><span>من أصل المستندات</span><small>مقتطفات موثقة</small></div><div class="evidence-grid"><button type="button" class="evidence-card" data-evidence-title="تمسك البنك بالبند الخامس" data-evidence-source="صحيفة الدعوى · ص ١" aria-label="تكبير: تمسك البنك بالبند الخامس">
-   <div class="evidence-thumb"><img src="/assets/img/case-evidence/claim-clause.jpg" alt="المقطع الذي استند فيه البنك إلى البند الخامس من اتفاق التسوية." loading="lazy" fetchpriority="low"><span class="evidence-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21M7 10h6M10 7v6"/></svg></span></div>
+   <div class="evidence-thumb"><img src="/assets/img/case-evidence/claim-clause.jpg" srcset="/assets/img/case-evidence/claim-clause-608.webp 608w, /assets/img/case-evidence/claim-clause-1066.webp 1066w" sizes="(max-width: 640px) 304px, 533px" alt="المقطع الذي استند فيه البنك إلى البند الخامس من اتفاق التسوية." loading="lazy" fetchpriority="low"><span class="evidence-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21M7 10h6M10 7v6"/></svg></span></div>
    <div class="evidence-info"><span>صحيفة الدعوى · ص ١</span><strong>تمسك البنك بالبند الخامس</strong><p>المقطع الذي استند فيه البنك إلى البند الخامس من اتفاق التسوية.</p><span class="evidence-link">عرض المقتطف بالحجم الكامل</span></div></button><button type="button" class="evidence-card" data-evidence-title="نص البند الخامس من اتفاق التسوية" data-evidence-source="اتفاق التسوية · ص ٥" aria-label="تكبير: نص البند الخامس من اتفاق التسوية">
-   <div class="evidence-thumb"><img src="/assets/img/case-evidence/settlement-clause.jpg" alt="النص المتعلق بأثر الإخلال بالتزامات السداد واعتبار الاتفاق لاغيًا." loading="lazy" fetchpriority="low"><span class="evidence-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21M7 10h6M10 7v6"/></svg></span></div>
+   <div class="evidence-thumb"><img src="/assets/img/case-evidence/settlement-clause.jpg" srcset="/assets/img/case-evidence/settlement-clause-684.webp 684w" alt="النص المتعلق بأثر الإخلال بالتزامات السداد واعتبار الاتفاق لاغيًا." loading="lazy" fetchpriority="low"><span class="evidence-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21M7 10h6M10 7v6"/></svg></span></div>
    <div class="evidence-info"><span>اتفاق التسوية · ص ٥</span><strong>نص البند الخامس من اتفاق التسوية</strong><p>النص المتعلق بأثر الإخلال بالتزامات السداد واعتبار الاتفاق لاغيًا.</p><span class="evidence-link">عرض المقتطف بالحجم الكامل</span></div></button></div></div><button class="btn btn-gold" data-case-next="defense">استعراض الدفاع</button></div><div class="case-page" data-case-page="defense" hidden>          <ol class="timeline">
             <li>
               <b>٠١</b>
@@ -678,18 +687,18 @@
               </div>
             </li>
           </ol><div class="evidence-section"><div class="evidence-heading"><span>الدفاع وتسبيب الحكم</span><small>المساران المدني والجنائي</small></div><div class="evidence-grid"><button type="button" class="evidence-card" data-evidence-title="تكييف المحكمة للشرط التعاقدي" data-evidence-source="أسباب الحكم · ص ٤" aria-label="تكبير: تكييف المحكمة للشرط التعاقدي">
-   <div class="evidence-thumb"><img src="/assets/img/case-evidence/court-reasons.jpg" alt="تكييف المحكمة للاتفاق باعتباره تفاسخًا بين الطرفين، والإشارة إلى المادة ١٥٨ من القانون المدني." loading="lazy" fetchpriority="low"><span class="evidence-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21M7 10h6M10 7v6"/></svg></span></div>
+   <div class="evidence-thumb"><img src="/assets/img/case-evidence/court-reasons.jpg" srcset="/assets/img/case-evidence/court-reasons-684.webp 684w" alt="تكييف المحكمة للاتفاق باعتباره تفاسخًا بين الطرفين، والإشارة إلى المادة ١٥٨ من القانون المدني." loading="lazy" fetchpriority="low"><span class="evidence-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21M7 10h6M10 7v6"/></svg></span></div>
    <div class="evidence-info"><span>أسباب الحكم · ص ٤</span><strong>تكييف المحكمة للشرط التعاقدي</strong><p>تكييف المحكمة للاتفاق باعتباره تفاسخًا بين الطرفين، والإشارة إلى المادة ١٥٨ من القانون المدني.</p><span class="evidence-link">عرض المقتطف بالحجم الكامل</span></div></button><button type="button" class="evidence-card" data-evidence-title="الدفع بشأن البيانات الإلزامية للشيك" data-evidence-source="مذكرة الدفاع في المسار الجنائي · ص ٩" aria-label="تكبير: الدفع بشأن البيانات الإلزامية للشيك">
-   <div class="evidence-thumb"><img src="/assets/img/case-evidence/memo-cheque.jpg" alt="مقتطف من مذكرة الدفاع بشأن المادة ٤٧٣ من قانون التجارة، في المسار الجنائي المتصل بالشيكات." loading="lazy" fetchpriority="low"><span class="evidence-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21M7 10h6M10 7v6"/></svg></span></div>
+   <div class="evidence-thumb"><img src="/assets/img/case-evidence/memo-cheque.jpg" srcset="/assets/img/case-evidence/memo-cheque-492.webp 492w" alt="مقتطف من مذكرة الدفاع بشأن المادة ٤٧٣ من قانون التجارة، في المسار الجنائي المتصل بالشيكات." loading="lazy" fetchpriority="low"><span class="evidence-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21M7 10h6M10 7v6"/></svg></span></div>
    <div class="evidence-info"><span>مذكرة الدفاع في المسار الجنائي · ص ٩</span><strong>الدفع بشأن البيانات الإلزامية للشيك</strong><p>مقتطف من مذكرة الدفاع بشأن المادة ٤٧٣ من قانون التجارة، في المسار الجنائي المتصل بالشيكات.</p><span class="evidence-link">عرض المقتطف بالحجم الكامل</span></div></button></div></div><button class="btn btn-gold" data-case-next="verdict">عرض منطوق الحكم</button></div><div class="case-page" data-case-page="verdict" hidden>
 
           <blockquote>
             «حكمت المحكمة: أولاً: في الدعوى الأصلية برفضها وألزمت المدعي بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة. ثانيًا: في الطلب العارض: بعدم قبول دعواه وألزمت المدعي فيه بالمصاريف ومبلغ مائة جنيه مقابل أتعاب المحاماة.»
             <cite>منطوق الحكم — <span class="num">٣</span> مارس <span class="num">٢٠١٣</span> · وبجلسة <span class="num">٦</span> يوليو <span class="num">٢٠١٣</span> حُكم بعدم قبول التماس البنك وتغريمه أربعمائة جنيه</cite>
           </blockquote><div class="evidence-section"><div class="evidence-heading"><span>منطوق الأحكام كما ورد بأوراقها</span><small>الدعوى الأصلية والالتماس</small></div><div class="evidence-grid"><button type="button" class="evidence-card" data-evidence-title="رفض الدعوى الأصلية" data-evidence-source="منطوق الحكم · ص ٥" aria-label="تكبير: رفض الدعوى الأصلية">
-   <div class="evidence-thumb"><img src="/assets/img/case-evidence/first-ruling.jpg" alt="مقتطف من منطوق الحكم في الدعوى الأصلية يتضمن رفضها وإلزام المدعي بالمصاريف." loading="lazy" fetchpriority="low"><span class="evidence-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21M7 10h6M10 7v6"/></svg></span></div>
+   <div class="evidence-thumb"><img src="/assets/img/case-evidence/first-ruling.jpg" srcset="/assets/img/case-evidence/first-ruling-608.webp 608w, /assets/img/case-evidence/first-ruling-1066.webp 1066w" sizes="(max-width: 640px) 304px, 533px" alt="مقتطف من منطوق الحكم في الدعوى الأصلية يتضمن رفضها وإلزام المدعي بالمصاريف." loading="lazy" fetchpriority="low"><span class="evidence-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21M7 10h6M10 7v6"/></svg></span></div>
    <div class="evidence-info"><span>منطوق الحكم · ص ٥</span><strong>رفض الدعوى الأصلية</strong><p>مقتطف من منطوق الحكم في الدعوى الأصلية يتضمن رفضها وإلزام المدعي بالمصاريف.</p><span class="evidence-link">عرض المقتطف بالحجم الكامل</span></div></button><button type="button" class="evidence-card" data-evidence-title="عدم قبول الالتماس" data-evidence-source="حكم الالتماس · ص ٤ (ص ٩ من الملف)" aria-label="تكبير: عدم قبول الالتماس">
-   <div class="evidence-thumb"><img src="/assets/img/case-evidence/reconsideration-ruling.jpg" alt="مقتطف من منطوق الحكم بعدم قبول الالتماس وتغريم الملتمس وإلزامه بالمصاريف." loading="lazy" fetchpriority="low"><span class="evidence-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21M7 10h6M10 7v6"/></svg></span></div>
+   <div class="evidence-thumb"><img src="/assets/img/case-evidence/reconsideration-ruling.jpg" srcset="/assets/img/case-evidence/reconsideration-ruling-608.webp 608w, /assets/img/case-evidence/reconsideration-ruling-1066.webp 1066w" sizes="(max-width: 640px) 304px, 533px" alt="مقتطف من منطوق الحكم بعدم قبول الالتماس وتغريم الملتمس وإلزامه بالمصاريف." loading="lazy" fetchpriority="low"><span class="evidence-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21M7 10h6M10 7v6"/></svg></span></div>
    <div class="evidence-info"><span>حكم الالتماس · ص ٤ (ص ٩ من الملف)</span><strong>عدم قبول الالتماس</strong><p>مقتطف من منطوق الحكم بعدم قبول الالتماس وتغريم الملتمس وإلزامه بالمصاريف.</p><span class="evidence-link">عرض المقتطف بالحجم الكامل</span></div></button></div></div><button class="btn btn-outline-wa" data-case-next="facts">العودة إلى الوقائع</button></div>
         </div>
       </div>
@@ -757,8 +766,8 @@
           <div class="feature-demo" aria-label="معاينة توضيحية للموسوعة وليست لقطة من الموقع"><div class="feature-browser"><div class="feature-browser-bar"><span>● ● ●</span><span dir="ltr">ahkam.app</span></div><div class="feature-search"><h4>أحكام</h4><div class="search-look">⌕ <span>الشرط الصريح الفاسخ</span></div><div class="search-row"><b>نتيجة بحث توضيحية</b><p>نص الحكم · بيانات الطعن · المبدأ القانوني</p></div><div class="search-row"><b>الرجوع إلى النص الأصلي</b><p>مراجعة بيانات الحكم وسياقه قبل الاستدلال به</p></div></div></div><small>تصور لطريقة عرض البحث · للتوضيح فقط</small></div>
         </div>
         <div class="product-gallery">
-          <article class="product-card"><div class="product-art art-meead"><div class="art-halo"></div><div class="product-phone phone-back"><img src="/assets/img/apps/meead/holidays.jpg" alt="العطلات الرسمية في ميعاد" width="430" height="764" loading="lazy" decoding="async"></div><div class="product-phone phone-front"><img src="/assets/img/apps/meead/result.jpg" alt="نتيجة حساب الميعاد" width="430" height="764" loading="lazy" decoding="async"></div><span class="art-label">المواعيد الإجرائية</span></div><div class="product-body"><div class="app-heading"><img src="/assets/img/apps/meead/icon.png" alt="" width="192" height="192" loading="lazy" decoding="async"><div><h3>ميعاد</h3><small>حساب المواعيد القانونية المصرية</small></div></div><p>حساب الميعاد ومراجعة السند القانوني وخطوات الحساب وأثر العطلات الرسمية.</p><ul class="specs"><li>الإصدار ١٫١٫٤</li><li>٤٫٥ ميجابايت</li><li>أندرويد ٧٫٠ وأحدث</li></ul><a class="btn btn-gold" href="/apps/meead">صفحة البرنامج والتحميل</a></div></article>
-          <article class="product-card"><div class="product-art art-agenda"><div class="art-halo"></div><div class="product-phone phone-back"><img src="/assets/img/apps/agenda/session.jpg" alt="بيانات الجلسة" width="430" height="932" loading="lazy" decoding="async"></div><div class="product-phone phone-front"><img src="/assets/img/apps/agenda/home.jpg" alt="الجلسات اليومية" width="430" height="932" loading="lazy" decoding="async"></div><span class="art-label">إدارة أعمال المحامي</span></div><div class="product-body"><div class="app-heading"><img src="/assets/img/apps/agenda/icon.png" alt="" width="192" height="192" loading="lazy" decoding="async"><div><h3>الجلسات</h3><small>أجندة المحامي اليومية</small></div></div><p>متابعة الجلسات والتوكيلات وأوراق المحضرين والأعمال الإدارية، واسترجاع بيانات الجلسات السابقة.</p><ul class="specs"><li>الإصدار ١٫٠٫٠</li><li>٦٦٫٨ ميجابايت</li><li>أندرويد ٧٫٠ وأحدث</li></ul><a class="btn btn-gold" href="/apps/agenda">صفحة البرنامج والتحميل</a></div></article>
+          <article class="product-card"><div class="product-art art-meead"><div class="art-halo"></div><div class="product-phone phone-back"><img src="/assets/img/apps/meead/holidays.jpg" srcset="/assets/img/apps/meead/holidays-280.webp 280w" alt="العطلات الرسمية في ميعاد" width="430" height="764" loading="lazy" decoding="async"></div><div class="product-phone phone-front"><img src="/assets/img/apps/meead/result.jpg" srcset="/assets/img/apps/meead/result-242.webp 242w" alt="نتيجة حساب الميعاد" width="430" height="764" loading="lazy" decoding="async"></div><span class="art-label">المواعيد الإجرائية</span></div><div class="product-body"><div class="app-heading"><img src="/assets/img/apps/meead/icon.png" srcset="/assets/img/apps/meead/icon-116.webp 116w" alt="" width="192" height="192" loading="lazy" decoding="async"><div><h3>ميعاد</h3><small>حساب المواعيد القانونية المصرية</small></div></div><p>حساب الميعاد ومراجعة السند القانوني وخطوات الحساب وأثر العطلات الرسمية.</p><ul class="specs"><li>الإصدار ١٫١٫٤</li><li>٤٫٥ ميجابايت</li><li>أندرويد ٧٫٠ وأحدث</li></ul><a class="btn btn-gold" href="/apps/meead">صفحة البرنامج والتحميل</a></div></article>
+          <article class="product-card"><div class="product-art art-agenda"><div class="art-halo"></div><div class="product-phone phone-back"><img src="/assets/img/apps/agenda/session.jpg" srcset="/assets/img/apps/agenda/session-294.webp 294w" alt="بيانات الجلسة" width="430" height="932" loading="lazy" decoding="async"></div><div class="product-phone phone-front"><img src="/assets/img/apps/agenda/home.jpg" srcset="/assets/img/apps/agenda/home-246.webp 246w" alt="الجلسات اليومية" width="430" height="932" loading="lazy" decoding="async"></div><span class="art-label">إدارة أعمال المحامي</span></div><div class="product-body"><div class="app-heading"><img src="/assets/img/apps/agenda/icon.png" srcset="/assets/img/apps/agenda/icon-116.webp 116w" alt="" width="192" height="192" loading="lazy" decoding="async"><div><h3>الجلسات</h3><small>أجندة المحامي اليومية</small></div></div><p>متابعة الجلسات والتوكيلات وأوراق المحضرين والأعمال الإدارية، واسترجاع بيانات الجلسات السابقة.</p><ul class="specs"><li>الإصدار ١٫٠٫٠</li><li>٦٦٫٨ ميجابايت</li><li>أندرويد ٧٫٠ وأحدث</li></ul><a class="btn btn-gold" href="/apps/agenda">صفحة البرنامج والتحميل</a></div></article>
         </div><div class="product-smart-link"><div><b dir="ltr">Smart Lawyer</b><span>إدارة الملفات والعقود والمواعيد القانونية للشركات</span></div><a href="#smart" class="btn btn-outline-wa">استعراض المنظومة</a></div>
         <p class="note reveal">التطبيقات تُحمَّل من صفحات الإصدار الرسمية على GitHub. تثبيت أي تطبيق من خارج المتجر يحتاج السماح به مرة واحدة من إعدادات أندرويد.</p>
       </div>
@@ -820,7 +829,7 @@
           <div class="cards cards-3 docs-grid">
             <article class="doc-card">
               <a class="doc-cover" href="https://drive.google.com/file/d/1rduSGQnWFD3lkJ84pBdIXgV95lUOEGDy/view" target="_blank" rel="noopener" aria-label="فتح ملف الميراث كسبب من أسباب كسب الملكية">
-                <img src="/assets/img/docs/mirath-cover.jpg" alt="غلاف إصدار الميراث كسبب من أسباب كسب الملكية" width="900" height="675" loading="lazy" decoding="async">
+                <img src="/assets/img/docs/mirath-cover.jpg" srcset="/assets/img/docs/mirath-cover-782.webp 782w" alt="غلاف إصدار الميراث كسبب من أسباب كسب الملكية" width="900" height="675" loading="lazy" decoding="async">
               </a>
               <div class="doc-body">
                 <small class="doc-src">المكتب الفني — محكمة النقض</small>
@@ -839,7 +848,7 @@
 
             <article class="doc-card">
               <a class="doc-cover" href="https://drive.google.com/file/d/1YlH58SPxcSwTLjY5MRshKLldedPLleKU/view" target="_blank" rel="noopener" aria-label="فتح ملف الاستعمال الضار للأماكن المؤجرة كسبب من أسباب الإخلاء">
-                <img src="/assets/img/docs/harmful-use-cover.jpg" alt="غلاف إصدار الاستعمال الضار للأماكن المؤجرة كسبب من أسباب الإخلاء" width="900" height="675" loading="lazy" decoding="async">
+                <img src="/assets/img/docs/harmful-use-cover.jpg" srcset="/assets/img/docs/harmful-use-cover-782.webp 782w" alt="غلاف إصدار الاستعمال الضار للأماكن المؤجرة كسبب من أسباب الإخلاء" width="900" height="675" loading="lazy" decoding="async">
               </a>
               <div class="doc-body">
                 <small class="doc-src">المجموعات المدنية — مايو ٢٠٢٤</small>
@@ -858,7 +867,7 @@
 
             <article class="doc-card">
               <a class="doc-cover" href="https://www.register.cc.gov.eg/storage/news/pdfs/news_6a477b344d4005.99208593.pdf" target="_blank" rel="noopener" aria-label="فتح ملف مدى جواز تطبيق الإعلان القضائي الرقمي">
-                <img src="/assets/img/docs/digital-notice-cover.jpg" alt="غلاف بحث مدى جواز تطبيق الإعلان القضائي الرقمي" width="900" height="675" loading="lazy" decoding="async">
+                <img src="/assets/img/docs/digital-notice-cover.jpg" srcset="/assets/img/docs/digital-notice-cover-782.webp 782w" alt="غلاف بحث مدى جواز تطبيق الإعلان القضائي الرقمي" width="900" height="675" loading="lazy" decoding="async">
               </a>
               <div class="doc-body">
                 <small class="doc-src">الأبحاث القانونية — المكتب الفني</small>

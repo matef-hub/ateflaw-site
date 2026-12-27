@@ -506,62 +506,104 @@ filters.forEach(f => {
   const wrap = document.getElementById('areasWrap');
   const rail = document.getElementById('areasRail');
   if (!wrap || !rail) return;
+  const prevBtn = document.getElementById('areasPrev');
+  const nextBtn = document.getElementById('areasNext');
 
   const rtl = getComputedStyle(rail).direction === 'rtl';
   const fwd = rtl ? -1 : 1;
   const cards = [...rail.querySelectorAll('.area-card')];
+  const EDGE = 4;
 
   const maxScroll = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
   const pos = () => Math.abs(rail.scrollLeft);
-  const atStart = () => pos() <= 2;
-  const atEnd = () => pos() >= maxScroll() - 2;
+  const atStart = () => pos() <= EDGE;
+  const atEnd = () => pos() >= maxScroll() - EDGE;
 
-  const edges = () => {
-    wrap.classList.toggle('more-start', !atStart());
-    wrap.classList.toggle('more-end', !atEnd());
-  };
-  rail.addEventListener('scroll', () => requestAnimationFrame(edges), { passive: true });
-  addEventListener('resize', edges);
-  setTimeout(edges, 300);
-  edges();
+  let queued = 0;
+  function syncEdges() {
+    queued = 0;
+    const start = atStart(), end = atEnd();
+    wrap.classList.toggle('more-start', !start);
+    wrap.classList.toggle('more-end', !end);
+    if (prevBtn) prevBtn.disabled = start;
+    if (nextBtn) nextBtn.disabled = end;
+  }
+  function queueEdges() {
+    if (!queued) queued = requestAnimationFrame(syncEdges);
+  }
 
+  rail.addEventListener('scroll', queueEdges, { passive: true });
+  addEventListener('resize', queueEdges);
+  syncEdges();
 
+  function snapPositions() {
+    const box = rail.getBoundingClientRect();
+    const max = maxScroll();
+    const list = [0];
+    cards.forEach(c => {
+      const r = c.getBoundingClientRect();
+      const delta = rtl ? box.right - r.right : r.left - box.left;
+      const p = Math.min(max, Math.max(0, pos() + delta));
+      if (!list.some(v => Math.abs(v - p) < 2)) list.push(p);
+    });
+    if (!list.some(v => Math.abs(v - max) < 2)) list.push(max);
+    return list.sort((a, b) => a - b);
+  }
+
+  function nearestSnap() {
+    const p = pos();
+    return snapPositions().reduce((best, v) => (Math.abs(v - p) < Math.abs(best - p) ? v : best), 0);
+  }
+
+  let animTarget = null, animTimer = 0;
+  function scrollToPos(target) {
+    animTarget = target;
+    clearTimeout(animTimer);
+    animTimer = setTimeout(() => { animTarget = null; }, 480);
+    rail.scrollTo({ left: fwd * target, behavior: reduceMotion ? 'auto' : 'smooth' });
+    syncEdges();
+  }
+
+  function step(dir) {
+    const list = snapPositions();
+    const from = animTarget === null ? pos() : animTarget;
+    const target = dir > 0
+      ? list.find(v => v > from + 2)
+      : [...list].reverse().find(v => v < from - 2);
+    scrollToPos(target === undefined ? (dir > 0 ? list[list.length - 1] : list[0]) : target);
+  }
+
+  const releaseAnim = () => { animTarget = null; clearTimeout(animTimer); };
+
+  if (prevBtn) prevBtn.addEventListener('click', () => step(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => step(1));
+
+  let freeTimer = 0;
   let down = false, startX = 0, startScroll = 0, moved = 0;
+
   rail.addEventListener('pointerdown', e => {
     if (e.pointerType === 'touch') return;
     down = true; moved = 0; startX = e.clientX; startScroll = rail.scrollLeft;
     rail.classList.add('dragging');
-    stopDrift();
+    clearTimeout(freeTimer);
+    releaseAnim();
   });
   rail.addEventListener('pointermove', e => {
     if (!down) return;
     const dx = e.clientX - startX;
     if (Math.abs(dx) > 3) moved = 1;
-    rail.scrollLeft = startScroll + (rtl ? 1 : -1) * dx;
+    rail.scrollLeft = startScroll + fwd * dx;
   });
-  const endDrag = () => {
+  function endDrag() {
     if (!down) return;
     down = false;
     rail.classList.remove('dragging');
-    snapToNearest();
-  };
+    scrollToPos(nearestSnap());
+  }
   rail.addEventListener('pointerup', endDrag);
   rail.addEventListener('pointercancel', endDrag);
   rail.addEventListener('pointerleave', endDrag);
-
   rail.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
-
-
-  let idleTimer = 0;
-  function freeScroll() {
-    rail.classList.add('free');
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => {
-      rail.classList.remove('free');
-      snapToNearest();
-    }, 180);
-  }
-
 
   rail.addEventListener('wheel', e => {
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
@@ -569,86 +611,22 @@ filters.forEach(f => {
     const forward = d > 0;
     if ((forward && atEnd()) || (!forward && atStart())) return;
     e.preventDefault();
-    freeScroll();
+    releaseAnim();
+    rail.classList.add('free');
     rail.scrollLeft += fwd * d * 2;
-    edges();
+    queueEdges();
+    clearTimeout(freeTimer);
+    freeTimer = setTimeout(() => {
+      rail.classList.remove('free');
+      scrollToPos(nearestSnap());
+    }, 180);
   }, { passive: false });
-
-
-  const EDGE = 0.18;
-  let driftDir = 0, driftSpeed = 0, driftRaf = 0;
-
-  function stopDrift() {
-    const wasDrifting = !!driftDir;
-    driftDir = 0; driftSpeed = 0;
-    if (driftRaf) { cancelAnimationFrame(driftRaf); driftRaf = 0; }
-    if (wasDrifting) freeScroll();
-  }
-
-  function step() {
-    driftRaf = 0;
-    if (!driftDir) return;
-    if (!rail.classList.contains('free')) { rail.classList.add('free'); }
-    if ((driftDir > 0 && atEnd()) || (driftDir < 0 && atStart())) { stopDrift(); return; }
-    rail.scrollLeft += fwd * driftDir * driftSpeed;
-    edges();
-    driftRaf = requestAnimationFrame(step);
-  }
-
-  function updateDrift(e) {
-    if (reduceMotion || down) { stopDrift(); return; }
-    const box = rail.getBoundingClientRect();
-    if (e.clientX < box.left || e.clientX > box.right ||
-        e.clientY < box.top || e.clientY > box.bottom) { stopDrift(); return; }
-    if (e.target.closest && e.target.closest('a, button, input, select, textarea')) { stopDrift(); return; }
-
-    const t = (e.clientX - box.left) / box.width;
-    const toStartEdge = rtl ? 1 - t : t;
-    const toEndEdge = rtl ? t : 1 - t;
-
-    if (toEndEdge < EDGE) {
-      driftDir = 1;
-      driftSpeed = 1.2 + 5.4 * (1 - toEndEdge / EDGE);
-    } else if (toStartEdge < EDGE) {
-      driftDir = -1;
-      driftSpeed = 1.2 + 5.4 * (1 - toStartEdge / EDGE);
-    } else {
-      stopDrift();
-      return;
-    }
-    if (!driftRaf) driftRaf = requestAnimationFrame(step);
-  }
-
-  rail.addEventListener('pointermove', updateDrift);
-  rail.addEventListener('pointerleave', stopDrift);
-  rail.addEventListener('pointerdown', stopDrift);
-  addEventListener('blur', stopDrift);
-  rail.addEventListener('touchstart', stopDrift, { passive: true });
-
-
-  const nearestIndex = () => {
-    let best = 0, bestD = Infinity;
-    const box = rail.getBoundingClientRect();
-    cards.forEach((c, i) => {
-      const r = c.getBoundingClientRect();
-      const d = rtl ? Math.abs(r.right - box.right) : Math.abs(r.left - box.left);
-      if (d < bestD) { bestD = d; best = i; }
-    });
-    return best;
-  };
-  const goTo = i => {
-    const c = cards[Math.max(0, Math.min(cards.length - 1, i))];
-    if (!c) return;
-    c.scrollIntoView({ block: 'nearest', inline: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
-  };
-  const snapToNearest = () => goTo(nearestIndex());
 
   rail.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      const step2 = e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : (rtl ? -1 : 1);
       e.preventDefault();
-      goTo(nearestIndex() + step2);
-    } else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
-    else if (e.key === 'End') { e.preventDefault(); goTo(cards.length - 1); }
+      step(e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : (rtl ? -1 : 1));
+    } else if (e.key === 'Home') { e.preventDefault(); scrollToPos(0); }
+    else if (e.key === 'End') { e.preventDefault(); scrollToPos(maxScroll()); }
   });
 })();
