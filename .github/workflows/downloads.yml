@@ -1,0 +1,36 @@
+name: Sync Android downloads
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/downloads.yml', '.github/scripts/**']
+permissions:
+  contents: write
+concurrency:
+  group: sync-downloads
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python .github/scripts/test_downloads.py
+      - run: python .github/scripts/downloads.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python tests/smoke.py
+      - name: Publish changed pages only
+        run: |
+          git add index.html apps/agenda.html apps/meead.html
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Sync published APK links and release details'
+            git push origin HEAD:main
+          fi
