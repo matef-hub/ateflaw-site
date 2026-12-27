@@ -168,6 +168,13 @@
   animation-delay: calc(var(--i, 0) * var(--al-cycle, 22s) / 5);
 }
 
+.al-4 .al-screen,
+.al-4 .al-cap span,
+.al-4 .al-dot i {
+  animation-name: alFlip4;
+  animation-delay: calc(var(--i, 0) * var(--al-cycle, 18s) / 4);
+}
+
 /* hold the cycle while the pointer rests on the phone */
 .al-stage:hover .al-screen,
 .al-stage:hover .al-cap span,
@@ -232,6 +239,14 @@
   1.9% { opacity: 1; transform: scale(1); }
   18.1% { opacity: 1; transform: scale(1); }
   20% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; }
+}
+
+@keyframes alFlip4 {
+  0% { opacity: 0; transform: scale(1.015); }
+  2.4% { opacity: 1; transform: scale(1); }
+  22.6% { opacity: 1; transform: scale(1); }
+  25% { opacity: 0; transform: scale(1); }
   100% { opacity: 0; }
 }
 
