@@ -413,15 +413,17 @@
 /* ---------- rotating facts panel (desktop) ---------- */
 .al-reel {
   display: none;
-  position: relative;
+}
+
+.al-reel-card {
+  display: grid;
 }
 
 .al-reel-item {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  gap: 11px;
   opacity: 0;
   animation-duration: var(--al-reel-cycle, 45s);
   animation-iteration-count: infinite;
@@ -438,9 +440,28 @@
   animation-delay: calc(var(--i, 0) * var(--al-reel-cycle, 50s) / 10);
 }
 
+.al-reel-num {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  color: var(--gold-deep);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.al-reel-body {
+  min-width: 0;
+}
+
 .al-reel-kicker {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 3px;
   font-size: 0.71rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -460,10 +481,9 @@
 }
 
 .al-reel-bar {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
+  position: relative;
   height: 2px;
+  margin-top: 9px;
   background: var(--gold-soft);
   border-radius: 2px;
   overflow: hidden;
@@ -579,7 +599,7 @@
 /* ---------- one-screen desktop: hero + phone + rotating facts, no scroll ---------- */
 @media (min-width: 1200px) and (min-height: 740px) {
   .app-page {
-    padding: 14px 0 22px;
+    padding: 12px 0 16px;
   }
   .app-crumb {
     margin-bottom: 8px;
@@ -682,14 +702,20 @@
   }
   .al-reel {
     display: block;
-    height: 138px;
     margin-top: 16px;
-    padding: 12px 15px 17px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-12);
-    box-shadow: var(--shadow-card-sm);
-    overflow: hidden;
+  }
+  .al-reel-card {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .al-reel-card::before {
+    content: "";
+    display: block;
+    grid-area: 1 / 1;
+    border-inline-start: 2px solid var(--gold-soft);
+    margin-inline-start: -14px;
   }
   .app-back {
     margin-top: 0;
@@ -766,13 +792,19 @@
     font-size: 0.73rem;
   }
   .al-reel {
-    height: 96px;
     margin-top: 11px;
-    padding: 9px 12px 14px;
+  }
+  .al-reel-card {
+    padding: 0;
   }
   .al-reel-kicker {
-    margin-bottom: 4px;
+    margin-bottom: 3px;
     font-size: 0.68rem;
+  }
+  .al-reel-num {
+    width: 21px;
+    height: 21px;
+    font-size: 0.64rem;
   }
   .al-reel-item p {
     font-size: 0.82rem;
