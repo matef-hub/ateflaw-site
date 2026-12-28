@@ -1,0 +1,459 @@
+.showcase {
+  margin: 0;
+  background: #faf7ef;
+  color: #202928;
+  font:
+    17px/1.7 "IBM Plex Sans Arabic",
+    Arial;
+  --base: #0b2033;
+  --glow: #305575;
+  --gold: #efcb88;
+}
+.showcase.agenda {
+  --base: #082d26;
+  --glow: #306858;
+}
+.showcase a,
+.showcase button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.showcase a:hover,
+.showcase button:hover {
+  filter: brightness(1.14);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.showcase .inner {
+  width: min(1130px, 90%);
+  margin: auto;
+}
+.showcase .action,
+.showcase .chip,
+.showcase .controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.showcase .band {
+  background:
+    radial-gradient(ellipse 45% 90% at 26% 49%, var(--glow), transparent),
+    var(--base);
+  color: #fffaf0;
+  overflow: hidden;
+}
+.showcase .stage {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  min-height: 630px;
+  padding-block: 38px;
+}
+.showcase .chip {
+  gap: 14px;
+  color: var(--gold);
+  font-weight: 600;
+}
+.showcase .chip img {
+  width: 52px;
+  border-radius: 14px;
+}
+.showcase h1,
+.showcase h2,
+.showcase p {
+  margin: 0;
+}
+.showcase h1 {
+  font: 700 clamp(62px, 6.7vw, 98px)/1.55 amiri;
+  margin: 17px 0 0;
+}
+.showcase h2 {
+  font: 700 clamp(23px, 2vw, 31px)/1.65 cairo;
+}
+.showcase .band h2 {
+  color: var(--gold);
+}
+.showcase .band p {
+  font-size: 20px;
+  color: #dee6e8;
+  max-width: 460px;
+  margin: 12px 0 30px;
+}
+.showcase .action {
+  gap: 14px;
+}
+.showcase .action > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #ffffff66;
+  border-radius: 11px;
+  padding: 13px 23px;
+  font-weight: 600;
+}
+.showcase .action a {
+  background: linear-gradient(115deg, #f6d99c, #e9ba69);
+  color: #14212b;
+  border-color: transparent;
+}
+.showcase svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.showcase .meta {
+  margin-top: 18px;
+  font-size: 15px;
+  color: #c3d1d5;
+}
+.showcase .gallery {
+  position: relative;
+  isolation: isolate;
+  direction: ltr;
+  display: grid;
+  justify-items: center;
+  transform: translateX(-4%);
+}
+.showcase .orbit {
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+  width: 104%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #ebcb893b;
+  box-shadow:
+    0 0 0 48px #ffffff03,
+    0 0 0 49px #efdbad0a,
+    0 0 0 108px #ffffff02,
+    0 0 0 109px #efdbad06;
+  z-index: -1;
+}
+.showcase .orbit:before {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    #edce945e 0deg 0.18deg,
+    transparent 0.18deg 3deg
+  );
+  mask: radial-gradient(closest-side, transparent 96%, black 96%);
+}
+.showcase .phones {
+  position: relative;
+  width: 100%;
+  height: 490px;
+}
+.showcase .phone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 226px;
+  border-radius: 34px;
+  background: #101313;
+  padding: 7px;
+  border: 2px solid #aea496;
+  box-shadow:
+    0 23px 36px #0006,
+    0 0 0 2px #111;
+  transform: translate(-50%, -50%);
+}
+.showcase .phone img {
+  width: 100%;
+  display: block;
+  border-radius: 25px;
+}
+.showcase .back {
+  transform: translate(-50%, -50%) translateX(-113px) rotate(-12deg) scale(0.87);
+  filter: brightness(0.84);
+}
+.showcase .right {
+  transform: translate(-50%, -50%) translateX(113px) rotate(12deg) scale(0.87);
+}
+.showcase .front {
+  cursor: zoom-in;
+}
+.showcase .controls {
+  margin-top: 20px;
+  direction: rtl;
+  font-size: 16px;
+  justify-content: center;
+}
+.showcase .controls button,
+.showcase dialog button {
+  border: 1px solid #ffffff60;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+.showcase .controls button:hover {
+  background: #ffffff20;
+}
+.showcase .controls span {
+  min-width: 150px;
+  text-align: center;
+}
+.showcase .controls b {
+  color: var(--gold);
+  margin-left: 10px;
+}
+.showcase section {
+  padding: 53px 0;
+}
+.showcase .row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 30px;
+  gap: 32px;
+}
+.showcase article {
+  border-top: 1px solid #d3c4a6;
+  padding-top: 22px;
+}
+.showcase article svg {
+  color: #98702a;
+  width: 27px;
+  height: 27px;
+}
+.showcase h3 {
+  margin: 7px 0;
+  font: 700 20px cairo;
+}
+.showcase article p,
+.showcase details p {
+  color: #535d5b;
+}
+.showcase .info {
+  border-top: 1px solid #dbd4c6;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 26px;
+}
+.showcase details {
+  border-bottom: 1px solid #dbd4c6;
+  padding: 14px 0;
+}
+.showcase summary {
+  cursor: pointer;
+  font-weight: bold;
+  list-style: none;
+}
+.showcase summary:after {
+  content: "+";
+  float: left;
+  color: #906720;
+}
+.showcase details[open] summary:after {
+  content: "−";
+}
+.showcase details p {
+  margin: 12px 0;
+}
+.showcase details a {
+  text-decoration: underline;
+}
+.showcase dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.showcase dialog::backdrop {
+  background: #051016ed;
+}
+.showcase dialog img {
+  display: block;
+  max-height: 85dvh;
+  max-width: 90vw;
+  border-radius: 16px;
+}
+.showcase dialog button {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  background: #182b38;
+  color: white;
+  font-size: 24px;
+}
+@media (max-width: 1000px) {
+  .showcase .gallery {
+    transform: scale(0.78);
+  }
+  .showcase .action > * {
+    padding: 12px;
+  }
+  .showcase .stage {
+    min-height: auto;
+  }
+  .showcase h1 {
+    font-size: 61px;
+  }
+}
+@media (max-width: 820px) {
+  .showcase .band {
+    background:
+      radial-gradient(ellipse 80% 45% at 50% 75%, var(--glow), transparent),
+      var(--base);
+  }
+  .showcase .stage {
+    display: block;
+    text-align: center;
+    padding: 32px 0 26px;
+  }
+  .showcase .chip,
+  .showcase .action {
+    justify-content: center;
+  }
+  .showcase .chip img {
+    width: 39px;
+  }
+  .showcase .chip {
+    font-size: 14px;
+  }
+  .showcase h1 {
+    font-size: 55px;
+    margin: 9px 0 0;
+  }
+  .showcase .band h2 {
+    font-size: 21px;
+  }
+  .showcase .band p {
+    font-size: 17px;
+    margin: 8px auto 20px;
+  }
+  .showcase .meta {
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .showcase .action {
+    font-size: 15px;
+    gap: 9px;
+  }
+  .showcase .gallery {
+    transform: none;
+    margin: 30px auto 0;
+    max-width: 450px;
+  }
+  .showcase .phones {
+    height: 365px;
+  }
+  .showcase .phone {
+    width: 164px;
+    padding: 5px;
+    border-radius: 25px;
+  }
+  .showcase .phone img {
+    border-radius: 18px;
+  }
+  .showcase .back {
+    transform: translate(-50%, -50%) translateX(max(-20vw, -96px))
+      rotate(-12deg) scale(0.83);
+  }
+  .showcase .right {
+    transform: translate(-50%, -50%) translateX(min(20vw, 96px)) rotate(12deg)
+      scale(0.83);
+  }
+  .showcase .orbit {
+    width: 112%;
+  }
+  .showcase .row,
+  .showcase .info {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .showcase section {
+    padding: 32px 0;
+  }
+  .showcase .controls {
+    margin-top: 11px;
+  }
+  .showcase .action > * {
+    gap: 6px;
+  }
+  .showcase article {
+    padding-top: 16px;
+  }
+}
+@media (max-width: 370px) {
+  .showcase .action > * {
+    padding: 10px 6px;
+  }
+  .showcase .band h2 {
+    font-size: 18px;
+  }
+  .showcase h1 {
+    font-size: 46px;
+  }
+}
+
+.showcase h1 {
+  color: inherit;
+}
+.showcase h2 {
+  text-align: inherit;
+}
+.showcase .related {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+  font-weight: 600;
+}
+.showcase .chip a:hover {
+  text-decoration: underline;
+}
+.showcase .phone {
+  overflow: hidden;
+}
+.showcase .phone img {
+  aspect-ratio: 430/932;
+  height: auto;
+}
+.showcase .caption {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.showcase .caption b {
+  margin: 0;
+}
+.showcase .version {
+  font-size: 15px;
+  color: var(--gold);
+  margin-top: 8px;
+}
+.showcase dialog {
+  margin: auto;
+}
+.showcase .band :focus-visible {
+  outline-color: #ffdf9b;
+}
+@media (min-width: 821px) and (max-width: 1080px) {
+  .showcase .gallery {
+    transform: scale(0.76);
+  }
+}
+.no-js .showcase .controls button,
+.no-js .showcase .action button {
+  display: none;
+}
+/* These headers already include the LinkedIn wordmark as link text. */
+.app-doc .in-btn::before {
+  content: none;
+}
