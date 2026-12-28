@@ -1,0 +1,323 @@
+#smart {
+  --sl-gold: #efcb88;
+  scroll-margin-top: calc(var(--header-h, 80px) + 16px);
+  background:
+    radial-gradient(ellipse 60% 115% at 23% 55%, #41426a, transparent), #171d34;
+  color: #fffaf0;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(24px, 3vw, 46px);
+  align-items: center;
+  padding: clamp(28px, 3.2vw, 46px);
+  border-radius: 24px;
+  box-shadow: 0 14px 28px -15px #1a242b55;
+}
+#smart [hidden] {
+  display: none;
+}
+#smart button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  min-height: 42px;
+}
+#smart :focus-visible {
+  outline: 3px solid #e8aa45;
+  outline-offset: 3px;
+}
+#smart .sl-tag {
+  color: var(--sl-gold);
+  font-weight: 600;
+  font-size: 17px;
+}
+#smart .sl-tag::before {
+  content: "";
+  display: inline-block;
+  width: 27px;
+  height: 1px;
+  vertical-align: middle;
+  background: currentColor;
+  margin-left: 9px;
+}
+#smart h3 {
+  font:
+    700 clamp(37px, 3.9vw, 58px)/1.18 Georgia,
+    serif;
+  text-align: right;
+  color: inherit;
+  margin: 16px 0;
+}
+#smart .sl-intro {
+  color: #e5e7f1;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.9;
+}
+#smart .sl-launch {
+  margin-top: 26px;
+  color: #14212b;
+  background: linear-gradient(115deg, #f6d99c, #e9ba69);
+  padding: 11px 21px;
+  border-radius: 11px;
+  font-weight: 600;
+  font-size: 17px;
+}
+#smart .sl-launch span {
+  margin-right: 16px;
+}
+#smart .sl-launch:hover {
+  background: #ffe1a9;
+}
+#smart .sl-picker {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  justify-content: center;
+}
+#smart .sl-picker button {
+  flex: auto;
+  color: #faf7ef;
+  border-radius: 10px;
+  border: 1px solid #ffffff42;
+  font-weight: 600;
+}
+#smart .sl-picker button:hover {
+  border-color: var(--sl-gold);
+}
+#smart .sl-picker [aria-pressed="true"] {
+  background: #fff4dc;
+  color: #161b32;
+}
+#smart figure a {
+  display: block;
+  padding: 7px;
+  background: #111427;
+  border: 1px solid #aba9be;
+  border-radius: 16px;
+  position: relative;
+  cursor: zoom-in;
+  box-shadow: 0 15px 25px #090b202b;
+}
+#smart figure a::after {
+  content: "⤢";
+  position: absolute;
+  left: 13px;
+  bottom: 13px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #171d34eb;
+  color: white;
+  font: 24px Arial;
+}
+#smart figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.157;
+  object-fit: contain;
+  border-radius: 9px;
+  background: #f7f7fa;
+}
+#smart figcaption {
+  color: #eeeefa;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 5.4em;
+  margin-top: 14px;
+}
+#smart figcaption b {
+  display: block;
+  color: var(--sl-gold);
+  margin-bottom: 3px;
+}
+#smart dialog {
+  color: #192139;
+  border: 0;
+  border-radius: 18px;
+  background: #faf9f6;
+  padding: 0;
+  width: min(670px, 94vw);
+  max-width: 96vw;
+  max-height: 90dvh;
+  margin: auto;
+  overscroll-behavior: contain;
+}
+#smart dialog::backdrop {
+  background: #050c1bda;
+}
+#smart .sl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #191f39;
+  color: white;
+  padding: 14px 22px;
+}
+#smart .sl-bar button {
+  white-space: nowrap;
+  color: var(--sl-gold);
+}
+#smart .sl-bar small {
+  color: var(--sl-gold);
+}
+#smart .sl-bar h4 {
+  font-size: 21px;
+  margin: 0;
+}
+#smart .sl-lightbox {
+  width: min(1440px, 96vw);
+}
+#smart .sl-pan {
+  overflow: auto;
+  max-height: 73dvh;
+}
+#smart .sl-pan img {
+  width: 100%;
+  max-width: none;
+  min-width: 1024px;
+  display: block;
+}
+#smart .sl-body {
+  padding: 22px;
+}
+#smart .sl-body select {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid #b1b4c6;
+  color: inherit;
+  background: white;
+  border-radius: 9px;
+  margin-right: 12px;
+}
+#smart .sl-hint {
+  color: #555c6c;
+  margin: 15px 0 10px;
+}
+#smart .sl-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#smart .sl-list button {
+  padding: 7px;
+  border: 1px solid #c2c6d6;
+  border-radius: 9px;
+}
+#smart .sl-list [aria-pressed="true"] {
+  border-color: #424770;
+  background: #e5e8f6;
+  font-weight: 600;
+}
+#smart .sl-record {
+  background: white;
+  border: 1px solid #dddde5;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 14px 0;
+}
+#smart .sl-record h5 {
+  font-size: 18px;
+  margin: 0;
+}
+#smart dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 36px;
+  margin: 15px 0;
+}
+#smart dt {
+  color: #555c6c;
+  font-size: 14px;
+}
+#smart dd {
+  margin: 0;
+  font-weight: 600;
+  direction: ltr;
+  text-align: right;
+}
+#smart .sl-sign {
+  background: #212b4b;
+  color: white;
+  border-radius: 10px;
+  padding: 8px 16px;
+}
+#smart .sl-tally {
+  color: #175849;
+  background: #def2e9;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+#smart .sl-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+#smart .sl-reset {
+  color: #735017;
+  text-decoration: underline;
+}
+@media (max-width: 990px) {
+  #smart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #smart .sl-launch {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 580px) {
+  #smart {
+    padding: 23px 15px;
+    border-radius: 18px;
+    gap: 22px;
+  }
+  #smart .sl-tag {
+    font-size: 15px;
+  }
+  #smart .sl-tag::before {
+    width: 16px;
+  }
+  #smart h3 {
+    font-size: clamp(31px, 9.3vw, 42px);
+    margin: 10px 0;
+  }
+  #smart .sl-intro {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  #smart .sl-picker button {
+    font-size: 14px;
+  }
+  #smart .sl-launch {
+    width: 100%;
+  }
+  #smart figcaption {
+    font-size: 15px;
+    min-height: 7.1em;
+  }
+  #smart .sl-bar,
+  #smart .sl-body,
+  #smart .sl-record {
+    padding: 13px;
+  }
+  #smart .sl-list {
+    grid-template-columns: 1fr;
+  }
+  #smart .sl-bar h4 {
+    font-size: 17px;
+  }
+  #smart .sl-end {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  #smart dl {
+    gap: 10px 18px;
+  }
+}
