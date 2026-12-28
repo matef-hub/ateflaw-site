@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css?v=4">
   <link rel="stylesheet" href="/assets/css/release.css?v=4">
+  <link rel="stylesheet" href="/assets/css/app-catalog.css?v=2">
   
 <noscript><style>@media(max-width:960px){.site-menu{display:flex!important;position:static!important;flex-wrap:wrap!important;gap:8px!important}.site-nav{display:flex!important}.header-in{flex-wrap:wrap!important}.burger{display:none!important}}[data-book]{display:none!important}</style></noscript>
 <link rel="canonical" href="https://ateflaw.com/">
@@ -97,7 +98,7 @@
       <nav class="site-nav" aria-label="التنقل الرئيسي">
         <ul id="site-menu" class="site-menu">
           <li><a href="#home" class="active" aria-current="page">الرئيسية</a></li>
-          <li><a href="#apps">التقنية القانونية</a></li>
+          <li><a href="#apps">برامج المحامين</a></li>
           <li><a href="#services">الخدمات</a></li>
           <li><a href="#work">سوابق ونتائج</a></li>
           <li><a href="#about">عن المكتب</a></li>
@@ -756,20 +757,53 @@
     </section>
 
     <!-- LEGAL SOFTWARE FOR LAWYERS -->
-    <section class="section section-alt" id="apps">
+    <section class="section section-alt" id="apps" aria-labelledby="apps-heading">
       <div class="wrap">
-        <p class="kicker-lined"><span>التقنية القانونية · من تطوير المكتب</span></p>
-        <h2>برمجيات <span class="gold-text">من واقع الممارسة</span></h2>
-        <p class="lead">أدوات للبحث القضائي وحساب المواعيد ومتابعة أعمال المحامين وإدارة الملفات القانونية.</p>
+        <div class="catalog-title">
+          <p class="kicker-lined"><span>التقنية القانونية · من تطوير المكتب</span></p>
+          <h2 id="apps-heading">برامج المحامين</h2>
+          <p>تطبيقات أندرويد لحساب المواعيد ومتابعة الجلسات. بتشتغل من غير إنترنت وبياناتك بتفضل على موبايلك.</p>
+        </div>
+        <div class="catalog-grid">
+          <article class="product product-meead">
+            <div class="product-copy">
+              <img loading="lazy" decoding="async" class="product-icon" src="/assets/img/apps/meead/icon.png" width="56" height="56" alt="">
+              <h3>ميعاد</h3>
+              <p class="product-topic">حساب المواعيد القانونية</p>
+              <p class="product-description">احسب آخر يوم للطعن أو الاستئناف، وراجع أثر العطلات والسند القانوني خطوة بخطوة.</p>
+              <a href="/apps/meead" aria-label="التفاصيل والتحميل لتطبيق ميعاد">
+                التفاصيل والتحميل
+                <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+              </a>
+              <p class="product-release">الإصدار <bdi data-apk="meead-version">١٫١٫٦</bdi> &nbsp; · &nbsp; <bdi data-apk="meead-size">٤٫٤٨</bdi> ميجابايت</p>
+            </div>
+            <div class="catalog-screen">
+              <img loading="lazy" decoding="async" src="/assets/img/apps/meead/result.jpg" width="430" height="932" alt="نتيجة حساب ميعاد الاستئناف">
+            </div>
+          </article>
+          <article class="product product-agenda">
+            <div class="product-copy">
+              <img loading="lazy" decoding="async" class="product-icon" src="/assets/img/apps/agenda/icon.png" width="56" height="56" alt="">
+              <h3>الأجندة القضائية</h3>
+              <p class="product-topic">تنظيم الجلسات وأعمال المكتب</p>
+              <p class="product-description">راجع جلسات النهارده وبكرة، وتابع التوكيلات وأوراق المحضرين والأعمال الإدارية.</p>
+              <a href="/apps/agenda" aria-label="التفاصيل والتحميل لتطبيق الأجندة القضائية">
+                التفاصيل والتحميل
+                <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+              </a>
+              <p class="product-release">الإصدار <bdi data-apk="agenda-version">١٫٣٫٠</bdi> &nbsp; · &nbsp; <bdi data-apk="agenda-size">٦٧٫١</bdi> ميجابايت</p>
+            </div>
+            <div class="catalog-screen">
+              <img loading="lazy" decoding="async" src="/assets/img/apps/agenda/home.jpg" width="430" height="932" alt="جدول الجلسات اليومية">
+            </div>
+          </article>
+        </div>
+        <a class="catalog-link" href="/apps/">كل تطبيقات أندرويد وطريقة التثبيت <span aria-hidden="true">←</span></a>
         <div class="product-feature">
           <div class="feature-copy"><span class="feature-label">الموسوعة القضائية المصرية</span><h3>أحكام <small dir="ltr">AHKAM.APP</small></h3><p>منصة للبحث في الأحكام والمبادئ القانونية المصرية، مع الرجوع إلى النصوص القضائية الأصلية عند توافرها.</p><div class="feature-actions"><a href="https://ahkam.app/" target="_blank" rel="noopener" class="btn btn-gold">زيارة الموسوعة</a><span>بحث قضائي باللغة العربية</span></div></div>
           <div class="feature-demo" aria-label="معاينة توضيحية للموسوعة وليست لقطة من الموقع"><div class="feature-browser"><div class="feature-browser-bar"><span>● ● ●</span><span dir="ltr">ahkam.app</span></div><div class="feature-search"><h4>أحكام</h4><div class="search-look">⌕ <span>الشرط الصريح الفاسخ</span></div><div class="search-row"><b>نتيجة بحث توضيحية</b><p>نص الحكم · بيانات الطعن · المبدأ القانوني</p></div><div class="search-row"><b>الرجوع إلى النص الأصلي</b><p>مراجعة بيانات الحكم وسياقه قبل الاستدلال به</p></div></div></div><small>تصور لطريقة عرض البحث · للتوضيح فقط</small></div>
         </div>
-        <div class="product-gallery">
-          <article class="product-card"><div class="product-art art-meead"><div class="art-halo"></div><div class="product-phone phone-back"><img src="/assets/img/apps/meead/holidays.jpg" srcset="/assets/img/apps/meead/holidays-280.webp 280w" alt="العطلات الرسمية في ميعاد" width="430" height="764" loading="lazy" decoding="async"></div><div class="product-phone phone-front"><img src="/assets/img/apps/meead/result.jpg" srcset="/assets/img/apps/meead/result-242.webp 242w" alt="نتيجة حساب الميعاد" width="430" height="764" loading="lazy" decoding="async"></div><span class="art-label">المواعيد الإجرائية</span></div><div class="product-body"><div class="app-heading"><img src="/assets/img/apps/meead/icon.png" srcset="/assets/img/apps/meead/icon-116.webp 116w" alt="" width="192" height="192" loading="lazy" decoding="async"><div><h3>ميعاد</h3><small>حساب المواعيد القانونية المصرية</small></div></div><p>حساب الميعاد ومراجعة السند القانوني وخطوات الحساب وأثر العطلات الرسمية.</p><a class="btn btn-gold" href="/apps/meead">صفحة البرنامج والتحميل</a></div></article>
-          <article class="product-card"><div class="product-art art-agenda"><div class="art-halo"></div><div class="product-phone phone-back"><img src="/assets/img/apps/agenda/poa.jpg" srcset="/assets/img/apps/agenda/poa-294.webp 294w" alt="التوكيلات" width="430" height="932" loading="lazy" decoding="async"></div><div class="product-phone phone-front"><img src="/assets/img/apps/agenda/home.jpg" srcset="/assets/img/apps/agenda/home-246.webp 246w" alt="الجلسات اليومية" width="430" height="932" loading="lazy" decoding="async"></div><span class="art-label">إدارة أعمال المحامي</span></div><div class="product-body"><div class="app-heading"><img src="/assets/img/apps/agenda/icon.png" srcset="/assets/img/apps/agenda/icon-116.webp 116w" alt="" width="192" height="192" loading="lazy" decoding="async"><div><h3>الأجندة القضائية</h3><small>أجندة المحامي اليومية</small></div></div><p>متابعة الجلسات والتوكيلات وأوراق المحضرين والأعمال الإدارية، واسترجاع بيانات الجلسات السابقة.</p><a class="btn btn-gold" href="/apps/agenda">صفحة البرنامج والتحميل</a></div></article>
-        </div><div class="product-smart-link"><div><b dir="ltr">Smart Lawyer</b><span>إدارة الملفات والعقود والمواعيد القانونية للشركات</span></div><a href="#smart" class="btn btn-outline-wa">استعراض المنظومة</a></div>
-        <p class="note reveal">التطبيقات تُحمَّل من صفحات الإصدار الرسمية على GitHub. تثبيت أي تطبيق من خارج المتجر يحتاج السماح به مرة واحدة من إعدادات أندرويد.</p>
+        <div class="product-smart-link"><div><b dir="ltr">Smart Lawyer</b><span>إدارة الملفات والعقود والمواعيد القانونية للشركات</span></div><a href="#smart" class="btn btn-outline-wa">استعراض المنظومة</a></div>
       </div>
     </section>
 
