@@ -20,7 +20,7 @@
     const values = {
       version: ar(version), size: ar(mb.toFixed(mb < 10 ? 2 : 1)),
       date: ar(part('day')) + ' ' + months[part('month') - 1] + ' ' + ar(part('year')),
-      download: base + 'download/' + tag + '/' + name,
+      download: '/dl/' + app,
       release: base + 'tag/' + tag, sha256: (digest || '').slice(7)
     };
     for (const [key, value] of Object.entries(values)) {

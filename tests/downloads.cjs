@@ -30,7 +30,7 @@ async function run(offline, invalid) {
     assert.equal(nodes[app+'-version'].textContent,'٢٫٣٫٤');
     assert.equal(nodes[app+'-size'].textContent,'٤٫٥٠');
     assert.equal(nodes[app+'-date'].textContent,'٢٨ ديسمبر ٢٠٢٦');
-    assert.ok(nodes[app+'-download'].href.endsWith('/download/v2.3.4/'+app+'-2.3.4.apk'));
+    assert.equal(nodes[app+'-download'].href,'/dl/'+app,'the download link must stay on the counted path');
     assert.equal(document.documentElement.dataset[app+'Release'],offline||invalid?undefined:'v2.3.4');
   }
 }
