@@ -1,0 +1,34 @@
+# Canonical URL forms for ateflaw.com.
+# Every page has one canonical address; these rules send the duplicate forms to it
+# with a 301 so Google consolidates them instead of indexing them separately.
+# Canonical pages: /  /profile/  /apps/  /apps/meead  /apps/agenda  /privacy/  /article/<slug>/
+
+/index.html / 301
+/index / 301
+
+/profile /profile/ 301
+/profile/index.html /profile/ 301
+
+/apps /apps/ 301
+/apps/index.html /apps/ 301
+
+/apps/meead.html /apps/meead 301
+/apps/meead/ /apps/meead 301
+/apps/meead/index.html /apps/meead 301
+
+/apps/agenda.html /apps/agenda 301
+/apps/agenda/ /apps/agenda 301
+/apps/agenda/index.html /apps/agenda 301
+
+/privacy /privacy/ 301
+/privacy/index.html /privacy/ 301
+
+/article /#articles 301
+/article/ /#articles 301
+
+/article/filing-a-case /article/filing-a-case/ 301
+/article/filing-a-case/index.html /article/filing-a-case/ 301
+/article/judgment-vs-appeal /article/judgment-vs-appeal/ 301
+/article/judgment-vs-appeal/index.html /article/judgment-vs-appeal/ 301
+/article/labor-contracts /article/labor-contracts/ 301
+/article/labor-contracts/index.html /article/labor-contracts/ 301
