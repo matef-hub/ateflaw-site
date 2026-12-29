@@ -5,6 +5,7 @@
 README.md
 *.md
 wrangler.toml
+worker.js
 cv-src/
 tests/
 .gitignore
