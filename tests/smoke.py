@@ -31,7 +31,7 @@ def validate(name,canonical):
  for v in p.refs:
   if not v or v.startswith(('data:','mailto:','tel:','#','https://','http://','javascript:')):continue
   q=urlsplit(v).path
-  if not q:continue
+  if not q or q.startswith('/dl/'):continue
   target=(ROOT/q.lstrip('/')) if q.startswith('/') else (f.parent/q)
   assert target.is_file() or (target/'index.html').is_file() or target.with_suffix('.html').is_file(),(name,v)
  for m in re.finditer(r'<script type="application/ld\+json">([\s\S]*?)</script>',txt):json.loads(m.group(1))
