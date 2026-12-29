@@ -1,7 +1,13 @@
 name = "spring-sunset-9019"
+main = "worker.js"
 compatibility_date = "2026-12-01"
 
 [assets]
 directory = "."
-
+binding = "ASSETS"
 not_found_handling = "404-page"
+run_worker_first = ["/dl/*"]
+
+[[kv_namespaces]]
+binding = "DL"
+id = "35fe55dd8a604b0e9f382a0ce394a822"
