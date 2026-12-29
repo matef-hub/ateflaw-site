@@ -33,7 +33,7 @@ def details(app, release):
     date = f'{arabic(stamp.day)} {MONTHS[stamp.month - 1]} {arabic(stamp.year)}'
     size = asset['size'] / 1048576
     data = dict(version=arabic(version), size=arabic(f'{size:.2f}' if size < 10 else f'{size:.1f}'),
-                date=date, download=url, release=f'{base}/tag/{tag}')
+                date=date, download=f'/dl/{app}', release=f'{base}/tag/{tag}')
     if app == 'agenda':
         digest = asset.get('digest') or ''
         if not re.fullmatch('sha256:[0-9a-f]{64}', digest):
