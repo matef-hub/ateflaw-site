@@ -46,6 +46,22 @@ def validate(name,canonical):
   assert 'data-ar="محمد عاطف" data-en="Mohamed Atef">محمد عاطف' in txt
   assert not re.search(r'<(?:h[1-6]|p|a|span|li|b|strong)[^>]*data-ar="[^"]+"[^>]*>\s*</(?:h[1-6]|p|a|span|li|b|strong)>',txt),'empty Arabic fallback'
 for f,path in EXPECTED.items():validate(f,path)
+# Every article uses the same card, image, date, and reading-page template.
+home=(ROOT/'index.html').read_text()
+for filename,url in EXPECTED.items():
+ if not url.startswith('/article/'):continue
+ text=(ROOT/filename).read_text()
+ card=re.search(r'<a class="s-card article-card article-featured reveal" href="'+re.escape(url)+r'"[^>]*>(.*?)</a>',home,re.S)
+ assert card,(filename,'missing shared article card')
+ card_image=re.search(r'<img[^>]+src="([^"]+)"',card[1])
+ card_date=re.search(r'<time[^>]+datetime="([^"]+)"',card[1])
+ hero_image=re.search(r'<figure class="article-cover">\s*<img[^>]+src="([^"]+)"',text)
+ hero_date=re.search(r'<p class="express-date"><time[^>]+datetime="([^"]+)"',text)
+ assert card_image and hero_image and card_image[1]==hero_image[1],(filename,'inconsistent cover')
+ assert card_date and hero_date and card_date[1]==hero_date[1],(filename,'inconsistent date')
+ assert 'class="article-page express-article"' in text and 'class="express-hero"' in text
+ schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])
+ assert schema['datePublished']==hero_date[1] and schema['image'].startswith(BASE+'/assets/img/articles/'),filename
 urls=[n.text for n in ET.parse(ROOT/'sitemap.xml').getroot().findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 assert set(urls)=={BASE+p for p in EXPECTED.values()} and len(urls)==len(EXPECTED)
 assert 'Sitemap: '+BASE+'/sitemap.xml' in (ROOT/'robots.txt').read_text()
