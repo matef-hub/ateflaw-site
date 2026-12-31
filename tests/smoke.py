@@ -63,10 +63,11 @@ for filename,url in EXPECTED.items():
  schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])
  assert schema['datePublished']==hero_date[1] and schema['image'].startswith(BASE+'/assets/img/articles/'),filename
  assert len(re.findall(r'class="insight-card ',text))==3,(filename,'overview tiles')
+ assert 'data-presentation="immersive"' in text and 'class="reading-layout"' in text and 'class="reading-meter"' in text,(filename,'immersive presentation')
  chapters=set(re.findall(r'\bid="(part-\d+)"',text)); jumps=re.findall(r'\bhref="#(part-\d+)"',text)
  assert len(chapters)>=5 and set(jumps)==chapters and all(t in chapters for t in jumps),(filename,'chapter links')
  assert 'aria-label="LinkedIn">in</a>' not in text,(filename,'duplicate LinkedIn text')
- assert re.search(r'/assets/js/article-editorial.js\?v=[12]',text),(filename,'missing progressive enhancement')
+ assert re.search(r'/assets/js/article-editorial.js\?v=3',text),(filename,'missing progressive enhancement')
  class Visible(HTMLParser):
   def __init__(self):super().__init__();self.ignore=0;self.digits=[]
   def handle_starttag(self,t,a):
