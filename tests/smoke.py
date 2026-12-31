@@ -67,6 +67,18 @@ for filename,url in EXPECTED.items():
  assert len(chapters)>=5 and set(jumps)==chapters and all(t in chapters for t in jumps),(filename,'chapter links')
  assert 'aria-label="LinkedIn">in</a>' not in text,(filename,'duplicate LinkedIn text')
  assert '/assets/js/article-editorial.js?v=1' in text,(filename,'missing progressive enhancement')
+ class Visible(HTMLParser):
+  def __init__(self):super().__init__();self.ignore=0;self.digits=[]
+  def handle_starttag(self,t,a):
+   if t in ('head','script','style'):self.ignore+=1
+  def handle_endtag(self,t):
+   if t in ('head','script','style'):self.ignore-=1
+  def handle_data(self,d):
+   if not self.ignore and re.search(r'[0-9]',d):self.digits.append(d)
+ v=Visible();v.feed(text);assert not v.digits,(filename,'Western display digits',v.digits)
+ assert len(re.findall(r'data-number="[٠-٩]+"',text))==len(chapters),(filename,'chapter numeral badges')
+ for attr in re.findall(r'data-index="([^"]+)"',text):assert re.fullmatch(r'[٠-٩]+',attr),(filename,'list numeral badges')
+
 urls=[n.text for n in ET.parse(ROOT/'sitemap.xml').getroot().findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 assert set(urls)=={BASE+p for p in EXPECTED.values()} and len(urls)==len(EXPECTED)
 assert 'Sitemap: '+BASE+'/sitemap.xml' in (ROOT/'robots.txt').read_text()

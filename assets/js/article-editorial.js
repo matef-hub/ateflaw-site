@@ -24,7 +24,7 @@
     if (indicator && body) {
       const rect = body.getBoundingClientRect();
       const read = Math.max(0, Math.min(100, Math.round((threshold - rect.top) / Math.max(1,rect.height) * 100)));
-      indicator.textContent = new Intl.NumberFormat('ar-EG').format(read) + '٪ قراءة';
+      indicator.textContent = String(read).replace(/[0-9]/g, digit => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]) + '٪ قراءة';
     }
     let active = chapters[0];
     for (const section of chapters) {

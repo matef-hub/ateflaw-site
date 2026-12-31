@@ -120,7 +120,7 @@
 .express-article .article-body { max-width:58rem; counter-reset:chapter; }
 .article-chapter { counter-increment:chapter; position:relative; min-width:0; margin:0 0 20px; padding:clamp(17px,3.3vw,32px); background:linear-gradient(130deg,#fffdf8 40%,var(--tint)); border:1px solid var(--edge); border-inline-start:5px solid var(--accent); border-radius:18px; box-shadow:0 5px 20px rgba(58,38,15,.055); scroll-margin-top:95px; overflow-wrap:anywhere; }
 .article-chapter h2 { display:flex; align-items:flex-start; gap:12px; color:var(--accent); margin:0 0 16px; padding-bottom:13px; border-bottom:1px solid var(--edge); }
-.article-chapter h2::before { content:counter(chapter,decimal-leading-zero); display:grid; place-items:center; font-size:.86rem; line-height:1; flex:0 0 2.3rem; block-size:2.3rem; color:#fff; background:var(--accent); border-radius:11px; margin-top:2px; }
+.article-chapter h2::before { content:attr(data-number); display:grid; place-items:center; font-size:.86rem; line-height:1; flex:0 0 2.3rem; block-size:2.3rem; color:#fff; background:var(--accent); border-radius:11px; margin-top:2px; }
 .article-chapter p { line-height:2.05; }
 .article-chapter:target { outline:3px solid var(--edge); outline-offset:3px; animation:chapter-highlight .8s ease-out; }
 @keyframes chapter-highlight { 0% { box-shadow:0 0 0 10px var(--tint); } 100% { box-shadow:0 0 0 0 transparent; } }
@@ -130,7 +130,7 @@
 .article-chapter .source-cite cite { color:var(--accent); }
 .article-chapter ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; list-style:none; padding:0; margin:14px 0 0; counter-reset:point; }
 .article-chapter ul li { counter-increment:point; min-width:0; background:#fffdf7; border:1px solid var(--edge); border-radius:11px; padding:12px; margin:0; font-size:.95rem; }
-.article-chapter ul li::before { content:counter(point,decimal-leading-zero); display:block; color:var(--accent); font-weight:900; font-family:"Cairo","Cairo fallback",sans-serif; font-size:1rem; line-height:1.4; margin-bottom:4px; }
+.article-chapter ul li::before { content:attr(data-index); display:block; color:var(--accent); font-weight:900; font-family:"Cairo","Cairo fallback",sans-serif; font-size:1rem; line-height:1.4; margin-bottom:4px; }
 .article-chapter.conclusion { background:linear-gradient(135deg,#3b291b,#5c432b); border-color:#977442; color:#fff7e7; }
 .article-chapter.conclusion h2 { color:#f3d697; border-color:#977442; }
 .article-chapter.conclusion h2::before { background:#f3d697; color:#3b291b; }
