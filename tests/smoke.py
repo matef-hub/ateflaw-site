@@ -62,6 +62,11 @@ for filename,url in EXPECTED.items():
  assert 'class="article-page express-article"' in text and 'class="express-hero"' in text
  schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])
  assert schema['datePublished']==hero_date[1] and schema['image'].startswith(BASE+'/assets/img/articles/'),filename
+ assert len(re.findall(r'class="insight-card ',text))==3,(filename,'overview tiles')
+ chapters=set(re.findall(r'\bid="(part-\d+)"',text)); jumps=re.findall(r'\bhref="#(part-\d+)"',text)
+ assert len(chapters)>=5 and set(jumps)==chapters and all(t in chapters for t in jumps),(filename,'chapter links')
+ assert 'aria-label="LinkedIn">in</a>' not in text,(filename,'duplicate LinkedIn text')
+ assert '/assets/js/article-editorial.js?v=1' in text,(filename,'missing progressive enhancement')
 urls=[n.text for n in ET.parse(ROOT/'sitemap.xml').getroot().findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 assert set(urls)=={BASE+p for p in EXPECTED.values()} and len(urls)==len(EXPECTED)
 assert 'Sitemap: '+BASE+'/sitemap.xml' in (ROOT/'robots.txt').read_text()
