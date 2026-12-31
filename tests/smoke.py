@@ -10,7 +10,8 @@ EXPECTED={
  'index.html':'/', 'profile/index.html':'/profile/', 'apps/index.html':'/apps/', 'apps/meead.html':'/apps/meead', 'apps/agenda.html':'/apps/agenda',
  'privacy/index.html':'/privacy/', 'article/filing-a-case/index.html':'/article/filing-a-case/',
  'article/judgment-vs-appeal/index.html':'/article/judgment-vs-appeal/', 'article/labor-contracts/index.html':'/article/labor-contracts/',
- 'article/express-rescission/index.html':'/article/express-rescission/'}
+ 'article/express-rescission/index.html':'/article/express-rescission/',
+ 'article/old-rent-retroactivity/index.html':'/article/old-rent-retroactivity/'}
 class Probe(HTMLParser):
  def __init__(self):super().__init__();self.ids=[];self.refs=[];self.canonical=[];self.robots=[];self.og=[];self.imgs=[];self.forms=[]
  def handle_starttag(self,tag,attrs):
