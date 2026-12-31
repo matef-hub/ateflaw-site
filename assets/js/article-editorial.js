@@ -22,39 +22,16 @@
     for (const card of document.querySelectorAll('.article-chapter,.article-insights')) observer.observe(card);
   }
 
-  // Static final value remains available without JS; the animated copy is hidden
-  // from assistive technology and the exact value is restored by the last frame.
+  // A legal number is never an animation intermediate. Animate emphasis,
+  // while the exact Arabic-Indic numeral remains visible and readable.
   if (immersive && 'IntersectionObserver' in window && !reduce.matches) {
-    const digitMap = '٠١٢٣٤٥٦٧٨٩';
-    const arabic = value => String(value).replace(/[0-9]/g, digit => digitMap[Number(digit)]);
-    const counterObserver = new IntersectionObserver(entries => {
+    const metricObserver = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) {
-        const node = entry.target;
-        counterObserver.unobserve(node);
-        const final = Number(node.dataset.countTo);
-        if (!Number.isSafeInteger(final) || final < 1 || reduce.matches) continue;
-        const staticText = node.textContent;
-        const accessible = document.createElement('span');
-        accessible.className = 'visually-hidden';
-        accessible.textContent = staticText;
-        const visual = document.createElement('span');
-        visual.setAttribute('aria-hidden', 'true');
-        visual.textContent = staticText;
-        node.replaceChildren(accessible, visual);
-        const started = performance.now();
-        function tick(now) {
-          if (reduce.matches || !node.isConnected || now - started >= 640) {
-            node.textContent = staticText;
-            return;
-          }
-          const progress = Math.max(0, Math.min(1, (now - started) / 640));
-          visual.textContent = arabic(Math.max(1, Math.round(final * (1 - Math.pow(1-progress, 2)))));
-          requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
+        metricObserver.unobserve(entry.target);
+        if (!reduce.matches) entry.target.classList.add('metric-emphasis');
       }
     }, {threshold:.65});
-    for (const node of immersive.querySelectorAll('[data-count-to]')) counterObserver.observe(node);
+    for (const node of immersive.querySelectorAll('[data-count-to]')) metricObserver.observe(node);
   }
   function refresh() {
     scheduled = false;

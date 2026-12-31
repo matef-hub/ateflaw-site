@@ -379,3 +379,13 @@
  .comparative-link { transition:none; }
  .comparative-link:hover,.comparative-link:focus-visible { transform:none; }
 }
+
+/* Emphasize legal quantities without showing an incorrect intermediate value. */
+.metric [data-count-to] { display:inline-block; transform-origin:center; }
+.metric-emphasis { animation:metric-emphasis .7s cubic-bezier(.18,.72,.3,1) both; }
+@keyframes metric-emphasis {
+  0% { transform:translateY(2px) scale(.97); text-shadow:none; }
+  45% { transform:translateY(-2px) scale(1.14); text-shadow:0 0 12px var(--edge,var(--theme-line)); }
+  100% { transform:translateY(0) scale(1); text-shadow:none; }
+}
+@media(prefers-reduced-motion:reduce) { .metric-emphasis { animation:none!important; } }

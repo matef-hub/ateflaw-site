@@ -26,14 +26,12 @@ function run(reduced, mobile) {
   if(reduced){assert.equal(observers.length,0);assert.equal(metric.textContent,'٤');return;}
   assert.equal(observers.length,2);
   const io=observers[1];io.cb([{target:metric,isIntersecting:true}]);
-  assert.equal(metric.children[0].textContent,'٤');assert.equal(metric.children[0].className,'visually-hidden');assert.equal(metric.children[1].attrs['aria-hidden'],'true');
-  for (now of [0,150,400,550,650]) {
-    for (const f of frames.splice(0))f(now);
-    counterValues.push(metric.children[1].textContent);
-    assert.match(metric.children[1].textContent,/^[٠-٩]+$/);
-  }
-  assert.equal(metric.textContent,'٤');assert.equal(frames.length,0);assert.equal(io.targets.length,0);
-  assert.ok(counterValues.includes('١')&&counterValues.includes('٤'));
+  assert.equal(metric.textContent,'٤');
+  assert.equal(metric.classes,'metric-emphasis');
+  assert.equal(metric.children.length,0);
+  assert.equal(frames.length,0);
+  assert.equal(io.targets.length,0);
+
 }
 run(false,false);run(true,true);
-console.log('PASS chapter navigation, Arabic counter animation, exact final value and reduced-motion behavior (mock DOM).');
+console.log('PASS chapter navigation, Arabic metric emphasis, exact value from first paint and reduced-motion behavior (mock DOM).');

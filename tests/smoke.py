@@ -67,7 +67,7 @@ for filename,url in EXPECTED.items():
  chapters=set(re.findall(r'\bid="(part-\d+)"',text)); jumps=re.findall(r'\bhref="#(part-\d+)"',text)
  assert len(chapters)>=5 and set(jumps)==chapters and all(t in chapters for t in jumps),(filename,'chapter links')
  assert 'aria-label="LinkedIn">in</a>' not in text,(filename,'duplicate LinkedIn text')
- assert re.search(r'/assets/js/article-editorial.js\?v=3',text),(filename,'missing progressive enhancement')
+ assert re.search(r'/assets/js/article-editorial.js\?v=4',text),(filename,'missing progressive enhancement')
  class Visible(HTMLParser):
   def __init__(self):super().__init__();self.ignore=0;self.digits=[]
   def handle_starttag(self,t,a):
