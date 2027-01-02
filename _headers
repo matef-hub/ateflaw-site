@@ -7,3 +7,8 @@
   Cache-Control: no-cache
 /
   Cache-Control: no-cache
+
+/legal-skills/*
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+  Referrer-Policy: no-referrer
+  Cache-Control: no-cache
